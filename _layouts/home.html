@@ -146,6 +146,11 @@ layout: default
 </section>
 {% endif %}
 
+<!-- SERVICES (three work-stream tiles; content in markdown/home/index.md) -->
+{% if page.services_section %}
+  {% include page-section.html section=page.services_section %}
+{% endif %}
+
 <!-- AUDIENCE -->
 <section class="section section-audience">
   <div class="container">

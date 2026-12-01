@@ -83,12 +83,13 @@ nav:
         external: true
   - title: Services
     children:
-      - title: Curriculum Development
-        url: /curriculum-development/
+      - title: Curriculum Upgrade
+        url: /curriculum-upgrade/
       - title: People Development
         url: /people-development/
-      - title: Student Code Club
-        url: /codeclub/
+      # No page yet: jumps to the Services tiles on the front page until it exists.
+      - title: Research Project Consulting
+        url: /#services
   - title: Contact
     url: /contact/
 

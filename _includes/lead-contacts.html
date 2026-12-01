@@ -1,0 +1,32 @@
+{% comment %}
+  Service leads shown side by side: portrait, name, role and email,
+  followed by one call-to-action button.
+
+  Usage in a sectioned page:
+    - color: forest-green
+      title: "Get in touch"
+      include: lead-contacts.html
+      leads:
+        - name: Jane Doe
+          role: Job title · University
+          email: jane@example.org
+          photo: /assets/images/portraits/jane-doe.jpg
+      cta_text: Contact us
+      cta_url: "mailto:jane@example.org?subject=Hello"
+{% endcomment %}
+{% assign s = include.section %}
+<ul class="lead-contacts">
+  {% for lead in s.leads %}
+  <li class="lead-contacts__item">
+    <img class="lead-contacts__photo" src="{{ lead.photo | relative_url }}" alt="{{ lead.name }}" loading="lazy">
+    <div class="lead-contacts__text">
+      <p class="lead-contacts__name">{{ lead.name }}</p>
+      {% if lead.role %}<p class="lead-contacts__role">{{ lead.role }}</p>{% endif %}
+      {% if lead.email %}<a class="lead-contacts__email" href="mailto:{{ lead.email }}">{{ lead.email }}</a>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% if s.cta_text %}
+<a class="btn btn-primary lead-contacts__cta" href="{{ s.cta_url }}">{{ s.cta_text }}</a>
+{% endif %}
