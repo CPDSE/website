@@ -284,6 +284,13 @@ Yes, on four conditions. This replaces the separate calendar the site mirrors to
 
 To check in phase 1: that the API returns recurring events in a usable form, and that a shared service account can be added to the Basecamp account.
 
+## Build status (5 Dec 2026)
+
+- **Preview:** https://cpdse.github.io/website-next/ (marked noindex). The code is in the private repo `CPDSE/website-next`.
+- **Built:** the Astro shell with the four templates; Teach, Learn, Events, News and About; the people directory; learning resources; student projects; news and perspectives; contact and privacy. GitHub Actions builds it on every change and every night.
+- **Content source:** this repo. The build copies posts, projects, data files and images from `main` here, so the preview always shows current content.
+- **Not built yet:** the handbook export as the people source, events from Basecamp, the teacher's guide, the stepped data story, redirects, and a link check. The text on Teach, Learn and About is a first draft.
+
 ## 7. What this proposal leaves out
 
 - Final text for any page.
