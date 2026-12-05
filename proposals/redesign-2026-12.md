@@ -252,17 +252,22 @@ Months are a guide. The order matters more than the dates.
 - **Every season:** one short review by the owners. Is the calendar filled for the season? Are the people correct? Is there at least one news post?
 - **Target:** two editor days per season.
 
-## 6. Decisions needed from Morten
+## 6. Decisions
 
-1. **Build:** Astro on GitHub Actions (recommended), or Jekyll on GitHub Actions?
-2. **Design:** option A with the stage diagram on `/teach/` only (recommended), or option B in full?
-3. **Navigation words:** are *Teach* and *Learn* right, or "For teachers" and "For students"?
-4. **The people radial:** drop it for a plain directory (recommended), or keep it as an extra view?
-5. **Handbook export:** may the handbook push a public export to the website? Who approves what is in it?
-6. **The calendar:** which calendar is the single source?
-7. **Changed courses:** may the upgraded courses be named on `/teach/`, with the teachers' consent?
-8. **Language:** English, with single articles in Danish marked as such. Is that the rule?
-9. **Preview:** may a preview site be set up under the CPDSE organisation on GitHub?
+### Decided (Morten, 5 Dec 2026)
+
+- **Build:** Astro, built by GitHub Actions.
+- **Design:** option A, with the stage diagram on `/teach/` only.
+
+### Still needed from Morten
+
+1. **Navigation words:** are *Teach* and *Learn* right, or "For teachers" and "For students"?
+2. **The people radial:** drop it for a plain directory (recommended), or keep it as an extra view?
+3. **Handbook export:** may the handbook push a public export to the website? Who approves what is in it?
+4. **The calendar:** which calendar is the single source?
+5. **Changed courses:** may the upgraded courses be named on `/teach/`, with the teachers' consent?
+6. **Language:** English, with single articles in Danish marked as such. Is that the rule?
+7. **Preview:** may a preview site be set up under the CPDSE organisation on GitHub?
 
 ## 7. What this proposal leaves out
 
