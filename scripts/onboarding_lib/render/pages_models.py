@@ -25,13 +25,27 @@ def _tiers_label(site, sid):
 
 # ==== WHERE ======================================================================
 
+def _return_loop(site) -> str:
+    """The return loop from use back to new knowledge: a section of the model, not a substep."""
+    loop = site.vc.get("return_loop")
+    if not loop or not loop["rows"]:
+        return ""
+    rows = "".join(f'<tr><th scope="row">{h(a)}</th><td>{h(b)}</td><td>{h(c)}</td></tr>' for a, b, c in loop["rows"])
+    notes = "".join(f"<p>{h(n)}</p>" for n in loop["notes"])
+    return (f'<section class="tier-section" id="return-loop" aria-labelledby="return-loop-h">'
+            f'<h2 id="return-loop-h" class="section-title">{h(loop["title"])}</h2>{notes}'
+            f'<div class="table-wrap" role="region" aria-labelledby="return-loop-h" tabindex="0"><table class="simple">'
+            f'<thead><tr><th scope="col">From</th><th scope="col">Evidence</th><th scope="col">Lands in</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div></section>')
+
+
 def where_overview(site) -> Page:
     path = "where/"
     ctx = Ctx(site, path)
-    meta = (C.chip(f"{len(site.tiers)} steps · {len(site.stages)} substeps") + C.chip(site.vc["version"], "chip-mono")
+    meta = (C.chip(f"{len(site.tiers)} phases · {len(site.stages)} substeps") + C.chip(site.vc["version"], "chip-mono")
             + C.draft_badge(site.vc["status"]))
     head = C.page_head(ctx, model="where", crumbs_items=[("Start", ""), ("Where", None)],
-                       eyebrow_text="Where · the first question", title="Pharma Value Chain",
+                       eyebrow_text="Where · the first question", title="Life of a Medicine",
                        lede_html=copy(ctx, "where-intro.html"), meta_html=meta)
     tiers = []
     for t in site.tiers:
@@ -49,17 +63,18 @@ def where_overview(site) -> Page:
                 f'<p class="card-q">{h(st["primary_question"])}</p>'
                 f'<p class="card-meta"><span>{len(st["key_questions"])} key questions · {n_methods} methods and tools{tool_note}</span>{ex_note}</p></li>'
             )
+        gloss = f' <span class="muted">({h(t["gloss"])})</span>' if t.get("gloss") else ""
         tiers.append(f'<section class="tier-section" id="{t["id"]}" aria-labelledby="{t["id"]}-h">'
-                     f'<h2 id="{t["id"]}-h" class="section-title"><span class="step-num">Step {t["step"]}</span> {h(t["name"])}</h2>'
+                     f'<h2 id="{t["id"]}-h" class="section-title"><span class="step-num">Phase {t["step"]}</span> {h(t["name"])}{gloss}</h2>'
                      f'<ol class="cards cards-where">{"".join(cards)}</ol></section>')
-    body = f'{head}<div class="wrap">{copy(ctx, "where-read.html")}{"".join(tiers)}</div>'
-    search = [_entry("Pharma Value Chain", "model", "where", path, "Where",
-                     "The drug pipeline in 3 steps and 14 substeps", "value chain pipeline where")]
+    body = f'{head}<div class="wrap">{copy(ctx, "where-read.html")}{"".join(tiers)}{_return_loop(site)}</div>'
+    search = [_entry("Life of a Medicine", "model", "where", path, "Where",
+                     f"The life of a medicine in {len(site.tiers)} phases and {len(site.stages)} substeps", "life of a medicine value chain pipeline where")]
     for t in site.tiers:
-        search.append(_entry(t["name"], "tier", "where", site.u_tier(t["id"]), "Where", f"Step {t['step']} of the value chain",
-                             "tier step", " ".join(site.stage_by_id[s]["display_name"] for s in t["stages"])))
-    return Page(path, "Pharma Value Chain", "where", body,
-                description="The Pharma Value Chain Model: three steps and fourteen substeps of drug development.", search=search)
+        search.append(_entry(t["name"], "tier", "where", site.u_tier(t["id"]), "Where", f"Phase {t['step']} in the life of a medicine",
+                             "tier step phase", " ".join(site.stage_by_id[s]["display_name"] for s in t["stages"])))
+    return Page(path, "Life of a Medicine", "where", body,
+                description=f"The Life of a Medicine Model: {len(site.tiers)} phases and {len(site.stages)} substeps, from the biology behind a medicine to its use in society.", search=search)
 
 
 def stage_page(site, sid: str) -> Page:
@@ -308,13 +323,22 @@ def competency_page(site, comp: dict) -> Page:
                 description=f"{comp['name']} ({sa['name']}): what L1 to L5 look like.", search=search)
 
 
+def _level_zero(rubric) -> str:
+    """L0 is the floor of the scale. It has a definition and no indicator sentences."""
+    zero = rubric.get("zero")
+    if not zero:
+        return ""
+    return (f'<p><strong>L0 {h(zero["name"])}</strong> sits below the five levels: {h(zero["quote"])} '
+            f'It is what a course records when it does not teach a competency at all.</p>')
+
+
 def levels_page(site) -> Page:
     path = "what/levels/"
     ctx = Ctx(site, path)
     r = site.rubric
     head = C.page_head(ctx, model="what", crumbs_items=[("Start", ""), ("What", "what/"), ("Levels", None)],
                        eyebrow_text="What · the level rubric", title="Levels L1 to L5",
-                       lede_html=copy(ctx, "levels-intro.html"))
+                       lede_html=copy(ctx, "levels-intro.html") + _level_zero(r))
     th = "".join(f'<th scope="col" class="{"is-target" if n == 3 else ""}">{ctx.a("#l" + str(n), "L" + str(n) + " " + h(site.comp["levels"][n - 1]["name"]))}</th>' for n in range(1, 6))
     rows = "".join(f'<tr><th scope="row">{h(dm["name"])}</th>' + "".join(
         f'<td class="{"is-target" if i == 3 else ""}">{h(c)}</td>' for i, c in enumerate(dm["cells"], start=1)) + "</tr>"

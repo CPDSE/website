@@ -86,16 +86,16 @@
       "CPDSE's learning offer for people already in post: researchers, educators and technical or administrative staff. It includes the one-hour FrAIday Bar, the informal Vibe Café and tailored workshops for a group."
     ],
     [
-      "Step",
-      "One of the three top-level parts of the Pharma Value Chain: Pre-clinical, Clinical development and On-market."
+      "Phase",
+      "One of the $n_tiers top-level parts of the Life of a Medicine Model: Made, Tested and Used."
     ],
     [
       "Substep",
-      "One of the 14 parts of the Pharma Value Chain, such as Lead Identification. Each belongs to one step."
+      "One of the $n_substeps parts of the Life of a Medicine Model, such as Lead Identification. Each belongs to one phase."
     ],
     [
       "Domain",
-      "One of the 7 top-level areas of the PDS Competence Model, such as Mathematics & Statistics."
+      "One of the $n_domains top-level areas of the PDS Competence Model, such as Mathematics & Statistics."
     ],
     [
       "Sub-area",
@@ -111,7 +111,7 @@
     ],
     [
       "Target working level",
-      "L3 Proficiency: independently delivering usable work on standard pharma problems. Nobody is expected to reach it in every competency."
+      "L3 Independent: independently delivering usable work on standard pharma problems. Nobody is expected to reach it in every competency."
     ],
     [
       "Target",
@@ -119,7 +119,7 @@
     ],
     [
       "Crosswalk",
-      "The list that links each tool or method in the value chain to a substep and a competence sub-area."
+      "The list that links each tool or method in the Life of a Medicine Model to a substep and a competence sub-area."
     ],
     [
       "Tool-based link",

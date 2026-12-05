@@ -144,7 +144,7 @@ def stage_strip(ctx: Ctx, current: str | None = None, compact: bool = True, on: 
             state = "current" if sid == current else "on" if sid in on else "also" if sid in also else ""
             cells.append((str(st["order"]), st["display_name"], s.u_stage(sid), state))
         groups.append((t["name"], s.u_tier(t["id"]), cells))
-    return _strip(ctx, "where", "Substeps of the value chain", groups, compact)
+    return _strip(ctx, "where", "Substeps in the life of a medicine", groups, compact)
 
 
 def subarea_strip(ctx: Ctx, current: str | None = None) -> str:

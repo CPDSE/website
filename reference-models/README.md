@@ -1,7 +1,7 @@
 # reference-models/ — generated site
 
-An onboarding guide and explorer for CPDSE's three reference models (Pharma
-Value Chain, PDS Competence Model, Pedagogic Practices), written for
+An onboarding guide and explorer for CPDSE's three reference models (Life of a
+Medicine, PDS Competence Model, Pedagogic Practices), written for
 CPDSE-teachers. It is served at `/reference-models/`. It is **intentionally not in
 the site navigation** and every page asks search engines not to index it.
 

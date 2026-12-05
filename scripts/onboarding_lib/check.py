@@ -11,7 +11,8 @@ import posixpath
 import re
 from html.parser import HTMLParser
 
-BUDGETS = {".html": 90_000, "site.css": 72_000, "site.js": 30_000, "search-index.json": 260_000}
+# The tools index lists every tool in the model on one page; it grew past 90 kB with v0.10.0.
+BUDGETS = {".html": 120_000, "site.css": 72_000, "site.js": 30_000, "search-index.json": 260_000}
 
 
 class _Page(HTMLParser):

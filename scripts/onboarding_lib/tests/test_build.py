@@ -25,7 +25,7 @@ class BuildTest(unittest.TestCase):
 
     def test_counts(self):
         c = self.site.counts()
-        self.assertEqual((c["substeps"], c["domains"], c["subareas"], c["cs"], c["trumps"]), (14, 7, 30, 4, 6))
+        self.assertEqual((c["substeps"], c["domains"], c["subareas"], c["cs"], c["trumps"]), (18, 8, 38, 4, 6))
         self.assertGreaterEqual(c["competencies"], 100)
 
     def test_every_page_and_asset_is_checked_clean(self):

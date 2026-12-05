@@ -8,8 +8,9 @@ import re
 from .. import BuildError
 from ..text import h, inline_md, strip_md, words
 from . import components as C
-from .core import MODELS, Ctx, Page
+from .core import MODELS, Ctx, Page, fill
 from .copy import copy, raw
+from .copy import values as copy_values
 from .svg import map_legend, value_competence_map
 
 
@@ -79,7 +80,7 @@ def _take_one_away(ctx: Ctx) -> str:
 def _journey(ctx: Ctx) -> str:
     s = ctx.site
     cols = []
-    steps = [("where", "Anchor", "Place it in the value chain. This sets what is in scope."),
+    steps = [("where", "Anchor", "Place it in the life of a medicine. This sets what is in scope."),
              ("what", "Assess and target", "Estimate today's level for two or three competencies and choose targets."),
              ("how", "Deliver", "Plan each session as a 4Cs sequence and check its blocks against the Six Trumps.")]
     for n, (m, name, what) in enumerate(steps, start=1):
@@ -227,7 +228,7 @@ def example_page(site, ex: dict) -> Page:
         f'<span class="muted"> {h(site.stage_by_id[sid]["tier"])}{" · anchored here" if i == 0 else " · also touches"}</span></li>'
         for i, sid in enumerate(ex["anchor"]["stages"])
     )
-    anchor = (f'<section class="ex-step ex-step-where" aria-labelledby="s1-h"><p class="eyebrow eyebrow-where">{ctx.icon("i-where")}<span>Uses the Pharma Value Chain</span></p>'
+    anchor = (f'<section class="ex-step ex-step-where" aria-labelledby="s1-h"><p class="eyebrow eyebrow-where">{ctx.icon("i-where")}<span>Uses the Life of a Medicine Model</span></p>'
               f'<h2 id="s1-h" class="section-title">Anchor</h2><ul class="stage-pills">{stages}</ul><p>{h(ex["anchor"]["why"])}</p>'
               f'{C.stage_strip(ctx, None, on=tuple(ex["anchor"]["stages"][:1]), also=tuple(ex["anchor"]["stages"][1:]))}</section>')
 
@@ -303,7 +304,7 @@ def search_page(site, all_entries: list) -> Page:
             '<p id="sp-hint" class="hint">Try a tool (SHAP), a topic (survival analysis) or a level (L3).</p>'
             '<p class="search-status" aria-live="polite"></p><div id="sp-results" class="search-results"></div></form>')
     groups = []
-    group_defs = [("where", "Where: Pharma Value Chain", None), ("what", "What: PDS Competence Model", None), ("how", "How: Pedagogic Practices", None),
+    group_defs = [("where", "Where: Life of a Medicine", None), ("what", "What: PDS Competence Model", None), ("how", "How: Pedagogic Practices", None),
                   ("ex", "Examples", None), ("start", "Start page", None), ("neutral", "Other pages", ("tool", "glossary")),
                   ("tool", "Tools and methods", "tool"), ("glossary", "Glossary", "glossary")]
     for m, title, kind in group_defs:
@@ -328,7 +329,7 @@ def about_page(site) -> Page:
                        title="About this site")
     p = site.prov
     rows = [
-        ("Pharma Value Chain", site.vc["version"], site.vc["status"] or "", p.files["value_chain"]),
+        ("Life of a Medicine Model", site.vc["version"], site.vc["status"] or "", p.files["value_chain"]),
         ("PDS Competence Model", "no version number", "", p.files["competence"]),
         ("Level rubric", "no version number", "", p.files["rubric"]),
         ("Pedagogic Practices", site.ped["version"], site.ped["status"] or "", p.files["pedagogy"]),
@@ -340,7 +341,7 @@ def about_page(site) -> Page:
             f'<p>Built from <code>{h(p.repo)}</code> at <code>{h(p.sha)}</code> ({h(p.commit_date)}){" with uncommitted changes" if p.dirty else ""}.</p>'
             f'<div class="table-wrap" role="region" aria-labelledby="ab-prov" tabindex="0"><table class="simple"><thead><tr><th scope="col">Model</th><th scope="col">Version</th>'
             f'<th scope="col">Status</th><th scope="col">Source file</th><th scope="col">Last change</th></tr></thead><tbody>{trs}</tbody></table></div></section>')
-    gl = "".join(f'<div id="g-{re.sub(r"[^a-z0-9]+", "-", term.lower()).strip("-")}"><dt>{h(term)}</dt><dd>{h(defn)}</dd></div>'
+    gl = "".join(f'<div id="g-{re.sub(r"[^a-z0-9]+", "-", term.lower()).strip("-")}"><dt>{h(term)}</dt><dd>{h(fill(defn, copy_values(site), "_src/site.json glossary"))}</dd></div>'
                  for term, defn in site.config["glossary"])
     glossary = f'<section aria-labelledby="ab-gl"><h2 id="ab-gl" class="section-title">Glossary</h2><dl class="glossary">{gl}</dl></section>'
     licence = ('<section aria-labelledby="ab-lic"><h2 id="ab-lic" class="section-title">Credits and licences</h2>'

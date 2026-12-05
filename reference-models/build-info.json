@@ -1,16 +1,16 @@
 {
   "counts": {
-    "competencies": 123,
-    "crosswalk_rows": 151,
+    "competencies": 130,
+    "crosswalk_rows": 205,
     "cs": 4,
-    "domains": 7,
+    "domains": 8,
     "examples": 2,
     "levels": 5,
-    "pages": 188,
-    "subareas": 30,
-    "substeps": 14,
+    "pages": 207,
+    "subareas": 38,
+    "substeps": 18,
     "tiers": 3,
-    "tools": 142,
+    "tools": 192,
     "trumps": 6
   },
   "files": [
@@ -45,10 +45,22 @@
     "index.html",
     "search/index.html",
     "tools/index.html",
-    "what/ai-in-education/common-misconceptions-about-generative-ai/index.html",
-    "what/ai-in-education/efficient-prompting/index.html",
-    "what/ai-in-education/index.html",
-    "what/ai-in-education/what-can-ai-be-used-for-what-can-it-not-be-used-for/index.html",
+    "what/ai-agentic/agentic-workflows/index.html",
+    "what/ai-agentic/index.html",
+    "what/ai-assurance/ai-assurance-in-regulated-work/index.html",
+    "what/ai-assurance/index.html",
+    "what/ai-delegation-risk/delegation-and-risk-tiering/index.html",
+    "what/ai-delegation-risk/index.html",
+    "what/ai-evaluating/evaluating-ai-systems/index.html",
+    "what/ai-evaluating/index.html",
+    "what/ai-literacy/ai-literacy/index.html",
+    "what/ai-literacy/index.html",
+    "what/ai-provenance/ai-provenance-and-disclosure/index.html",
+    "what/ai-provenance/index.html",
+    "what/ai-specifying/index.html",
+    "what/ai-specifying/specifying-work-for-ai/index.html",
+    "what/ai-verifying/index.html",
+    "what/ai-verifying/verifying-ai-outputs/index.html",
     "what/analysis/feature-selection-and-dimensionality-reduction/index.html",
     "what/analysis/hypothesis-testing/index.html",
     "what/analysis/index.html",
@@ -120,6 +132,9 @@
     "what/exploration/problem-framing/index.html",
     "what/exploration/profiling-and-quality/index.html",
     "what/exploration/time-aware-eda/index.html",
+    "what/foundation-models/adapting-foundation-models/index.html",
+    "what/foundation-models/index.html",
+    "what/foundation-models/pharma-foundation-models/index.html",
     "what/index.html",
     "what/integration/data-integration-and-harmonisation/index.html",
     "what/integration/feature-engineering-domain-specific/index.html",
@@ -209,21 +224,25 @@
     "where/lead-opt-candidate-selection/index.html",
     "where/manufacturing/index.html",
     "where/market-access/index.html",
+    "where/medicines-society/index.html",
     "where/modality-selection/index.html",
     "where/nonclinical-safety-dmpk/index.html",
     "where/pharmacovigilance-pharmacoepi/index.html",
+    "where/pharmacy-practice/index.html",
     "where/phase-i-ii-iii/index.html",
+    "where/rational-use-pharmacotherapy/index.html",
     "where/regulatory/index.html",
+    "where/supply-chain-distribution/index.html",
     "where/target-identification/index.html"
   ],
   "generator": "scripts/build_onboarding.py",
   "source": {
-    "commit_date": "2026-08-31",
+    "commit_date": "2026-12-03",
     "dirty": false,
     "files": {
       "competence": {
-        "commit": "5d58a7f",
-        "date": "2026-07-24",
+        "commit": "589c8af",
+        "date": "2026-12-03",
         "path": "competency-model/PDS_Competence_Model_Full_Rethought.md"
       },
       "pedagogy": {
@@ -232,30 +251,28 @@
         "path": "pedagogic-practices/Pedagogic_Practices.md"
       },
       "rubric": {
-        "commit": "aaa7c4f",
-        "date": "2026-05-24",
+        "commit": "589c8af",
+        "date": "2026-12-03",
         "path": "competency-model/Level_Rubric.md"
       },
       "value_chain": {
-        "commit": "74705e7",
-        "date": "2026-05-28",
+        "commit": "7da61c8",
+        "date": "2026-11-30",
         "path": "pharma-value-chain-model/Pharma_Value_Chain_Model.md"
       },
       "vocab": {
-        "commit": "5d58a7f",
-        "date": "2026-07-24",
+        "commit": "589c8af",
+        "date": "2026-12-03",
         "path": "vocab"
       }
     },
     "repo": "CPDSE/cpdse-reference-models",
-    "sha": "9077859c56d5dbfcfe70766ecbd97dfee245a773"
+    "sha": "589c8aff901900c0e84137fcae5f192c1928a253"
   },
   "versions": {
     "competence": null,
     "pedagogy": "v0.1.1",
-    "value_chain": "v0.8.0"
+    "value_chain": "v0.10.0"
   },
-  "warnings": [
-    "vocab/stages.csv:7: unquoted comma in 'aliases' (read as 'Preclinical|Preclinical (DMPK, tox)|DMPK')"
-  ]
+  "warnings": []
 }

@@ -108,8 +108,8 @@
           "why": "We assume the teaching team can run a standard test. Judging a student's analysis plan also means choosing and interpreting tests for the trial in question, including multiplicity."
         },
         {
-          "subarea": "ai-in-education",
-          "competency": "What can AI be used for? What can it not be used for?",
+          "subarea": "ai-delegation-risk",
+          "competency": "Delegation & risk-tiering",
           "today": 1,
           "target": 2,
           "why": "We assume the team has no shared way yet to decide which uses of AI in protocol writing are fine, which are poor and which are unsafe."
