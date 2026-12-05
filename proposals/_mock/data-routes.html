@@ -1,0 +1,309 @@
+<title>CPDSE Website Data Routes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one wide flow diagram (sources -> build -> pages), then the same routes as a table, then the open points. */
+:root{
+  --bg:#F6F8F4; --surface:#FFFFFF; --ink:#26302A; --muted:#5A665D; --line:#D3DBD2;
+  --head:#3C5E3E; --ok:#2C7A49; --warn:#A45F06; --warn-bg:#FBF1DC; --ok-bg:#E3F1E7; --plan-bg:#E9EDE8;
+  --display:"DM Serif Display",Georgia,serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141B16; --surface:#1C251F; --ink:#E6ECE5; --muted:#A4B1A6; --line:#34423A;
+    --head:#D6C17C; --ok:#72CC90; --warn:#E8B44C; --warn-bg:#3A2E12; --ok-bg:#1B3525; --plan-bg:#263029;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141B16; --surface:#1C251F; --ink:#E6ECE5; --muted:#A4B1A6; --line:#34423A;
+  --head:#D6C17C; --ok:#72CC90; --warn:#E8B44C; --warn-bg:#3A2E12; --ok-bg:#1B3525; --plan-bg:#263029;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);
+  padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+.eyebrow{font:600 12.5px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font:400 clamp(34px,5vw,50px)/1.08 var(--display);color:var(--head);margin:8px 0 14px;text-wrap:balance}
+h2{font:400 30px/1.15 var(--display);color:var(--head);margin:0 0 6px;text-wrap:balance}
+p{margin:0}
+.lede{max-width:66ch;font-size:19px}
+.sub{max-width:68ch;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px}
+
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend svg{flex:none}
+
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:15px;max-width:80ch}
+svg.flow{display:block;min-width:920px;width:100%;height:auto;color:var(--ink);font-family:var(--body)}
+.flow .box{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.flow .box.unk{stroke:var(--warn);stroke-dasharray:5 4;fill:var(--warn-bg)}
+.flow .build{fill:var(--plan-bg);stroke:var(--head);stroke-width:1.4}
+.flow .t{font-size:14px;font-weight:700;fill:currentColor}
+.flow .s{font-size:11.5px;fill:var(--muted)}
+.flow .col{font:600 11.5px var(--mono);letter-spacing:.09em;fill:var(--muted)}
+.flow .lab{font-size:11.5px;text-anchor:middle;fill:currentColor}
+.flow .lab.unk{fill:var(--warn);font-weight:700}
+.flow .lab.ok{fill:var(--ok);font-weight:700}
+.flow line{stroke-width:1.6;fill:none}
+.flow .l-plan{stroke:currentColor}
+.flow .l-ok{stroke:var(--ok)}
+.flow .l-unk{stroke:var(--warn);stroke-dasharray:6 5}
+.flow .a-plan{fill:currentColor}.flow .a-ok{fill:var(--ok)}.flow .a-unk{fill:var(--warn)}
+.flow .bt{font-size:14px;font-weight:700;text-anchor:middle;fill:currentColor}
+.flow .bs{font-size:11.5px;text-anchor:middle;fill:var(--muted)}
+
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+code{font:13px var(--mono)}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font:600 12px var(--mono);white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.plan{background:var(--plan-bg);color:var(--ink)}
+.chip.unk{background:var(--warn-bg);color:var(--warn)}
+
+.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:0 40px}
+.open article{padding:18px 0;border-top:1px solid var(--line);min-width:0}
+.open h3{font:700 18px/1.3 var(--body);margin:0 0 6px}
+.open dl{margin:0;display:grid;gap:6px}
+.open dt{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.open dt.q{color:var(--warn)}.open dt.a{color:var(--ok)}
+.open dd{margin:0 0 4px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">CPDSE website redesign · 5 Dec 2026</p>
+    <h1>Where the website's content comes from</h1>
+    <p class="lede">Each kind of content should have one primary source and one route to cpdse.dk. This page draws those routes as proposed, and marks the ones that are still unknown, each with a suggestion.</p>
+  </header>
+
+  <section>
+    <h2>The routes</h2>
+    <div class="legend" aria-label="Legend">
+      <span><svg width="44" height="10" aria-hidden="true"><line x1="0" y1="5" x2="44" y2="5" stroke="var(--ok)" stroke-width="2"/></svg>Works today</span>
+      <span><svg width="44" height="10" aria-hidden="true"><line x1="0" y1="5" x2="44" y2="5" stroke="currentColor" stroke-width="2"/></svg>Decided, not built yet</span>
+      <span><svg width="44" height="10" aria-hidden="true"><line x1="0" y1="5" x2="44" y2="5" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 5"/></svg>Unknown: suggestion</span>
+    </div>
+    <figure>
+      <div class="scroll">
+        <svg class="flow" viewBox="0 0 1120 724" role="img" aria-label="Nine primary sources feed one nightly build, which produces seven groups of website pages. Four of the nine routes are still unknown.">
+          <defs>
+            <marker id="h-plan" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path class="a-plan" d="M0,0 L9,4 L0,8 z"/></marker>
+            <marker id="h-ok" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path class="a-ok" d="M0,0 L9,4 L0,8 z"/></marker>
+            <marker id="h-unk" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path class="a-unk" d="M0,0 L9,4 L0,8 z"/></marker>
+          </defs>
+
+          <text class="col" x="16" y="34">PRIMARY SOURCES</text>
+          <text class="col" x="486" y="34">BUILD</text>
+          <text class="col" x="820" y="34">WEBSITE</text>
+
+          <!-- sources -->
+          <rect class="box" x="16" y="56" width="300" height="58" rx="8"/>
+          <text class="t" x="30" y="80">CPDSE handbook</text>
+          <text class="s" x="30" y="99">people, circles, roles and responsibilities</text>
+
+          <rect class="box" x="16" y="130" width="300" height="58" rx="8"/>
+          <text class="t" x="30" y="154">Basecamp: public events schedule</text>
+          <text class="s" x="30" y="173">events, code club dates, talks</text>
+
+          <rect class="box" x="16" y="204" width="300" height="58" rx="8"/>
+          <text class="t" x="30" y="228">Website repo: content files</text>
+          <text class="s" x="30" y="247">news, perspectives, projects, calls, resources</text>
+
+          <rect class="box unk" x="16" y="278" width="300" height="58" rx="8"/>
+          <text class="t" x="30" y="302">Education overview (Excel)</text>
+          <text class="s" x="30" y="321">courses changed with CPDSE</text>
+
+          <rect class="box unk" x="16" y="352" width="300" height="58" rx="8"/>
+          <text class="t" x="30" y="376">CPDSE-EDUX on GitHub</text>
+          <text class="s" x="30" y="395">open course material, one repo per course</text>
+
+          <rect class="box" x="16" y="426" width="300" height="58" rx="8"/>
+          <text class="t" x="30" y="450">Core models repo</text>
+          <text class="s" x="30" y="469">stage model, competencies, teaching practices</text>
+
+          <rect class="box unk" x="16" y="500" width="300" height="58" rx="8"/>
+          <text class="t" x="30" y="524">AdaLab apps</text>
+          <text class="s" x="30" y="543">teaching apps for lab exercises</text>
+
+          <rect class="box unk" x="16" y="574" width="300" height="58" rx="8"/>
+          <text class="t" x="30" y="598">Metrics framework</text>
+          <text class="s" x="30" y="617">output and outcome metrics</text>
+
+          <rect class="box" x="16" y="648" width="300" height="58" rx="8"/>
+          <text class="t" x="30" y="672">Public databases</text>
+          <text class="s" x="30" y="691">trials, papers, protein structures (data story)</text>
+
+          <!-- source -> build -->
+          <line class="l-plan" x1="316" y1="85" x2="484" y2="85" marker-end="url(#h-plan)"/>
+          <text class="lab" x="400" y="77">public export, by PR</text>
+          <line class="l-plan" x1="316" y1="159" x2="484" y2="159" marker-end="url(#h-plan)"/>
+          <text class="lab" x="400" y="151">API, every night</text>
+          <line class="l-ok" x1="316" y1="233" x2="484" y2="233" marker-end="url(#h-ok)"/>
+          <text class="lab ok" x="400" y="225">read at build</text>
+          <line class="l-unk" x1="316" y1="307" x2="484" y2="307" marker-end="url(#h-unk)"/>
+          <text class="lab unk" x="400" y="299">? one CSV</text>
+          <line class="l-unk" x1="316" y1="381" x2="484" y2="381" marker-end="url(#h-unk)"/>
+          <text class="lab unk" x="400" y="373">? GitHub API, by topic</text>
+          <line class="l-plan" x1="316" y1="455" x2="484" y2="455" marker-end="url(#h-plan)"/>
+          <text class="lab" x="400" y="447">generator at build</text>
+          <line class="l-unk" x1="316" y1="529" x2="484" y2="529" marker-end="url(#h-unk)"/>
+          <text class="lab unk" x="400" y="521">? a list of apps</text>
+          <line class="l-unk" x1="316" y1="603" x2="484" y2="603" marker-end="url(#h-unk)"/>
+          <text class="lab unk" x="400" y="595">? counted, not typed</text>
+          <line class="l-ok" x1="316" y1="677" x2="484" y2="677" marker-end="url(#h-ok)"/>
+          <text class="lab ok" x="400" y="669">data file in repo</text>
+
+          <!-- build -->
+          <rect class="build" x="486" y="56" width="170" height="650" rx="10"/>
+          <text class="bt" x="571" y="330">GitHub Actions</text>
+          <text class="bs" x="571" y="352">builds the site in Astro</text>
+          <text class="bs" x="571" y="384">every night,</text>
+          <text class="bs" x="571" y="400">and on every change</text>
+          <text class="bs" x="571" y="432">checks data fields,</text>
+          <text class="bs" x="571" y="448">dates and links first</text>
+
+          <!-- build -> pages -->
+          <line class="l-plan" x1="656" y1="85" x2="818" y2="85" marker-end="url(#h-plan)"/>
+          <line class="l-plan" x1="656" y1="184" x2="818" y2="184" marker-end="url(#h-plan)"/>
+          <line class="l-plan" x1="656" y1="282" x2="818" y2="282" marker-end="url(#h-plan)"/>
+          <line class="l-plan" x1="656" y1="381" x2="818" y2="381" marker-end="url(#h-plan)"/>
+          <line class="l-plan" x1="656" y1="480" x2="818" y2="480" marker-end="url(#h-plan)"/>
+          <line class="l-plan" x1="656" y1="578" x2="818" y2="578" marker-end="url(#h-plan)"/>
+          <line class="l-plan" x1="656" y1="677" x2="818" y2="677" marker-end="url(#h-plan)"/>
+
+          <!-- pages -->
+          <rect class="box" x="820" y="56" width="284" height="58" rx="8"/>
+          <text class="t" x="834" y="80">Home</text>
+          <text class="s" x="834" y="99">next events, numbers, latest news, data story</text>
+
+          <rect class="box" x="820" y="155" width="284" height="58" rx="8"/>
+          <text class="t" x="834" y="179">/teach/</text>
+          <text class="s" x="834" y="198">courses changed, models, workshops</text>
+
+          <rect class="box" x="820" y="253" width="284" height="58" rx="8"/>
+          <text class="t" x="834" y="277">/learn/</text>
+          <text class="s" x="834" y="296">code clubs, material, projects, calls, apps</text>
+
+          <rect class="box" x="820" y="352" width="284" height="58" rx="8"/>
+          <text class="t" x="834" y="376">/events/</text>
+          <text class="s" x="834" y="395">calendar and archive of past talks</text>
+
+          <rect class="box" x="820" y="451" width="284" height="58" rx="8"/>
+          <text class="t" x="834" y="475">/news/</text>
+          <text class="s" x="834" y="494">news and perspectives, one feed</text>
+
+          <rect class="box" x="820" y="549" width="284" height="58" rx="8"/>
+          <text class="t" x="834" y="573">/about/</text>
+          <text class="s" x="834" y="592">results, research in short, funders</text>
+
+          <rect class="box" x="820" y="648" width="284" height="58" rx="8"/>
+          <text class="t" x="834" y="672">/about/people/ and /how-we-work/</text>
+          <text class="s" x="834" y="691">directory, circles, responsibilities</text>
+        </svg>
+      </div>
+      <figcaption>Nine sources feed one build. The build is the only thing that writes the site, so a source that is wrong is fixed at the source. Four routes are unknown today and are drawn dashed. The table below says which content from each source lands on which page.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Route by route</h2>
+    <p class="sub">"Today" is the live site on 5 December 2026. Owners are the ones decided so far; a question mark means no one is named.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Content</th><th>Primary source</th><th>Today</th><th>Proposed route</th><th>Lands on</th><th>Owner</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>People</td><td>Handbook directory</td><td><code>people.json</code>, edited by hand, last real update in May</td><td>Handbook writes a public export. A pull request carries it to the site</td><td>/about/people/</td><td>Jeppe and Cecilie</td><td><span class="chip unk">15 of 44 known</span></td></tr>
+          <tr><td>Circles, roles and responsibilities</td><td>Handbook circles</td><td>Hand-written HTML on About, in three versions</td><td>Same export as people</td><td>/about/how-we-work/</td><td>Handbook owner. Approved by Lykke, Morten or Jeppe</td><td><span class="chip plan">Export built, draft PR</span></td></tr>
+          <tr><td>Events, code club dates, talks</td><td>One Basecamp schedule for public events</td><td>A separate calendar mirrored by a bot, plus two hand-typed lists</td><td>Build reads the schedule through the Basecamp API every night</td><td>Home, /events/, /learn/</td><td>Jeppe and Cecilie</td><td><span class="chip plan">Decided, schedule not made</span></td></tr>
+          <tr><td>News</td><td>One file per post in the website repo</td><td>Same</td><td>Unchanged</td><td>Home, /news/</td><td>Jeppe and Cecilie</td><td><span class="chip ok">Works</span></td></tr>
+          <tr><td>Perspectives</td><td>One file per piece in the website repo</td><td>Same</td><td>Unchanged. Shown in the news feed as a type</td><td>/news/</td><td>The author, by pull request</td><td><span class="chip ok">Works</span></td></tr>
+          <tr><td>Student projects</td><td>One file per project in the website repo</td><td>Same. Supervisors add them through a pre-filled editor</td><td>Unchanged, plus a closing date on each</td><td>/learn/projects/</td><td>The supervisor</td><td><span class="chip ok">Works</span></td></tr>
+          <tr><td>Calls and courses with deadlines</td><td>One file per call in the website repo</td><td>Dates typed into page text</td><td>Each file has <code>opens</code> and <code>closes</code>. The nightly build closes it</td><td>/learn/, /teach/</td><td>Whoever runs the call ?</td><td><span class="chip plan">Decided, not built</span></td></tr>
+          <tr><td>Learning resources</td><td><code>learning_resources.json</code> in the website repo (81 links)</td><td>Same, last changed in June</td><td>Unchanged, plus a yearly link check</td><td>/learn/resources/</td><td>?</td><td><span class="chip ok">Works</span></td></tr>
+          <tr><td>Courses changed with CPDSE</td><td>An Excel file in the <code>education_overview</code> repo</td><td>Shown only on a separate overview site. The front page number is typed</td><td>One CSV that both the overview and the website read</td><td>/teach/, Home</td><td>Curriculum leads ?</td><td><span class="chip unk">Unknown</span></td></tr>
+          <tr><td>Courses in git</td><td>Course repos in CPDSE-EDUX (16 public today)</td><td>One link to the GitHub organisation</td><td>Build lists the public repos that carry an agreed topic</td><td>/learn/, /teach/</td><td>Each course's teacher ?</td><td><span class="chip unk">Unknown</span></td></tr>
+          <tr><td>App collection</td><td>Teaching apps on AdaLab</td><td>Not on the site</td><td>A short list of public apps: name, course, link</td><td>/learn/, /teach/</td><td>?</td><td><span class="chip unk">Unknown</span></td></tr>
+          <tr><td>Core models and teacher's guide</td><td><code>cpdse-reference-models</code></td><td>A hidden site, built by hand and committed</td><td>The generator runs in the build</td><td>/teach/models/</td><td>Models' owner</td><td><span class="chip plan">Decided, repo is private</span></td></tr>
+          <tr><td>Headline numbers and metrics</td><td>The routes above, and the metrics framework</td><td>Four typed numbers that disagree with the data</td><td>Counted at build time. Nothing typed</td><td>Home, /about/</td><td>No one: computed</td><td><span class="chip unk">Unknown beyond counts</span></td></tr>
+          <tr><td>Research in short</td><td>?</td><td>285 hand-written lines on one page</td><td>A short list: group, field, university, link out</td><td>/about/</td><td>?</td><td><span class="chip unk">Unknown</span></td></tr>
+          <tr><td>Data story</td><td>ClinicalTrials.gov, PubMed, Protein Data Bank</td><td>A data file in the repo</td><td>Unchanged, refreshed once a year</td><td>Home</td><td>Website editor</td><td><span class="chip ok">Works</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What is unknown, and a suggestion for each</h2>
+    <div class="open">
+      <article>
+        <h3>The wider community of people</h3>
+        <dl>
+          <dt class="q">Unknown</dt><dd>The website shows 44 people. The handbook has 15: the Mission circle, the Nucleus and the leads. The other 30 have no primary source.</dd>
+          <dt class="a">Suggestion</dt><dd>One table in the handbook, one row per person: name, title, affiliation, link to their own page. Jeppe and Cecilie keep it. The export reads it next to the directory.</dd>
+        </dl>
+      </article>
+      <article>
+        <h3>Courses changed with CPDSE</h3>
+        <dl>
+          <dt class="q">Unknown</dt><dd>The list lives in an Excel file, last updated in August. It is not clear who keeps it, or whether a second copy exists elsewhere.</dd>
+          <dt class="a">Suggestion</dt><dd>Make one CSV in that repo the source: course, programme, university, what changed, link to the material. The overview site and the website both read it. The count on the front page comes from it.</dd>
+        </dl>
+      </article>
+      <article>
+        <h3>Courses in git</h3>
+        <dl>
+          <dt class="q">Unknown</dt><dd>CPDSE-EDUX has 16 public repos, with a naming rule and a course template. Nothing marks which ones are courses ready to show, and six more are private.</dd>
+          <dt class="a">Suggestion</dt><dd>Agree one GitHub topic, for example <code>cpdse-course</code>. The build lists every public repo that carries it, with its description. The same count serves the open-access reporting.</dd>
+        </dl>
+      </article>
+      <article>
+        <h3>App collection</h3>
+        <dl>
+          <dt class="q">Unknown</dt><dd>I found the template for lab-exercise apps, but no list of the apps that run, and no rule for which are public.</dd>
+          <dt class="a">Suggestion</dt><dd>A short list file kept by the infrastructure area: name, course, link, public or not. The site shows the public ones. If AdaLab can list its apps, the build reads that later.</dd>
+        </dl>
+      </article>
+      <article>
+        <h3>Metrics</h3>
+        <dl>
+          <dt class="q">Unknown</dt><dd>The metrics framework is internal. Which of its metrics may be public, and where their figures are stored, is not decided.</dd>
+          <dt class="a">Suggestion</dt><dd>The site shows only what the build can count from the other routes: people, courses changed, open course repos, talks and events held. Anything more waits for the framework, and then arrives as one season file.</dd>
+        </dl>
+      </article>
+      <article>
+        <h3>Events from Basecamp</h3>
+        <dl>
+          <dt class="q">Unknown</dt><dd>The public events schedule does not exist yet. I have not checked how the API returns repeating events, or whether a shared account can hold the key.</dd>
+          <dt class="a">Suggestion</dt><dd>Create the schedule, and test the route with the code club dates first. Start each title with its type, such as "Code club KU:".</dd>
+        </dl>
+      </article>
+      <article>
+        <h3>Research in short</h3>
+        <dl>
+          <dt class="q">Unknown</dt><dd>No source and no owner for the short list of groups and PhD projects.</dd>
+          <dt class="a">Suggestion</dt><dd>Use the same handbook table as the wider community, with a field for the group. The Research Community leads check it once a season.</dd>
+        </dl>
+      </article>
+      <article>
+        <h3>Private sources</h3>
+        <dl>
+          <dt class="q">Unknown</dt><dd>The handbook and the core models are private repos. A public build cannot read them.</dd>
+          <dt class="a">Suggestion</dt><dd>The handbook pushes its export by pull request, so private fields never leave it. The core models repo becomes public, as planned, or the build gets a read-only key.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <footer>Drawn from the audit and the redesign proposal in CPDSE/website pull request 60, and the export in CPDSE/cpdse-handbook pull request 13. Counts are from the repos on 5 December 2026.</footer>
+</div>
