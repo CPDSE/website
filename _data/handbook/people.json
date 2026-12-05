@@ -1,0 +1,788 @@
+[
+  {
+    "id": "arnault-quentin-vermillet",
+    "name": "Arnault-Quentin Vermillet",
+    "role": null,
+    "title": "Data Science Specialist",
+    "affiliation": "UCPH",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      },
+      {
+        "circle": "services/curriculum-upgrade",
+        "role": "member"
+      },
+      {
+        "circle": "services/research-project-consulting",
+        "role": "lead"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "casper-steinmann",
+    "name": "Casper Steinmann",
+    "role": null,
+    "title": "Associate Professor",
+    "affiliation": "SDU",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/documentation-and-standards",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/onboarding",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      },
+      {
+        "circle": "research-community",
+        "role": "lead"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "cecilie",
+    "name": "Cecilie Greve Jensen",
+    "role": "Centre Coordinator, SDU",
+    "title": null,
+    "affiliation": "SDU",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/communication",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/operations",
+        "role": "member"
+      },
+      {
+        "circle": "mission",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "finn-kollerup",
+    "name": "Finn Kollerup",
+    "role": null,
+    "title": "Specialist Consultant",
+    "affiliation": "UCPH",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/documentation-and-standards",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/rhythms-culture-and-community",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "jacob-fredegaard-hansen",
+    "name": "Jacob Fredegaard Hansen",
+    "role": null,
+    "title": "Data Science Specialist",
+    "affiliation": "UCPH",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/communication",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/documentation-and-standards",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      },
+      {
+        "circle": "services/people-development",
+        "role": "lead"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "jacob-k",
+    "name": "Jacob Kongsted",
+    "role": "Co-lead",
+    "title": "Professor and Deputy Head of Department",
+    "affiliation": "SDU",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "mission",
+        "role": "member"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "jane",
+    "name": "Jane Knöchel",
+    "role": null,
+    "title": "Tenure-track Assistant Professor",
+    "affiliation": "UCPH",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/communication",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/documentation-and-standards",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      },
+      {
+        "circle": "research-community",
+        "role": "lead"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "jeppe-hartmann",
+    "name": "Jeppe Hartmann",
+    "role": "Centre Coordinator, UCPH",
+    "title": null,
+    "affiliation": "UCPH",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/communication",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/onboarding",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/operations",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/rhythms-culture-and-community",
+        "role": "member"
+      },
+      {
+        "circle": "mission",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "karlis-berzins",
+    "name": "Karlis Berzins",
+    "role": null,
+    "title": "Tenure-track Assistant Professor",
+    "affiliation": "UCPH",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/onboarding",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      },
+      {
+        "circle": "research-community",
+        "role": "lead"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "kasper-harpsoe",
+    "name": "Kasper Harpsøe",
+    "role": null,
+    "title": "Data and Computing Facility Manager, Research Consultant",
+    "affiliation": "UCPH",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/rhythms-culture-and-community",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "lykke-pedersen",
+    "name": "Lykke Pedersen",
+    "role": "Head of Operations",
+    "title": null,
+    "affiliation": "UCPH",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/operations",
+        "role": "lead"
+      },
+      {
+        "circle": "fundamental/rhythms-culture-and-community",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental",
+        "role": "lead"
+      },
+      {
+        "circle": "mission",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "lead"
+      },
+      {
+        "circle": "services/curriculum-upgrade",
+        "role": "lead"
+      },
+      {
+        "circle": "services",
+        "role": "lead"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "morten-lindow",
+    "name": "Morten Lindow",
+    "role": "Centre leader",
+    "title": "Professor",
+    "affiliation": "UCPH",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/communication",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/documentation-and-standards",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "mission",
+        "role": "lead"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      },
+      {
+        "circle": "services/research-group-strategy-consulting",
+        "role": "lead"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "philipp-hans",
+    "name": "Philipp Hans",
+    "role": null,
+    "title": "Postdoc in pharmaceutical crystallography",
+    "affiliation": "UCPH",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/documentation-and-standards",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      },
+      {
+        "circle": "research-community",
+        "role": "lead"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "sarah-mittenentzwei",
+    "name": "Sarah Mittenentzwei",
+    "role": null,
+    "title": "Data Science Specialist",
+    "affiliation": "SDU",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/communication",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/documentation-and-standards",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/infrastructure-and-tools",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/onboarding",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      },
+      {
+        "circle": "services/research-project-consulting",
+        "role": "member"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "sebastian",
+    "name": "Sebastian Jakobsen",
+    "role": null,
+    "title": "Pharmaceutical Data Science Officer",
+    "affiliation": "SDU",
+    "department": null,
+    "orcid": null,
+    "circles": [
+      {
+        "circle": "fundamental/documentation-and-standards",
+        "role": "member"
+      },
+      {
+        "circle": "fundamental/rhythms-culture-and-community",
+        "role": "member"
+      },
+      {
+        "circle": "nucleus",
+        "role": "member"
+      },
+      {
+        "circle": "services/curriculum-upgrade",
+        "role": "lead"
+      }
+    ],
+    "community": false
+  },
+  {
+    "id": "hendra-agustian",
+    "name": "Hendra Agustian",
+    "role": null,
+    "title": null,
+    "affiliation": "UCPH",
+    "department": "IND",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "nadia-andersen",
+    "name": "Nadia Andersen",
+    "role": null,
+    "title": "Educational assistant professor",
+    "affiliation": "SDU",
+    "department": "FKF",
+    "orcid": "0000-0002-5910-1776",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "emma-bjork",
+    "name": "Emma Bjørk",
+    "role": null,
+    "title": "Vice head of pharmacy education at SDU",
+    "affiliation": "SDU",
+    "department": "IST",
+    "orcid": "0000-0001-6794-1479",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "frederik-v-christiansen",
+    "name": "Frederik V. Christiansen",
+    "role": null,
+    "title": "Associate Professor",
+    "affiliation": "UCPH",
+    "department": "IND",
+    "orcid": "0000-0002-6743-9881",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "lucy-rebecca-davies",
+    "name": "Lucy Rebecca Davies",
+    "role": null,
+    "title": "Project Manager",
+    "affiliation": "SDU",
+    "department": null,
+    "orcid": "0000-0002-7795-5038",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "alexander-s-hauser",
+    "name": "Alexander S. Hauser",
+    "role": null,
+    "title": "Associate Professor",
+    "affiliation": "UCPH",
+    "department": "ILF",
+    "orcid": "0000-0003-1098-6419",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "rene-holm",
+    "name": "René Holm",
+    "role": null,
+    "title": null,
+    "affiliation": "SDU",
+    "department": "FKF",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "stine-marie-jensen",
+    "name": "Stine Marie Jensen",
+    "role": null,
+    "title": "PhD Student",
+    "affiliation": "UCPH",
+    "department": "IF",
+    "orcid": "0009-0004-4605-9080",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "tommy-n-johansen",
+    "name": "Tommy N. Johansen",
+    "role": null,
+    "title": null,
+    "affiliation": "UCPH",
+    "department": "ILF",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "albert-kooistra",
+    "name": "Albert Kooistra",
+    "role": null,
+    "title": "Associate Professor",
+    "affiliation": "UCPH",
+    "department": "ILF",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "judith-kuntsche",
+    "name": "Judith Kuntsche",
+    "role": null,
+    "title": null,
+    "affiliation": "SDU",
+    "department": "FKF",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "trine-m-lund",
+    "name": "Trine M. Lund",
+    "role": null,
+    "title": "Associate Professor",
+    "affiliation": "UCPH",
+    "department": "ILF",
+    "orcid": "0000-0001-8598-2880",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "anders-o-madsen",
+    "name": "Anders Ø. Madsen",
+    "role": null,
+    "title": "Associate Professor",
+    "affiliation": "UCPH",
+    "department": "IF",
+    "orcid": "0000-0001-5422-8076",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "jakob-sture-madsen",
+    "name": "Jakob Sture Madsen",
+    "role": null,
+    "title": null,
+    "affiliation": "UCPH",
+    "department": "ILF",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "marin-matic",
+    "name": "Marin Matic",
+    "role": null,
+    "title": "Postdoc",
+    "affiliation": "UCPH",
+    "department": "ILF",
+    "orcid": "0000-0003-1449-8797",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "diana-merkureva",
+    "name": "Diana Merkureva",
+    "role": null,
+    "title": null,
+    "affiliation": null,
+    "department": null,
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "delaram-rajabi-mikalsen",
+    "name": "Delaram Rajabi Mikalsen",
+    "role": null,
+    "title": null,
+    "affiliation": null,
+    "department": null,
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "morten-misfeldt",
+    "name": "Morten Misfeldt",
+    "role": null,
+    "title": null,
+    "affiliation": "UCPH",
+    "department": "IND",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "lotte-stig-norgaard",
+    "name": "Lotte Stig Nørgaard",
+    "role": null,
+    "title": "Professor, Head of Social and Clinical Pharmacy",
+    "affiliation": "UCPH",
+    "department": "IF",
+    "orcid": "0000-0002-3490-0475",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "marco-polimeni",
+    "name": "Marco Polimeni",
+    "role": null,
+    "title": null,
+    "affiliation": "UCPH",
+    "department": "IF",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "anton-pottegard",
+    "name": "Anton Pottegård",
+    "role": null,
+    "title": "Professor; Head of Studies for Pharmacy, SDU",
+    "affiliation": "SDU",
+    "department": "IST",
+    "orcid": "0000-0001-9314-5679",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "noemie-roland",
+    "name": "Noémie Roland",
+    "role": null,
+    "title": "Assistant Professor",
+    "affiliation": "SDU",
+    "department": "IST",
+    "orcid": "0000-0002-8079-4263",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "aleksander-scharff",
+    "name": "Aleksander Scharff",
+    "role": null,
+    "title": null,
+    "affiliation": null,
+    "department": null,
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "christian-schonbeck",
+    "name": "Christian Schönbeck",
+    "role": null,
+    "title": "Teaching Associate Professor",
+    "affiliation": "UCPH",
+    "department": "IF",
+    "orcid": "0000-0003-4299-3744",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "maurizio-sessa",
+    "name": "Maurizio Sessa",
+    "role": null,
+    "title": null,
+    "affiliation": "UCPH",
+    "department": "ILF",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "icaro-ariel-simon",
+    "name": "Icaro Ariel Simon",
+    "role": null,
+    "title": "Postdoctoral Researcher",
+    "affiliation": "UCPH",
+    "department": "ILF",
+    "orcid": "0000-0003-4550-4248",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "niels-skotte",
+    "name": "Niels Skotte",
+    "role": null,
+    "title": null,
+    "affiliation": "UCPH",
+    "department": "ILF",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "stefan-sturup",
+    "name": "Stefan Stürup",
+    "role": null,
+    "title": null,
+    "affiliation": "UCPH",
+    "department": "IF",
+    "orcid": null,
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "adrienne-traxler",
+    "name": "Adrienne Traxler",
+    "role": null,
+    "title": "Associate Professor",
+    "affiliation": "UCPH",
+    "department": "IND",
+    "orcid": "0000-0003-2725-0686",
+    "circles": [],
+    "community": true
+  },
+  {
+    "id": "jonas-verhellen",
+    "name": "Jonas Verhellen",
+    "role": null,
+    "title": "Postdoctoral Researcher",
+    "affiliation": "UCPH",
+    "department": "ILF",
+    "orcid": "0000-0002-7465-7641",
+    "circles": [],
+    "community": true
+  }
+]
