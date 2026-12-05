@@ -99,7 +99,7 @@ Hand-written pages: 9 (home, teach, learn, events intro, news intro, about, cont
 | Perspectives | Folded into `/news/` as a type. The articles keep their addresses |
 | Visual Identity | Stays as a page, linked from the footer only |
 | `alternative_about.md`, `_preview/`, the old root guidance files | Removed |
-| People (radial view) | Replaced by a plain directory that works without JavaScript. See open decisions |
+| People (radial view) | Replaced by a plain directory that works without JavaScript |
 
 Every old address gets a redirect to its new home.
 
@@ -108,7 +108,7 @@ Every old address gets a redirect to its new home.
 | Content | Single source | Owner | How it reaches the site |
 |---|---|---|---|
 | People, circles, roles and responsibilities | The CPDSE handbook | Jeppe and Cecilie for people data. The handbook's owner for circles and roles | The handbook writes a public export (name, title, affiliation, role, circle). The site reads only that file |
-| Events, code club dates, talks | One calendar, with a category on each entry | Jeppe and Cecilie | Read at build time. Past talks come from the same calendar. No hand-typed lists |
+| Events, code club dates, talks | One Basecamp schedule for public events, with the type at the start of each title | Jeppe and Cecilie | Read at build time. Past talks come from the same calendar. No hand-typed lists |
 | Calls and courses with deadlines | One small file per call, with `opens` and `closes` | Whoever runs the call | The build marks each as open or closed. The site rebuilds every night, so nothing stays "open" after its deadline |
 | News and perspectives | One file per post (as today) | Jeppe and Cecilie | As today |
 | Headline numbers | Counted from the data above | No one. They are computed | People from the export, courses from the list of changed courses |
@@ -224,7 +224,7 @@ Months are a guide. The order matters more than the dates.
 |---|---|
 | Handbook writes the public export: people, circles, roles and responsibilities | Handbook owner, with AI help |
 | Publish "How we work" from that export. It can go on the current site first, so it does not wait for the redesign | Website editor |
-| One calendar, with a category on every entry. Add the code club dates. Remove test entries | Jeppe and Cecilie |
+| Set up one Basecamp schedule for public events, with the naming rule. Add the code club dates | Jeppe and Cecilie |
 | List the courses changed with CPDSE, shared with the education overview | Curriculum contacts |
 | Move the build to GitHub Actions, with a nightly rebuild and a link check | Website editor, with AI help |
 
@@ -259,15 +259,23 @@ Months are a guide. The order matters more than the dates.
 - **Build:** Astro, built by GitHub Actions.
 - **Design:** option A, with the stage diagram on `/teach/` only.
 
-### Still needed from Morten
+- **Navigation words:** *Teach* and *Learn*.
+- **People page:** a plain directory. The radial view goes.
+- **Handbook export:** yes. The handbook pushes a public export to the website. Lykke, Morten or Jeppe approves what is in it.
+- **Changed courses:** they are named on `/teach/`. The teachers have consented.
+- **Language:** English, with single articles in Danish marked as such.
+- **Preview:** a preview site is set up under the CPDSE organisation on GitHub.
 
-1. **Navigation words:** are *Teach* and *Learn* right, or "For teachers" and "For students"?
-2. **The people radial:** drop it for a plain directory (recommended), or keep it as an extra view?
-3. **Handbook export:** may the handbook push a public export to the website? Who approves what is in it?
-4. **The calendar:** which calendar is the single source?
-5. **Changed courses:** may the upgraded courses be named on `/teach/`, with the teachers' consent?
-6. **Language:** English, with single articles in Danish marked as such. Is that the rule?
-7. **Preview:** may a preview site be set up under the CPDSE organisation on GitHub?
+### The calendar: can it be a Basecamp calendar?
+
+Yes, on four conditions. This replaces the separate calendar the site mirrors today, so the team keeps one tool less.
+
+1. **One schedule holds public events only.** Basecamp has a schedule per project. Everything on the chosen one appears on the website, so it must be a dedicated one (for example a project called "Public events"), and everyone must know that.
+2. **The build reads it through Basecamp's API,** with a key stored as a secret in GitHub. The key should belong to a shared service account, so it does not break when a person leaves.
+3. **A naming rule gives the category.** Basecamp entries have no category field. The title starts with the type, for example "Code club KU:" or "ConvergenceTalk:". The build fails on an entry it cannot place.
+4. **Only public fields are read:** title, time, place and description. Participants and comments are never read.
+
+To check in phase 1: that the API returns recurring events in a usable form, and that a shared service account can be added to the Basecamp account.
 
 ## 7. What this proposal leaves out
 
