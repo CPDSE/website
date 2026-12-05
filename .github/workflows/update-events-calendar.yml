@@ -18,8 +18,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Update mirrored ICS file
-        shell: pwsh
-        run: ./scripts/update-events-calendar.ps1
+        run: python3 scripts/update-events-calendar.py
 
       - name: Commit calendar changes
         run: |
