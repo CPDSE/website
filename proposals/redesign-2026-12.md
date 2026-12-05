@@ -294,7 +294,8 @@ To check in phase 1: that the API returns recurring events in a usable form, and
 - **Content source:** this repo. The build copies posts, projects, data files and images from `main` here, so the preview always shows current content.
 - **From the handbook:** People and "How we work" are built from the handbook export in `_data/handbook/` here (approved by Morten on 5 Dec 2026). A new export is added by pull request after approval.
 - **Ready but switched off:** events read a calendar link as soon as `EVENTS_ICS_URL` is set.
-- **Not built yet:** the teacher's guide, the list of changed courses and the apps list. The text on Teach, Learn and About is a first draft.
+- **Teacher's guide:** served at `/teach/models/`, copied from `reference-models/` here, with redirects from the old addresses. It keeps its own look. Its update to the current core models is in pull request 64.
+- **Not built yet:** the list of changed courses and the apps list. The text on Teach, Learn and About is a first draft.
 
 ## 7. What this proposal leaves out
 
