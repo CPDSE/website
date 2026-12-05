@@ -295,6 +295,8 @@ To check in phase 1: that the API returns recurring events in a usable form, and
 - **From the handbook:** People and "How we work" are built from the handbook export in `_data/handbook/` here (approved by Morten on 5 Dec 2026). A new export is added by pull request after approval.
 - **Ready but switched off:** events read a calendar link as soon as `EVENTS_ICS_URL` is set.
 - **Teacher's guide:** served at `/teach/models/`, copied from `reference-models/` here, with redirects from the old addresses. It is rebuilt from the current core models (pull request 64, merged). A step after the build gives every guide page the site's header, footer, fonts and greens; the guide's own menu stays as a section menu. The generator is not changed.
+- **Services:** three service cards on the front page and on Teach, generated from the handbook export (promise, leads). Research Group Strategy Consulting is on hold and is left out everywhere on the site; the handbook says so.
+- **Pictures and graphics:** real photos through an image pipeline, illustrations drawn in code where no photo exists, graphics from data (life of a medicine, events year, people by university), motion with GSAP, new self-hosted fonts (Fraunces, Geist). Reviewed in three rounds by a separate reviewer. `PHOTOS.md` in `website-next` lists the pictures to take next.
 - **Not built yet:** the list of changed courses and the apps list. The text on Teach, Learn and About is a first draft.
 
 ## 7. What this proposal leaves out
