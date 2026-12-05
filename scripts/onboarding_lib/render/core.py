@@ -9,7 +9,7 @@ from .. import BuildError
 from ..text import h, rel
 
 MODELS = {
-    "where": {"q": "Where", "name": "Pharma Value Chain", "short": "Value chain", "icon": "i-where", "home": "where/"},
+    "where": {"q": "Where", "name": "Life of a Medicine", "short": "Life of a medicine", "icon": "i-where", "home": "where/"},
     "what": {"q": "What", "name": "PDS Competence Model", "short": "Competencies", "icon": "i-what", "home": "what/"},
     "how": {"q": "How", "name": "Pedagogic Practices", "short": "Teaching practice", "icon": "i-how", "home": "how/"},
     "ex": {"q": "Examples", "name": "Worked examples", "short": "Courses & workshops", "icon": "i-ex", "home": "examples/"},

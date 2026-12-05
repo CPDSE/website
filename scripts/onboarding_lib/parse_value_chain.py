@@ -15,7 +15,9 @@ from .vocab import Vocab, tier_key
 
 VERSION_RE = re.compile(r"^#\s*Version:\s*(v[\d.]+)\s*(?:\((.+)\))?\s*$")
 UPDATED_RE = re.compile(r"^#\s*Last updated:\s*(\S+)")
-TIER_RE = re.compile(r"^# Tier 1 · Step (\d+) — (.+?)\s*$")
+# "# Tier 1 · Phase 1 — MADE (pre-clinical)". Older versions said "Step" and had no gloss.
+TIER_RE = re.compile(r"^# Tier 1 · (?:Step|Phase) (\d+) — (.+?)(?:\s*\((.+)\))?\s*$")
+LOOP_HEADING = "## The return loop"
 SUBSTEP_RE = re.compile(r"^## Substep:\s*(.+?)\s*$")
 GROUP_RE = re.compile(r"^\*\*([^*].*?)\*\*\s*$")
 FLAG_RE = re.compile(r"\s*\[BEYOND REFERENCE(?:\s*[—–-]\s*([^\]]*))?\]\s*")
@@ -49,6 +51,8 @@ def parse(md: str, vocab: Vocab) -> dict:
     para: list[str] = []
     italic: list[str] = []
     group: dict | None = None
+    loop_title: str | None = None
+    loop_buf: list[str] = []
 
     def close_italic():
         if italic and stage is not None:
@@ -83,7 +87,29 @@ def parse(md: str, vocab: Vocab) -> dict:
 
         if m := TIER_RE.match(line):
             close_para(); close_italic()
-            tiers.append({"step": int(m.group(1)), "heading": m.group(2), "stages": []})
+            name = m.group(2).strip()
+            tiers.append({"step": int(m.group(1)), "heading": name.title() if name.isupper() else name,
+                          "gloss": (m.group(3) or "").strip() or None, "stages": []})
+            stage, section, group = None, None, None
+            continue
+
+        # The return loop is a section of the model, not a substep. Keep its
+        # paragraphs for the overview and stop feeding lines to the last substep.
+        if line.startswith(LOOP_HEADING):
+            close_para(); close_italic()
+            stage, section, group = None, "loop", None
+            loop_title = line[3:].strip()
+            continue
+        if section == "loop" and stage is None:
+            if line.startswith("## "):
+                section = None
+            elif line.strip() and line.strip() != "---":
+                loop_buf.append(line.strip())
+            elif loop_buf and loop_buf[-1] != "":
+                loop_buf.append("")
+            continue
+        if line.startswith("## ") and not SUBSTEP_RE.match(line):
+            close_para(); close_italic()
             stage, section, group = None, None, None
             continue
 
@@ -201,4 +227,18 @@ def parse(md: str, vocab: Vocab) -> dict:
         )
     if not version:
         raise BuildError("Value chain model has no '# Version:' header")
-    return {"version": version, "status": status, "updated": updated, "tiers": tiers, "stages": stages}
+    rows, notes, buf = [], [], []
+    for ln in loop_buf + [""]:
+        if ln.startswith("|"):
+            cells = [c.strip() for c in ln.strip("|").split("|")]
+            if len(cells) == 3 and not set(cells[0]) <= set("-: ") and cells[0] != "From":
+                rows.append(cells)
+        elif ln:
+            buf.append(ln)
+        elif buf:
+            text = join_lines(buf).strip().strip("*").strip()
+            buf = []
+            if not text.startswith("Made explicit in"):   # a changelog remark, not for readers
+                notes.append(text)
+    return {"version": version, "status": status, "updated": updated, "tiers": tiers, "stages": stages,
+            "return_loop": {"title": loop_title, "rows": rows, "notes": notes} if loop_title else None}

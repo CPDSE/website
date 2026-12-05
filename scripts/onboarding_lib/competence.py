@@ -89,8 +89,10 @@ def load(repo: Path, vocab: Vocab, warnings: list[str]) -> dict:
         )
 
     level_defs = {ld["level"]: ld for ld in model.get("levelDefs", [])}
-    if sorted(level_defs) != [1, 2, 3, 4, 5]:
-        raise BuildError("Competence model intro must define L1–L5")
+    # The model also defines L0 (Not taught). It has no indicator sentences, so the
+    # guide works with L1–L5 and mentions L0 where the levels are explained.
+    if not {1, 2, 3, 4, 5} <= set(level_defs) or set(level_defs) - {0, 1, 2, 3, 4, 5}:
+        raise BuildError("Competence model intro must define L1–L5 (L0 is optional)")
 
     domains: list[dict] = []
     subareas: list[dict] = []

@@ -51,7 +51,7 @@ def footer(ctx: Ctx) -> str:
     return f"""<footer class="site-footer">
 <div class="footer-inner">
 <p class="foot-lead">Built from <strong>{h(p.repo)}</strong> at commit <code>{h(p.short_sha)}</code>{h(dirty)}, {h(p.commit_date)}.
-Pharma Value Chain {h(s.vc['version'])} · PDS Competence Model (last changed {h(p.files['competence']['date'])}) · Pedagogic Practices {h(s.ped['version'])}.</p>
+Life of a Medicine Model {h(s.vc['version'])} · PDS Competence Model (last changed {h(p.files['competence']['date'])}) · Pedagogic Practices {h(s.ped['version'])}.</p>
 <p>Levels and teaching designs in the examples are illustrative, not assessments of real people.</p>
 <nav class="foot-nav" aria-label="Site">{ctx.a('', 'Start')}{ctx.a('tools/', 'Tools')}{ctx.a('search/', 'Search and index')}{ctx.a('about/', 'About this site')}</nav>
 </div>
