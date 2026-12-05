@@ -287,9 +287,13 @@ To check in phase 1: that the API returns recurring events in a usable form, and
 ## Build status (5 Dec 2026)
 
 - **Preview:** https://cpdse.github.io/website-next/ (marked noindex). The code is in the private repo `CPDSE/website-next`.
-- **Built:** the Astro shell with the four templates; Teach, Learn, Events, News and About; the people directory; learning resources; student projects; news and perspectives; contact and privacy. GitHub Actions builds it on every change and every night.
+- **Built:** the Astro shell with the four templates; Teach, Learn, Events, News and About; the people directory; learning resources; student projects; news and perspectives; scholarships, the drug design course, the fellow programme, visual identity, contact and privacy. GitHub Actions builds it on every change and every night.
+- **Checks in the build:** content fields, and every internal link. A failure stops the deploy and the last good version stays up.
+- **From data:** events from the calendar, calls that close by date, numbers counted at build, the data story chart, and the course list read from CPDSE-EDUX on GitHub.
+- **Old addresses:** every moved page redirects to its new home.
 - **Content source:** this repo. The build copies posts, projects, data files and images from `main` here, so the preview always shows current content.
-- **Not built yet:** the handbook export as the people source, events from Basecamp, the teacher's guide, the stepped data story, redirects, and a link check. The text on Teach, Learn and About is a first draft.
+- **Ready but switched off:** People and "How we work" read the handbook export as soon as the approved export is added here as `_data/handbook/`. Events read a calendar link as soon as `EVENTS_ICS_URL` is set.
+- **Not built yet:** the teacher's guide, the list of changed courses and the apps list. The text on Teach, Learn and About is a first draft.
 
 ## 7. What this proposal leaves out
 
