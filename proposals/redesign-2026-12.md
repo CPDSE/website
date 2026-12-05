@@ -266,6 +266,13 @@ Months are a guide. The order matters more than the dates.
 - **Language:** English, with single articles in Danish marked as such.
 - **Preview:** a preview site is set up under the CPDSE organisation on GitHub.
 
+- **Routes that were unknown (accepted 5 Dec 2026).** The picture is in [`_mock/data-routes.html`](_mock/data-routes.html).
+  - *Wider community of people:* one table in the handbook, kept by Jeppe and Cecilie, read by the export. It also carries the short research list, checked by the Research Community leads each season.
+  - *Courses changed with CPDSE:* one CSV in the `education_overview` repo, read by both the overview site and the website.
+  - *Courses in git:* one agreed GitHub topic on the course repos in CPDSE-EDUX. The build lists the public repos that carry it.
+  - *App collection:* a short list file of public teaching apps, kept by the infrastructure area.
+  - *Metrics:* the site shows only what the build can count from the other routes. Anything more waits for the metrics framework.
+
 ### The calendar: can it be a Basecamp calendar?
 
 Yes, on four conditions. This replaces the separate calendar the site mirrors today, so the team keeps one tool less.

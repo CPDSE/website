@@ -84,7 +84,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
   <header>
     <p class="eyebrow">CPDSE website redesign · 5 Dec 2026</p>
     <h1>Where the website's content comes from</h1>
-    <p class="lede">Each kind of content should have one primary source and one route to cpdse.dk. This page draws those routes as proposed, and marks the ones that are still unknown, each with a suggestion.</p>
+    <p class="lede">Each kind of content should have one primary source and one route to cpdse.dk. This page draws those routes as proposed, and marks the ones whose details are still to be confirmed. Morten accepted every suggestion on 5 December 2026.</p>
   </header>
 
   <section>
@@ -92,11 +92,11 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
     <div class="legend" aria-label="Legend">
       <span><svg width="44" height="10" aria-hidden="true"><line x1="0" y1="5" x2="44" y2="5" stroke="var(--ok)" stroke-width="2"/></svg>Works today</span>
       <span><svg width="44" height="10" aria-hidden="true"><line x1="0" y1="5" x2="44" y2="5" stroke="currentColor" stroke-width="2"/></svg>Decided, not built yet</span>
-      <span><svg width="44" height="10" aria-hidden="true"><line x1="0" y1="5" x2="44" y2="5" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 5"/></svg>Unknown: suggestion</span>
+      <span><svg width="44" height="10" aria-hidden="true"><line x1="0" y1="5" x2="44" y2="5" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 5"/></svg>Suggestion accepted, details to confirm</span>
     </div>
     <figure>
       <div class="scroll">
-        <svg class="flow" viewBox="0 0 1120 724" role="img" aria-label="Nine primary sources feed one nightly build, which produces seven groups of website pages. Four of the nine routes are still unknown.">
+        <svg class="flow" viewBox="0 0 1120 724" role="img" aria-label="Nine primary sources feed one nightly build, which produces seven groups of website pages. Four of the nine routes have an accepted suggestion with details still to confirm.">
           <defs>
             <marker id="h-plan" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path class="a-plan" d="M0,0 L9,4 L0,8 z"/></marker>
             <marker id="h-ok" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path class="a-ok" d="M0,0 L9,4 L0,8 z"/></marker>
@@ -212,7 +212,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
           <text class="s" x="834" y="691">directory, circles, responsibilities</text>
         </svg>
       </div>
-      <figcaption>Nine sources feed one build. The build is the only thing that writes the site, so a source that is wrong is fixed at the source. Four routes are unknown today and are drawn dashed. The table below says which content from each source lands on which page.</figcaption>
+      <figcaption>Nine sources feed one build. The build is the only thing that writes the site, so a source that is wrong is fixed at the source. Four routes are drawn dashed: their suggested route is accepted, but facts about the source are still to be confirmed. The table below says which content from each source lands on which page.</figcaption>
     </figure>
   </section>
 
@@ -223,7 +223,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <table>
         <thead><tr><th>Content</th><th>Primary source</th><th>Today</th><th>Proposed route</th><th>Lands on</th><th>Owner</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>People</td><td>Handbook directory</td><td><code>people.json</code>, edited by hand, last real update in May</td><td>Handbook writes a public export. A pull request carries it to the site</td><td>/about/people/</td><td>Jeppe and Cecilie</td><td><span class="chip unk">15 of 44 known</span></td></tr>
+          <tr><td>People</td><td>Handbook directory</td><td><code>people.json</code>, edited by hand, last real update in May</td><td>Handbook writes a public export. A pull request carries it to the site</td><td>/about/people/</td><td>Jeppe and Cecilie</td><td><span class="chip unk">15 of 44, rest accepted</span></td></tr>
           <tr><td>Circles, roles and responsibilities</td><td>Handbook circles</td><td>Hand-written HTML on About, in three versions</td><td>Same export as people</td><td>/about/how-we-work/</td><td>Handbook owner. Approved by Lykke, Morten or Jeppe</td><td><span class="chip plan">Export built, draft PR</span></td></tr>
           <tr><td>Events, code club dates, talks</td><td>One Basecamp schedule for public events</td><td>A separate calendar mirrored by a bot, plus two hand-typed lists</td><td>Build reads the schedule through the Basecamp API every night</td><td>Home, /events/, /learn/</td><td>Jeppe and Cecilie</td><td><span class="chip plan">Decided, schedule not made</span></td></tr>
           <tr><td>News</td><td>One file per post in the website repo</td><td>Same</td><td>Unchanged</td><td>Home, /news/</td><td>Jeppe and Cecilie</td><td><span class="chip ok">Works</span></td></tr>
@@ -231,12 +231,12 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
           <tr><td>Student projects</td><td>One file per project in the website repo</td><td>Same. Supervisors add them through a pre-filled editor</td><td>Unchanged, plus a closing date on each</td><td>/learn/projects/</td><td>The supervisor</td><td><span class="chip ok">Works</span></td></tr>
           <tr><td>Calls and courses with deadlines</td><td>One file per call in the website repo</td><td>Dates typed into page text</td><td>Each file has <code>opens</code> and <code>closes</code>. The nightly build closes it</td><td>/learn/, /teach/</td><td>Whoever runs the call ?</td><td><span class="chip plan">Decided, not built</span></td></tr>
           <tr><td>Learning resources</td><td><code>learning_resources.json</code> in the website repo (81 links)</td><td>Same, last changed in June</td><td>Unchanged, plus a yearly link check</td><td>/learn/resources/</td><td>?</td><td><span class="chip ok">Works</span></td></tr>
-          <tr><td>Courses changed with CPDSE</td><td>An Excel file in the <code>education_overview</code> repo</td><td>Shown only on a separate overview site. The front page number is typed</td><td>One CSV that both the overview and the website read</td><td>/teach/, Home</td><td>Curriculum leads ?</td><td><span class="chip unk">Unknown</span></td></tr>
-          <tr><td>Courses in git</td><td>Course repos in CPDSE-EDUX (16 public today)</td><td>One link to the GitHub organisation</td><td>Build lists the public repos that carry an agreed topic</td><td>/learn/, /teach/</td><td>Each course's teacher ?</td><td><span class="chip unk">Unknown</span></td></tr>
-          <tr><td>App collection</td><td>Teaching apps on AdaLab</td><td>Not on the site</td><td>A short list of public apps: name, course, link</td><td>/learn/, /teach/</td><td>?</td><td><span class="chip unk">Unknown</span></td></tr>
+          <tr><td>Courses changed with CPDSE</td><td>An Excel file in the <code>education_overview</code> repo</td><td>Shown only on a separate overview site. The front page number is typed</td><td>One CSV that both the overview and the website read</td><td>/teach/, Home</td><td>Curriculum leads ?</td><td><span class="chip unk">Accepted, to confirm</span></td></tr>
+          <tr><td>Courses in git</td><td>Course repos in CPDSE-EDUX (16 public today)</td><td>One link to the GitHub organisation</td><td>Build lists the public repos that carry an agreed topic</td><td>/learn/, /teach/</td><td>Each course's teacher ?</td><td><span class="chip unk">Accepted, to confirm</span></td></tr>
+          <tr><td>App collection</td><td>Teaching apps on AdaLab</td><td>Not on the site</td><td>A short list of public apps: name, course, link</td><td>/learn/, /teach/</td><td>?</td><td><span class="chip unk">Accepted, to confirm</span></td></tr>
           <tr><td>Core models and teacher's guide</td><td><code>cpdse-reference-models</code></td><td>A hidden site, built by hand and committed</td><td>The generator runs in the build</td><td>/teach/models/</td><td>Models' owner</td><td><span class="chip plan">Decided, repo is private</span></td></tr>
-          <tr><td>Headline numbers and metrics</td><td>The routes above, and the metrics framework</td><td>Four typed numbers that disagree with the data</td><td>Counted at build time. Nothing typed</td><td>Home, /about/</td><td>No one: computed</td><td><span class="chip unk">Unknown beyond counts</span></td></tr>
-          <tr><td>Research in short</td><td>?</td><td>285 hand-written lines on one page</td><td>A short list: group, field, university, link out</td><td>/about/</td><td>?</td><td><span class="chip unk">Unknown</span></td></tr>
+          <tr><td>Headline numbers and metrics</td><td>The routes above, and the metrics framework</td><td>Four typed numbers that disagree with the data</td><td>Counted at build time. Nothing typed</td><td>Home, /about/</td><td>No one: computed</td><td><span class="chip unk">Accepted, to confirm</span></td></tr>
+          <tr><td>Research in short</td><td>?</td><td>285 hand-written lines on one page</td><td>A short list: group, field, university, link out</td><td>/about/</td><td>?</td><td><span class="chip unk">Accepted, to confirm</span></td></tr>
           <tr><td>Data story</td><td>ClinicalTrials.gov, PubMed, Protein Data Bank</td><td>A data file in the repo</td><td>Unchanged, refreshed once a year</td><td>Home</td><td>Website editor</td><td><span class="chip ok">Works</span></td></tr>
         </tbody>
       </table>
@@ -244,62 +244,62 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
   </section>
 
   <section>
-    <h2>What is unknown, and a suggestion for each</h2>
+    <h2>What is unknown, and the accepted suggestion for each</h2>
     <div class="open">
       <article>
         <h3>The wider community of people</h3>
         <dl>
           <dt class="q">Unknown</dt><dd>The website shows 44 people. The handbook has 15: the Mission circle, the Nucleus and the leads. The other 30 have no primary source.</dd>
-          <dt class="a">Suggestion</dt><dd>One table in the handbook, one row per person: name, title, affiliation, link to their own page. Jeppe and Cecilie keep it. The export reads it next to the directory.</dd>
+          <dt class="a">Accepted</dt><dd>One table in the handbook, one row per person: name, title, affiliation, link to their own page. Jeppe and Cecilie keep it. The export reads it next to the directory.</dd>
         </dl>
       </article>
       <article>
         <h3>Courses changed with CPDSE</h3>
         <dl>
           <dt class="q">Unknown</dt><dd>The list lives in an Excel file, last updated in August. It is not clear who keeps it, or whether a second copy exists elsewhere.</dd>
-          <dt class="a">Suggestion</dt><dd>Make one CSV in that repo the source: course, programme, university, what changed, link to the material. The overview site and the website both read it. The count on the front page comes from it.</dd>
+          <dt class="a">Accepted</dt><dd>Make one CSV in that repo the source: course, programme, university, what changed, link to the material. The overview site and the website both read it. The count on the front page comes from it.</dd>
         </dl>
       </article>
       <article>
         <h3>Courses in git</h3>
         <dl>
           <dt class="q">Unknown</dt><dd>CPDSE-EDUX has 16 public repos, with a naming rule and a course template. Nothing marks which ones are courses ready to show, and six more are private.</dd>
-          <dt class="a">Suggestion</dt><dd>Agree one GitHub topic, for example <code>cpdse-course</code>. The build lists every public repo that carries it, with its description. The same count serves the open-access reporting.</dd>
+          <dt class="a">Accepted</dt><dd>Agree one GitHub topic, for example <code>cpdse-course</code>. The build lists every public repo that carries it, with its description. The same count serves the open-access reporting.</dd>
         </dl>
       </article>
       <article>
         <h3>App collection</h3>
         <dl>
           <dt class="q">Unknown</dt><dd>I found the template for lab-exercise apps, but no list of the apps that run, and no rule for which are public.</dd>
-          <dt class="a">Suggestion</dt><dd>A short list file kept by the infrastructure area: name, course, link, public or not. The site shows the public ones. If AdaLab can list its apps, the build reads that later.</dd>
+          <dt class="a">Accepted</dt><dd>A short list file kept by the infrastructure area: name, course, link, public or not. The site shows the public ones. If AdaLab can list its apps, the build reads that later.</dd>
         </dl>
       </article>
       <article>
         <h3>Metrics</h3>
         <dl>
           <dt class="q">Unknown</dt><dd>The metrics framework is internal. Which of its metrics may be public, and where their figures are stored, is not decided.</dd>
-          <dt class="a">Suggestion</dt><dd>The site shows only what the build can count from the other routes: people, courses changed, open course repos, talks and events held. Anything more waits for the framework, and then arrives as one season file.</dd>
+          <dt class="a">Accepted</dt><dd>The site shows only what the build can count from the other routes: people, courses changed, open course repos, talks and events held. Anything more waits for the framework, and then arrives as one season file.</dd>
         </dl>
       </article>
       <article>
         <h3>Events from Basecamp</h3>
         <dl>
           <dt class="q">Unknown</dt><dd>The public events schedule does not exist yet. I have not checked how the API returns repeating events, or whether a shared account can hold the key.</dd>
-          <dt class="a">Suggestion</dt><dd>Create the schedule, and test the route with the code club dates first. Start each title with its type, such as "Code club KU:".</dd>
+          <dt class="a">Accepted</dt><dd>Create the schedule, and test the route with the code club dates first. Start each title with its type, such as "Code club KU:".</dd>
         </dl>
       </article>
       <article>
         <h3>Research in short</h3>
         <dl>
           <dt class="q">Unknown</dt><dd>No source and no owner for the short list of groups and PhD projects.</dd>
-          <dt class="a">Suggestion</dt><dd>Use the same handbook table as the wider community, with a field for the group. The Research Community leads check it once a season.</dd>
+          <dt class="a">Accepted</dt><dd>Use the same handbook table as the wider community, with a field for the group. The Research Community leads check it once a season.</dd>
         </dl>
       </article>
       <article>
         <h3>Private sources</h3>
         <dl>
           <dt class="q">Unknown</dt><dd>The handbook and the core models are private repos. A public build cannot read them.</dd>
-          <dt class="a">Suggestion</dt><dd>The handbook pushes its export by pull request, so private fields never leave it. The core models repo becomes public, as planned, or the build gets a read-only key.</dd>
+          <dt class="a">Accepted</dt><dd>The handbook pushes its export by pull request, so private fields never leave it. The core models repo becomes public, as planned, or the build gets a read-only key.</dd>
         </dl>
       </article>
     </div>
