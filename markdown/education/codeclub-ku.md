@@ -188,8 +188,7 @@ permalink: /codeclub-ku/
   <div class="ku-section">
     <h2>📅 ⏰ UPCOMING EVENT ⏰ 📅</h2>
     <p id="ku-rotating-text">
-      2nd SESSION<br>
-      23/04/2026 from 16:00 to 18:00<br>
+      NEXT SESSION TO BE ANNOUNCED<br>
       KU, building 21, CPDSE 1st floor (up the stairs, behind the elevator)
     </p>
     <div class="ku-map-wrap">

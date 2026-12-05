@@ -18,6 +18,10 @@ collections:
 
 defaults:
   - scope:
+      path: "reference-models"   # noindex onboarding site: keep out of sitemap.xml
+    values:
+      sitemap: false
+  - scope:
       path: ""
       type: perspectives
     values:
@@ -38,12 +42,22 @@ exclude:
   - docs/                      # internal reference screenshots
   - CLAUDE.md                  # repo-only guidance (stays in git, just not published)
   - README.md                  # repo-only guidance (stays in git, just not published)
+  - AGENTS.md                  # repo-only guidance
+  - COMMIT_GUIDE.md            # repo-only guidance
+  - DESIGN_PRINCIPLES.md       # repo-only guidance
+  - QUICK_REFERENCE.md         # repo-only guidance
+  - INTEGRATION_READY.md       # repo-only guidance
+  - DESIGN_KIT_INTEGRATION_ANALYSIS.md  # repo-only guidance
+  - DESIGN_KIT_INTEGRATION_NOTES.md     # repo-only guidance
+  - design-kit/                # repo-only design guidance
+  - proposals/                 # internal proposals and audits
   - reference-models/README.md # build notes for the generated reference-models site
   - Gemfile
   - Gemfile.lock
 
 plugins:
   - jekyll-feed
+  - jekyll-sitemap
 
 nav:
   - title: News & Events

@@ -1,6 +1,7 @@
 ---
 title: "Faglighed og tværfaglighed – i en verden med AI"
 date: 2026-11-06
+lang: da
 author: "Morten Lindow"
 author_role: "Professor and Centre Leader, CPDSE"
 description: Alle testede AI-modeller kan bestå vores bachelor i farmaci. Hvad betyder det for faglighed og tværfaglighed i life science-uddannelserne?
