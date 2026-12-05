@@ -292,7 +292,8 @@ To check in phase 1: that the API returns recurring events in a usable form, and
 - **From data:** events from the calendar, calls that close by date, numbers counted at build, the data story chart, and the course list read from CPDSE-EDUX on GitHub.
 - **Old addresses:** every moved page redirects to its new home.
 - **Content source:** this repo. The build copies posts, projects, data files and images from `main` here, so the preview always shows current content.
-- **Ready but switched off:** People and "How we work" read the handbook export as soon as the approved export is added here as `_data/handbook/`. Events read a calendar link as soon as `EVENTS_ICS_URL` is set.
+- **From the handbook:** People and "How we work" are built from the handbook export in `_data/handbook/` here (approved by Morten on 5 Dec 2026). A new export is added by pull request after approval.
+- **Ready but switched off:** events read a calendar link as soon as `EVENTS_ICS_URL` is set.
 - **Not built yet:** the teacher's guide, the list of changed courses and the apps list. The text on Teach, Learn and About is a first draft.
 
 ## 7. What this proposal leaves out
