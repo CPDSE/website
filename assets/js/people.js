@@ -219,10 +219,10 @@
         </select>
       </label>
       <label class="dir__filter">
-        <span class="dir__filter-label sr-only">Search by name, research, or skill</span>
+        <span class="dir__filter-label sr-only">Search by name or title</span>
         <input class="dir__filter-search" type="search" data-filter="q"
-               placeholder="Search name, research, skill…"
-               aria-label="Search by name, research area, or skill" />
+               placeholder="Search name or title…"
+               aria-label="Search by name or title" />
       </label>`;
 
     const named = people.filter(p => !p.placeholder);

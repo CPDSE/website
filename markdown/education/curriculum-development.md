@@ -79,7 +79,7 @@ sections:
 
   - color: sage-green
     title: "How to Include Data Science in Education"
-    intro: "Data science is more than programming. It originates in algorithmic thinking and data literacy, extending to the application of advanced algorithms and ethical judgment. Some practical ways to include data science in the curricular are:"
+    intro: "Data science is more than programming. It originates in algorithmic thinking and data literacy, extending to the application of advanced algorithms and ethical judgment. Some practical ways to include data science in the curriculum are:"
     card_columns: 3
     card_color: soft-white
     cards:
@@ -92,10 +92,18 @@ sections:
         content: |
           - Use Quarto
           - Integrate code, results, and interpretation
-          - Directly exportable (HTML, PDF, WOrd) and reproducible
+          - Directly exportable (HTML, PDF, Word) and reproducible
       - title: Interactive apps
         content: |
           - Build interactive Shiny or Streamlit apps
           - Turn an analysis into a shareable tool
           - Allows data exploration without coding
+
+  - color: forest-green
+    eyebrow: Get in touch
+    title: "Want to bring data science into your course?"
+    content: |
+      Contact **Lykke Pedersen** or **Sebastian Jakobsen** at CPDSE.
+
+      <a class="btn btn-primary" href="mailto:contact@cpdse.dk?subject=Curriculum%20Development">Email us</a>
 ---

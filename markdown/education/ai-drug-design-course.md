@@ -3,7 +3,7 @@ layout: sectioned-page
 title: "AI- & Data-Driven Drug Design – An Introduction"
 eyebrow: Course · Open to industry
 permalink: /ai-drug-design-course/
-description: "A one-week, hands-on course at the University of Copenhagen, 9–13 November 2026. Open to pharma and biotech professionals; apply by 30 October."
+description: "A one-week, hands-on course at the University of Copenhagen, held 9–13 November 2026. Applications for the 2026 course are closed."
 css: /assets/css/pdf-preview.css
 
 sections:
@@ -25,15 +25,13 @@ sections:
           - **Who:** pharma and biotech professionals with a background in pharmacy, chemistry, biology, medicine or similar. PhD enrolment has closed.
           - **Fee:** DKK 8,040 for industry participants
           - **Level:** introductory, PhD level (4 ECTS), taught in English
-          - **Apply:** email [david.gloriam@sund.ku.dk](mailto:david.gloriam@sund.ku.dk?subject=Application%3A%20AI-%20%26%20data-driven%20drug%20design%20course%2C%209%E2%80%9313%20November%202026&body=Dear%20David%20Gloriam%2C%0A%0AI%20would%20like%20to%20apply%20for%20a%20place%20on%20the%20AI-%20%26%20Data-Driven%20Drug%20Design%20course%20%289%E2%80%9313%20November%202026%29%20as%20an%20industry%20participant.%0A%0AName%3A%0AOrganisation%3A%0APosition%3A%0AEmail%3A%0A%0AKind%20regards%2C%0A) by Friday 30 October 2026
+          - **Apply:** applications for the 2026 course are closed
 
   - color: forest-green
     eyebrow: How to apply
-    title: "Apply by 30 October 2026"
+    title: "The 2026 course has been held"
     content: |
-      This year's remaining places are for professionals from the pharmaceutical and biotech industry. A short email to course director [Professor David Gloriam](https://researchprofiles.ku.dk/en/persons/david-e-gloriam/){:target="_blank" rel="noopener"} at [david.gloriam@sund.ku.dk](mailto:david.gloriam@sund.ku.dk?subject=Application%3A%20AI-%20%26%20data-driven%20drug%20design%20course%2C%209%E2%80%9313%20November%202026&body=Dear%20David%20Gloriam%2C%0A%0AI%20would%20like%20to%20apply%20for%20a%20place%20on%20the%20AI-%20%26%20Data-Driven%20Drug%20Design%20course%20%289%E2%80%9313%20November%202026%29%20as%20an%20industry%20participant.%0A%0AName%3A%0AOrganisation%3A%0APosition%3A%0AEmail%3A%0A%0AKind%20regards%2C%0A) by **Friday 30 October 2026** is enough. The button below opens a ready-made email.
-
-      <a class="btn btn-primary" href="mailto:david.gloriam@sund.ku.dk?subject=Application%3A%20AI-%20%26%20data-driven%20drug%20design%20course%2C%209%E2%80%9313%20November%202026&body=Dear%20David%20Gloriam%2C%0A%0AI%20would%20like%20to%20apply%20for%20a%20place%20on%20the%20AI-%20%26%20Data-Driven%20Drug%20Design%20course%20%289%E2%80%9313%20November%202026%29%20as%20an%20industry%20participant.%0A%0AName%3A%0AOrganisation%3A%0APosition%3A%0AEmail%3A%0A%0AKind%20regards%2C%0A">Email David Gloriam to apply</a>
+      The course ran 9–13 November 2026 and applications are closed. To ask about a future edition, email course director [Professor David Gloriam](https://researchprofiles.ku.dk/en/persons/david-e-gloriam/){:target="_blank" rel="noopener"} at [david.gloriam@sund.ku.dk](mailto:david.gloriam@sund.ku.dk).
 
   - color: mint-gray
     eyebrow: Learning objectives
@@ -312,9 +310,7 @@ sections:
 
   - color: forest-green
     id: apply
-    title: "Interested? Get in touch by 30 October"
+    title: "Interested in a future edition?"
     content: |
-      Email course director Professor David Gloriam at [david.gloriam@sund.ku.dk](mailto:david.gloriam@sund.ku.dk?subject=Application%3A%20AI-%20%26%20data-driven%20drug%20design%20course%2C%209%E2%80%9313%20November%202026&body=Dear%20David%20Gloriam%2C%0A%0AI%20would%20like%20to%20apply%20for%20a%20place%20on%20the%20AI-%20%26%20Data-Driven%20Drug%20Design%20course%20%289%E2%80%9313%20November%202026%29%20as%20an%20industry%20participant.%0A%0AName%3A%0AOrganisation%3A%0APosition%3A%0AEmail%3A%0A%0AKind%20regards%2C%0A) by **Friday 30 October 2026**. Read more about him on his [KU research profile](https://researchprofiles.ku.dk/en/persons/david-e-gloriam/){:target="_blank" rel="noopener"}.
-
-      <a class="btn btn-primary" href="mailto:david.gloriam@sund.ku.dk?subject=Application%3A%20AI-%20%26%20data-driven%20drug%20design%20course%2C%209%E2%80%9313%20November%202026&body=Dear%20David%20Gloriam%2C%0A%0AI%20would%20like%20to%20apply%20for%20a%20place%20on%20the%20AI-%20%26%20Data-Driven%20Drug%20Design%20course%20%289%E2%80%9313%20November%202026%29%20as%20an%20industry%20participant.%0A%0AName%3A%0AOrganisation%3A%0APosition%3A%0AEmail%3A%0A%0AKind%20regards%2C%0A">Email David Gloriam</a>
+      Email course director Professor David Gloriam at [david.gloriam@sund.ku.dk](mailto:david.gloriam@sund.ku.dk). Read more about him on his [KU research profile](https://researchprofiles.ku.dk/en/persons/david-e-gloriam/){:target="_blank" rel="noopener"}.
 ---

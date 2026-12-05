@@ -45,11 +45,9 @@ sections:
     eyebrow: Apply
     title: Submission procedure and deadline
     content: |
-      The deadline for application submission is **30 November 2026**.
+      This call closed on **30 November 2026**. Applications are no longer accepted.
 
       The applications will be reviewed by Judith Kuntsche, Philipp Hans, and Tommy Johansen.
-
-      <a class="btn btn-primary" href="https://www.survey-xact.dk/LinkCollector?key=RWHQWEGDLPC2">Submit application</a>
 
       For further inquiries, please contact [funding@cpdse.dk](mailto:funding@cpdse.dk).
 ---
