@@ -98,7 +98,6 @@ sections:
           - Build interactive Shiny or Streamlit apps
           - Turn an analysis into a shareable tool
           - Allows data exploration without coding
----
 
   - color: forest-green
     eyebrow: Get in touch
@@ -107,3 +106,4 @@ sections:
       Contact **Lykke Pedersen** or **Sebastian Jakobsen** at CPDSE.
 
       <a class="btn btn-primary" href="mailto:contact@cpdse.dk?subject=Curriculum%20Development">Email us</a>
+---
