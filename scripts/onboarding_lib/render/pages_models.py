@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from .. import BuildError
 from ..text import h, inline_md, strip_md
 from . import components as C
 from .core import Ctx, Page
@@ -143,7 +144,7 @@ def stage_page(site, sid: str) -> Page:
                 n = len({t["slug"] for t in tools})
                 label = ctx.a(site.u_sub(said), h(site.sub_by_id[said]["name"])) if said else f'<span class="muted">{h(d["name"])}, no sub-area given</span>'
                 lis.append(f'<li>{label}</li>')
-            blocks.append(f'<li class="conn-domain"><span class="conn-domain-name">{ctx.a(site.u_domain(did), h(d["name"]))}</span><ul>{"".join(lis)}</ul></li>')
+            blocks.append(f'<li class="conn-domain"><span class="conn-domain-name">{ctx.a(site.u_domain(did), ctx.icon(C.domain_icon_id(d), "ico ico-domain") + h(d["name"]))}</span><ul>{"".join(lis)}</ul></li>')
         conn = f'<ul class="conn-list">{"".join(blocks)}</ul>'
     else:
         conn = '<p class="empty">None listed yet.</p>'
@@ -184,6 +185,7 @@ def what_overview(site) -> Page:
     for cp in site.comp["competencies"]:
         names_count[cp["name"].lower()] = names_count.get(cp["name"].lower(), 0) + 1
     doms = []
+    blurbs = site.config.get("domain_blurbs", {})
     for d in site.comp["domains"]:
         cards = []
         for sa in d["subareas"]:
@@ -193,10 +195,18 @@ def what_overview(site) -> Page:
             cards.append(f'<li class="card card-what"><h3 class="card-title">{ctx.a(site.u_sub(sa["id"]), h(sa["name"]), cls="card-link")}</h3>'
                          f'{ex_note}'
                          f'<ul class="card-comps">{comps}</ul></li>')
-        doms.append(f'<section class="domain-section" id="{d["id"]}" aria-labelledby="{d["id"]}-h">'
-                    f'<h2 id="{d["id"]}-h" class="section-title"><span class="step-num">Domain {d["order"]}</span> {h(d["name"])}</h2>'
-                    f'<ul class="cards cards-what">{"".join(cards)}</ul></section>')
-    body = f'{head}<div class="wrap">{scale_html}{"".join(doms)}</div>'
+        if d["id"] not in blurbs:
+            raise BuildError(f"site.json: domain_blurbs has no text for domain '{d['id']}'")
+        n_sub = len(d["subareas"])
+        doms.append(f'<section class="domain-section domain-row" id="{d["id"]}" aria-labelledby="{d["id"]}-h">'
+                    f'<span class="domain-ico">{ctx.icon(C.domain_icon_id(d), "ico")}</span>'
+                    f'<h3 id="{d["id"]}-h" class="domain-name">{h(d["name"])}</h3>'
+                    f'<p class="domain-blurb">{h(blurbs[d["id"]])}</p>'
+                    f'<details class="domain-fold"><summary>Browse the {n_sub} sub-areas</summary>'
+                    f'<ul class="cards cards-what">{"".join(cards)}</ul></details></section>')
+    doms_html = (f'<section aria-labelledby="doms-h"><h2 id="doms-h" class="section-title">The {len(doms)} domains</h2>'
+                 f'<div class="domain-rows">{"".join(doms)}</div></section>')
+    body = f'{head}<div class="wrap">{scale_html}{doms_html}</div>'
     search = [_entry("PDS Competence Model", "model", "what", path, "What", "7 domains, 30 sub-areas, 123 competencies, rated L1–L5",
                      "competence competency model what pds")]
     for d in site.comp["domains"]:
@@ -216,7 +226,7 @@ def subarea_page(site, said: str) -> Page:
     head = C.page_head(ctx, model="what",
                        crumbs_items=[("Start", ""), ("What", "what/"), (d["name"], site.u_domain(d["id"])), (sa["name"], None)],
                        eyebrow_text=f"What · {d['name']}", title=sa["name"],
-                       meta_html=C.chip(f'{len(sa["competencies"])} competencies'),
+                       meta_html=C.domain_chip(ctx, d) + C.chip(f'{len(sa["competencies"])} competencies'),
                        strip_html=C.subarea_strip(ctx, said))
 
     stack_text = re.sub(r"\(\s+`", "(`", re.sub(r"`\s+([,)])", r"`\1", sa["stack"]))
@@ -291,7 +301,7 @@ def competency_page(site, comp: dict) -> Page:
                        crumbs_items=[("Start", ""), ("What", "what/"), (d["name"], site.u_domain(d["id"])),
                                      (sa["name"], site.u_sub(said)), (comp["name"], None)],
                        eyebrow_text=f"What · {sa['name']}", title=comp["name"],
-                       meta_html=C.chip(f"{d['name']} › {sa['name']}", "chip-soft"),
+                       meta_html=C.domain_chip(ctx, d, sa["name"]),
                        strip_html=C.subarea_strip(ctx, said))
     ladder = (f'<section aria-labelledby="lv-h"><h2 id="lv-h" class="section-title">What each level looks like</h2>'
               f'{C.ladder(ctx, comp)}</section>')

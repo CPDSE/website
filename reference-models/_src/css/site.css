@@ -237,6 +237,25 @@ a.strip-group-name:hover { color: var(--m-ink); text-decoration: underline; }
 .card-comps a:hover { color: var(--what-ink); }
 .card-comps { list-style: none; display: grid; gap: 0.2rem; font-size: 0.9rem; margin-top: 0.25rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
 
+.ico-domain { margin-right: 0.35em; }
+.chip-domain { text-decoration: none; }
+.chip-domain:hover { text-decoration: underline; }
+.domain-rows .domain-row { grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 1rem; }
+.domain-row > * { grid-column: 2; }
+.domain-row > .domain-ico { grid-column: 1; grid-row: 1 / span 3; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--what-tint); color: var(--what-ink); display: grid; place-items: center; }
+.domain-ico .ico { width: 2rem; height: 2rem; }
+@media (max-width: 640px) {
+  .domain-rows .domain-row { grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.75rem; }
+  .domain-row > .domain-ico { width: 2.5rem; height: 2.5rem; grid-row: 1; }
+  .domain-ico .ico { width: 1.35rem; height: 1.35rem; }
+}
+.domain-rows { display: grid; border-top: 1px solid var(--line); margin-top: 1rem; }
+.domain-rows .domain-row { margin-top: 0; padding: 1.25rem 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.35rem; }
+.domain-name { font-size: 1.35rem; line-height: 1.25; font-weight: 600; color: var(--what-ink); }
+.domain-blurb { max-width: 62ch; }
+.domain-fold > summary { cursor: pointer; font-size: 0.95rem; font-weight: 600; color: var(--muted); min-height: 1.75rem; padding-top: 0.2rem; width: fit-content; }
+.domain-fold > summary:hover, .domain-fold[open] > summary { color: var(--ink); }
+.domain-fold[open] > summary { margin-bottom: 0.9rem; }
 .tier-section, .domain-section { margin-top: 2.75rem; scroll-margin-top: 6rem; }
 .read-note { color: var(--muted); max-width: 70ch; padding: 0.85rem 1rem; border-left: 3px solid var(--m-fill); background: var(--surface); border-radius: 0 6px 6px 0; }
 

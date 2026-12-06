@@ -237,7 +237,7 @@
   ],
   "generator": "scripts/build_onboarding.py",
   "source": {
-    "commit_date": "2026-12-03",
+    "commit_date": "2026-12-06",
     "dirty": false,
     "files": {
       "competence": {
@@ -267,7 +267,7 @@
       }
     },
     "repo": "CPDSE/cpdse-reference-models",
-    "sha": "589c8aff901900c0e84137fcae5f192c1928a253"
+    "sha": "bfd506d8e8b910b68dedebc5ba2d11c30b926953"
   },
   "versions": {
     "competence": null,
