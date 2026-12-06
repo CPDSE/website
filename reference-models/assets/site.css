@@ -255,7 +255,8 @@ h1 { overflow-wrap: anywhere; font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3rem); li
 a.strip-group-name:hover { color: var(--m-ink); text-decoration: underline; }
 .strip-cells { list-style: none; display: flex; gap: 2px; }
 .strip-cells > li { flex: 1 1 0; min-width: 1.9rem; }
-.strip-what .strip-cells > li { min-width: 2.2rem; }
+.strip-what .strip-cells > li { min-width: 1.15rem; }
+.strip-what .cell { min-height: 1.5rem; padding: 0; }
 .cell { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 1.9rem; padding: 0.2rem 0.35rem; border-radius: 4px; background: var(--m-tint); color: var(--m-ink); text-decoration: none; font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; border: 1px solid transparent; }
 .cell { border-color: color-mix(in srgb, var(--m-fill) 30%, transparent); }
 .cell:hover { border-color: var(--m-fill); }

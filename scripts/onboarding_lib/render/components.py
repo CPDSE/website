@@ -134,8 +134,9 @@ def _strip(ctx: Ctx, model: str, label: str, groups: list, compact: bool, extra_
             cur = ' aria-current="page"' if state == "current" else ""
             cls = "cell" + (f" is-{state}" if state in ("on", "also") else "")
             note = {"on": " (anchored here)", "also": " (also touches)"}.get(state, "")
-            lis.append(f'<li><a class="{cls}" href="{h(ctx.href(href))}"{cur}>'
-                       f'<span class="cell-n" aria-hidden="true">{h(n_label)}</span>'
+            num = f'<span class="cell-n" aria-hidden="true">{h(n_label)}</span>' if n_label else ""
+            lis.append(f'<li><a class="{cls}" href="{h(ctx.href(href))}" title="{h(name)}"{cur}>'
+                       f'{num}'
                        f'<span class="cell-name">{h(name)}{h(note)}</span></a></li>')
         glabel_html = (ctx.icon(gicon[0], "ico ico-domain") if gicon else "") + h(glabel)
         gname = ctx.a(ghref, glabel_html, cls="strip-group-name") if ghref else f'<span class="strip-group-name">{glabel_html}</span>'
@@ -161,8 +162,8 @@ def subarea_strip(ctx: Ctx, current: str | None = None) -> str:
     s = ctx.site
     groups = []
     for d in s.comp["domains"]:
-        cells = [(f'{d["order"]}.{i}', sa["name"], s.u_sub(sa["id"]), "current" if sa["id"] == current else "")
-                 for i, sa in enumerate(d["subareas"], start=1)]
+        cells = [("", sa["name"], s.u_sub(sa["id"]), "current" if sa["id"] == current else "")
+                 for sa in d["subareas"]]
         groups.append((d["name"], s.u_domain(d["id"]), cells, domain_icon_id(d)))
     return _strip(ctx, "what", "Sub-areas of the competence model", groups, True)
 
