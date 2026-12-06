@@ -99,7 +99,7 @@ def where_overview(site) -> Page:
         f'<figure class="wheel-fig"><div class="wheel-box">{life_wheel(ctx)}'
         f'<ul class="wheel-key">{"".join(keys)}{loop_line}'
         '<li><span class="wk-sw wk-thread" aria-hidden="true"></span><span><strong>Data science</strong><br>The gold ring: it runs through every substep.</span></li></ul></div>'
-        '<figcaption>Each segment is a substep. Choose one to open it; the numbers match the cards below.</figcaption></figure></section>')
+        '<figcaption>Each segment is a substep. Point at one to see its name in the middle, and choose it to open it. The numbers match the cards below.</figcaption></figure></section>')
     body = f'{head}<div class="wrap">{wheel_html}{copy(ctx, "where-read.html")}{"".join(tiers)}{_return_loop(site)}</div>'
     search = [_entry("Life of a Medicine", "model", "where", path, "Where",
                      f"The life of a medicine in {len(site.tiers)} phases and {len(site.stages)} substeps", "life of a medicine value chain pipeline where")]

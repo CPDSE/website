@@ -230,17 +230,32 @@ def life_wheel(ctx: Ctx, title_id: str = "wheel-title") -> str:
             b0, b1 = idx * step + gap / 2, (idx + 1) * step - gap / 2
             mx, my = pt((r1 + r2) / 2, (b0 + b1) / 2)
             nx, ny = pt(r_thread, (b0 + b1) / 2)
-            out.append(f'<a class="w-seg w-p{k}" href="{h(ctx.href(s.u_stage(sid)))}"><title>{st["order"]}. {h(st["display_name"])}</title>'
-                       f'<path d="{sector(b0, b1)}"/><text x="{mx:.1f}" y="{my + 8:.1f}" text-anchor="middle">{st["order"]}</text></a>')
+            # The name shows in the hub while the pointer or the keyboard focus is on the segment.
+            lines, cur = [], ""
+            for w in st["display_name"].split():
+                if cur and len(cur) + len(w) + 1 > 19:
+                    lines.append(cur)
+                    cur = w
+                else:
+                    cur = f"{cur} {w}".strip()
+            lines.append(cur)
+            y0 = c + 14 - (len(lines) - 1) * 15
+            name = "".join(f'<tspan x="{c:.0f}" dy="{0 if j == 0 else 30}">{h(t_)}</tspan>' for j, t_ in enumerate(lines))
+            tip = (f'<g class="w-tip" aria-hidden="true"><text class="w-tip-k" x="{c:.0f}" y="{y0 - 34:.0f}" text-anchor="middle">'
+                   f'SUBSTEP {st["order"]} · {h(t["name"].upper())}</text>'
+                   f'<text class="w-tip-n" x="{c:.0f}" y="{y0:.0f}" text-anchor="middle">{name}</text></g>')
+            out.append(f'<a class="w-seg w-p{k}" href="{h(ctx.href(s.u_stage(sid)))}" aria-label="{st["order"]}. {h(st["display_name"])}">'
+                       f'<path d="{sector(b0, b1)}"/><text class="w-num" x="{mx:.1f}" y="{my + 8:.1f}" text-anchor="middle">{st["order"]}</text>{tip}</a>')
             out.append(f'<circle class="w-node" cx="{nx:.1f}" cy="{ny:.1f}" r="5"/>')
             idx += 1
     # the loop: from the last substep back to the first, across the top
     (tx, ty), (ux, uy), (vx, vy) = pt(338, 9.5), pt(347, 5.5), pt(329, 5.5)
     out.append(f'<path class="w-loop" d="{arc(338, 351, 368)}"/>')
     out.append(f'<path class="w-loop-head" d="M{ux:.1f} {uy:.1f}L{tx:.1f} {ty:.1f}L{vx:.1f} {vy:.1f}"/>')
+    out.append('<g class="w-hub">')
     out.append(f'<text class="w-hub-t" x="{c:.0f}" y="{c - 26:.0f}" text-anchor="middle">The life</text>'
                f'<text class="w-hub-t" x="{c:.0f}" y="{c + 12:.0f}" text-anchor="middle">of a medicine</text>'
                f'<text class="w-hub-s" x="{c:.0f}" y="{c + 48:.0f}" text-anchor="middle">{n} substeps · {len(s.tiers)} phases</text>'
-               f'<text class="w-hub-d" x="{c:.0f}" y="{c + 78:.0f}" text-anchor="middle">DATA SCIENCE IN EVERY STEP</text>')
+               f'<text class="w-hub-d" x="{c:.0f}" y="{c + 78:.0f}" text-anchor="middle">DATA SCIENCE IN EVERY STEP</text></g>')
     out.append("</svg>")
     return "".join(out)
