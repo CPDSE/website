@@ -47,13 +47,11 @@ def header(ctx: Ctx, model: str) -> str:
 def footer(ctx: Ctx) -> str:
     s = ctx.site
     p = s.prov
-    dirty = " (with uncommitted changes)" if p.dirty else ""
     return f"""<footer class="site-footer">
 <div class="footer-inner">
-<p class="foot-lead">Built from <strong>{h(p.repo)}</strong> at commit <code>{h(p.short_sha)}</code>{h(dirty)}, {h(p.commit_date)}.
-Life of a Medicine Model {h(s.vc['version'])} · PDS Competence Model (last changed {h(p.files['competence']['date'])}) · Pedagogic Practices {h(s.ped['version'])}.</p>
+<p class="foot-lead">The models on this site are as of {h(p.commit_date)}. {ctx.a('about/', 'Sources and versions')}.</p>
 <p>Levels and teaching designs in the examples are illustrative, not assessments of real people.</p>
-<nav class="foot-nav" aria-label="Site">{ctx.a('', 'Start')}{ctx.a('tools/', 'Tools')}{ctx.a('search/', 'Search and index')}{ctx.a('about/', 'About this site')}</nav>
+<nav class="foot-nav" aria-label="Site">{ctx.a('', 'Start')}{ctx.a('tools/', 'Commonly used methods')}{ctx.a('search/', 'Search and index')}{ctx.a('about/', 'About this site')}</nav>
 </div>
 </footer>"""
 

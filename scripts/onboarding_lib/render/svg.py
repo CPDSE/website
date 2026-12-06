@@ -26,7 +26,7 @@ def value_competence_map(ctx: Ctx, title_id: str = "map-title") -> str:
     height = top + row_h * len(doms) + 50
 
     out = [f'<svg class="fig-map" viewBox="0 0 960 {height}" role="group" aria-labelledby="{title_id}">'
-           f'<title id="{title_id}">Grid of the {n} value-chain substeps against the {len(doms)} competence domains, '
+           f'<title id="{title_id}">Grid of the {n} substeps in the life of a medicine against the {len(doms)} competence domains, '
            f'with the illustrative targets from our two examples</title>']
     for t, x0, x1 in tier_spans:
         out.append(f'<a href="{h(ctx.href(s.u_tier(t["id"])))}"><rect class="m-tier" x="{x0:.1f}" y="0" width="{x1 - x0:.1f}" height="26" rx="4"></rect>'
@@ -54,7 +54,7 @@ def value_competence_map(ctx: Ctx, title_id: str = "map-title") -> str:
                        f'<circle class="m-mark exk-{ex["kind"]}" cx="{cx:.1f}" cy="{cy:.1f}" r="8"></circle>'
                        f'<text class="m-mark-t" x="{cx:.1f}" y="{cy - 12:.1f}" text-anchor="middle">{t["today"]}→{t["target"]}</text></a>')
     y_axis = top + row_h * len(doms) + 32
-    out.append(f'<text class="m-axis" x="{left}" y="{y_axis}">WHERE: value-chain substeps, numbered in pipeline order</text>')
+    out.append(f'<text class="m-axis" x="{left}" y="{y_axis}">WHERE: substeps in the life of a medicine, in order</text>')
     out.append(f'<text class="m-axis" x="0" y="{top - 22}">WHAT: competence domains</text>')
     out.append("</svg>")
     return "".join(out)

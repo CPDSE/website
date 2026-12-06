@@ -5,7 +5,7 @@
       "kind": "curriculum-course",
       "title": "Chemical and pharmaceutical data science",
       "code": "FA516",
-      "short_name": "FA516 course",
+      "short_name": "Chemical and pharmaceutical data science course",
       "institution": "SDU",
       "facts": [
         ["Programme", "BSc Pharmacy, autumn semester, elective"],
@@ -80,7 +80,7 @@
       "kind": "people-development",
       "title": "Workshop for the teachers of Methods and Procedures in Clinical Drug Development",
       "code": "SMPS20003U",
-      "short_name": "SMPS20003U teachers' workshop",
+      "short_name": "Clinical drug development teachers' workshop",
       "institution": "UCPH",
       "facts": [
         ["Service", "People Development, tailored workshop (imagined for this example)"],

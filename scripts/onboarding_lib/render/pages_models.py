@@ -39,10 +39,28 @@ def _return_loop(site) -> str:
             f'<tbody>{rows}</tbody></table></div></section>')
 
 
+# Abbreviations in substep names, spelled out once on the substep's own page.
+_ABBR = {
+    "DMPK": "drug metabolism and pharmacokinetics",
+    "CMC": "chemistry, manufacturing and controls",
+    "HEOR": "health economics and outcomes research",
+}
+
+_CHANGELOG = re.compile(r'^(?:Added|Widened) in v\d+\.\d+\.\d+(?:; since v\d+\.\d+\.\d+[^.(]*)?(?: \([^)]*\))?(?:\.\s+| from "[^"]*":\s+)')
+
+
+def _teacher_note(note: str) -> str:
+    """Drop model change history from a substep note; a teacher needs the scope, not the versions."""
+    text = _CHANGELOG.sub("", note)
+    if re.search(r"\bv\d+\.\d+", text):
+        return ""
+    return text[:1].upper() + text[1:]
+
+
 def where_overview(site) -> Page:
     path = "where/"
     ctx = Ctx(site, path)
-    meta = (C.chip(f"{len(site.tiers)} phases · {len(site.stages)} substeps") + C.chip(site.vc["version"], "chip-mono")
+    meta = (C.chip(f"{len(site.tiers)} phases · {len(site.stages)} substeps") 
             + C.draft_badge(site.vc["status"]))
     head = C.page_head(ctx, model="where", crumbs_items=[("Start", ""), ("Where", None)],
                        eyebrow_text="Where · the first question", title="Life of a Medicine",
@@ -52,16 +70,13 @@ def where_overview(site) -> Page:
         cards = []
         for sid in t["stages"]:
             st = site.stage_by_id[sid]
-            n_methods = sum(len(g["items"]) for g in st["method_groups"])
-            n_tools = len({tool["slug"] for tool, _ in site.stage_tools[sid]})
             ex = site.stage_examples[sid]
-            ex_note = f'<span class="card-ex">Used in {len(ex)} example{"s" if len(ex) != 1 else ""} (illustrative)</span>' if ex else ""
-            tool_note = f" · {n_tools} in the crosswalk" if n_tools else ""
+            ex_note = '<span class="card-ex">Used in an example</span>' if ex else ""
             cards.append(
                 f'<li class="card card-where"><span class="card-n">{st["order"]}</span>'
                 f'<h3 class="card-title">{ctx.a(site.u_stage(sid), h(st["display_name"]), cls="card-link")}</h3>'
                 f'<p class="card-q">{h(st["primary_question"])}</p>'
-                f'<p class="card-meta"><span>{len(st["key_questions"])} key questions · {n_methods} methods and tools{tool_note}</span>{ex_note}</p></li>'
+                f'{f"<p class=card-meta>{ex_note}</p>" if ex_note else ""}</li>'
             )
         gloss = f' <span class="muted">({h(t["gloss"])})</span>' if t.get("gloss") else ""
         tiers.append(f'<section class="tier-section" id="{t["id"]}" aria-labelledby="{t["id"]}-h">'
@@ -85,14 +100,16 @@ def stage_page(site, sid: str) -> Page:
     tools_here = [tool for tool, _ in site.stage_tools[sid]]
 
     aliases = (C.chip("Also called: " + ", ".join(st["aliases"]), "chip-soft")) if st["aliases"] else ""
-    meta = C.chip(_tiers_label(site, sid)) + aliases + C.draft_badge(site.vc["status"])
+    abbr = "".join(C.chip(f"{k}: {v}", "chip-soft") for k, v in _ABBR.items() if re.search(rf"\b{k}\b", st["display_name"]))
+    meta = C.chip(_tiers_label(site, sid)) + aliases + abbr + C.draft_badge(site.vc["status"])
     head = C.page_head(ctx, model="where",
                        crumbs_items=[("Start", ""), ("Where", "where/"), (st["tier"], site.u_tier(st["tier_id"])), (st["display_name"], None)],
                        eyebrow_text=f"Where · {st['tier']}", title=st["display_name"], meta_html=meta,
                        strip_html=C.stage_strip(ctx, sid))
 
-    notes = "".join(f'<p class="scope-note">{inline_md(n)}</p>' for n in st["notes"])
+    notes = "".join(f'<p class="scope-note">{inline_md(n)}</p>' for n in map(_teacher_note, st["notes"]) if n)
     kq = "".join(f"<li>{inline_md(q)}</li>" for q in st["key_questions"])
+    n_methods = sum(len(g["items"]) for g in st["method_groups"])
     groups = []
     for g in st["method_groups"]:
         title = f'<h3 class="method-group">{h(g["title"])}</h3>' if g["title"] else ""
@@ -103,15 +120,15 @@ def stage_page(site, sid: str) -> Page:
                 txt = f'<span class="m-lead">{C.linkify_tools(ctx, it["lead"], tools_here)}</span>: {C.linkify_tools(ctx, it["rest"], tools_here)}'
             else:
                 txt = C.linkify_tools(ctx, it["lead"], tools_here)
-            flag = f' <span class="badge badge-flag">Beyond reference: {h(it["flag"])}</span>' if it["flag"] else ""
+            flag = f' <span class="badge badge-flag">{h(it["flag"][:1].upper() + it["flag"][1:])}</span>' if it["flag"] else ""
             items.append(f"<li>{txt}{flag}</li>")
         groups.append(f'{title}{gnotes}<ul class="methods">{"".join(items)}</ul>')
 
     main = (f'<section class="primary-q" aria-labelledby="pq-h"><h2 id="pq-h" class="kicker">Primary data-science question</h2>'
             f'<p class="pull">{h(st["primary_question"])}</p></section>{notes}'
             f'<section aria-labelledby="kq-h"><h2 id="kq-h" class="section-title">Key questions</h2><ul class="kq">{kq}</ul></section>'
-            f'<section aria-labelledby="mt-h"><h2 id="mt-h" class="section-title">Established methods and tools</h2>'
-            f'<p class="hint">Linked names are in the tool crosswalk.</p>{"".join(groups)}</section>')
+            f'<details class="methods-fold"><summary>Commonly used methods <span class="fold-n">{n_methods}</span></summary>'
+            f'<p class="hint">Linked names are in the list of commonly used methods.</p>{"".join(groups)}</details>')
 
     # aside
     ex_rows = [(ex, h(role) + ": " + h(ex["short"]["anchor"])) for ex, role in site.stage_examples[sid]]
@@ -125,13 +142,13 @@ def stage_page(site, sid: str) -> Page:
             for said, tools in by_sub.items():
                 n = len({t["slug"] for t in tools})
                 label = ctx.a(site.u_sub(said), h(site.sub_by_id[said]["name"])) if said else f'<span class="muted">{h(d["name"])}, no sub-area given</span>'
-                lis.append(f'<li>{label}<div class="via">via {C.count_tools(tools)}: {C.tool_names(ctx, tools, 4)}</div></li>')
+                lis.append(f'<li>{label}</li>')
             blocks.append(f'<li class="conn-domain"><span class="conn-domain-name">{ctx.a(site.u_domain(did), h(d["name"]))}</span><ul>{"".join(lis)}</ul></li>')
         conn = f'<ul class="conn-list">{"".join(blocks)}</ul>'
     else:
-        conn = '<p class="empty">No tools in the crosswalk link this substep to a competence sub-area yet.</p>'
-    aside += (f'<section class="aside-block">{C.aside_heading("Competence sub-areas that share tools", C.tool_based_pill())}'
-              f'<p class="aside-note">These links come from tools used both here and in a sub-area. They are not a list of required competencies: CPDSE sets targets per course or workshop.</p>{conn}</section>')
+        conn = '<p class="empty">None listed yet.</p>'
+    aside += (f'<details class="aside-block aside-fold"><summary class="aside-h">Related competence areas</summary>'
+              f'<p class="aside-note">Suggestions only. You choose the targets with your CPDSE-teacher.</p>{conn}</details>')
 
     prev = (site.stages[idx - 1]["display_name"], site.u_stage(site.stages[idx - 1]["id"])) if idx > 0 else None
     nxt = (site.stages[idx + 1]["display_name"], site.u_stage(site.stages[idx + 1]["id"])) if idx < len(site.stages) - 1 else None
@@ -171,12 +188,10 @@ def what_overview(site) -> Page:
         cards = []
         for sa in d["subareas"]:
             comps = "".join(f'<li>{ctx.a(site.u_comp(sa["id"], cp["slug"]), h(cp["name"]) + (f"<span class=sr-only> ({h(sa[chr(110) + chr(97) + chr(109) + chr(101)])})</span>" if names_count[cp["name"].lower()] > 1 else ""))}</li>' for cp in sa["competencies"])
-            n_st = len(site.sub_stages[sa["id"]])
             ex = site.sub_examples[sa["id"]]
-            ex_note = f' · used in {len(ex)} example{"s" if len(ex) != 1 else ""} (illustrative)' if ex else ""
-            st_note = f' · tools shared with {n_st} substep{"s" if n_st != 1 else ""}' if n_st else ""
-            cards.append(f'<li class="card card-what"><span class="card-n">{d["order"]}.{d["subareas"].index(sa) + 1}</span><h3 class="card-title">{ctx.a(site.u_sub(sa["id"]), h(sa["name"]), cls="card-link")}</h3>'
-                         f'<p class="card-meta">{len(sa["competencies"])} competencies{st_note}{ex_note}</p>'
+            ex_note = '<p class="card-meta">Used in an example</p>' if ex else ""
+            cards.append(f'<li class="card card-what"><h3 class="card-title">{ctx.a(site.u_sub(sa["id"]), h(sa["name"]), cls="card-link")}</h3>'
+                         f'{ex_note}'
                          f'<ul class="card-comps">{comps}</ul></li>')
         doms.append(f'<section class="domain-section" id="{d["id"]}" aria-labelledby="{d["id"]}-h">'
                     f'<h2 id="{d["id"]}-h" class="section-title"><span class="step-num">Domain {d["order"]}</span> {h(d["name"])}</h2>'
@@ -201,11 +216,11 @@ def subarea_page(site, said: str) -> Page:
     head = C.page_head(ctx, model="what",
                        crumbs_items=[("Start", ""), ("What", "what/"), (d["name"], site.u_domain(d["id"])), (sa["name"], None)],
                        eyebrow_text=f"What · {d['name']}", title=sa["name"],
-                       meta_html=C.chip(f'{len(sa["competencies"])} competencies') + C.chip(f'Sub-area {d["order"]}.{d["subareas"].index(sa) + 1}', "chip-soft"),
+                       meta_html=C.chip(f'{len(sa["competencies"])} competencies'),
                        strip_html=C.subarea_strip(ctx, said))
 
     stack_text = re.sub(r"\(\s+`", "(`", re.sub(r"`\s+([,)])", r"`\1", sa["stack"]))
-    stack = f'<section aria-labelledby="st-h"><h2 id="st-h" class="section-title">Typical stack</h2><p class="stack">{inline_md(stack_text)}</p></section>' if sa["stack"] else ""
+    stack = f'<section aria-labelledby="st-h"><h2 id="st-h" class="section-title">Typical tools</h2><p class="stack">{inline_md(stack_text)}</p></section>' if sa["stack"] else ""
     ex_items = []
     for ex in sa["examples"]:
         tags = []
@@ -231,7 +246,7 @@ def subarea_page(site, said: str) -> Page:
             for lv in cp["levels"]
         )
         comps.append(f'<li class="comp-item"><h3 class="comp-name">{ctx.a(site.u_comp(said, cp["slug"]), h(cp["name"]))}'
-                     f'<span class="comp-id">{h(cp["id"])}</span></h3>{sentences}</li>')
+                     f'</h3>{sentences}</li>')
     comp_html = (f'<section aria-labelledby="cp-h" data-level-focus><div class="section-bar"><h2 id="cp-h" class="section-title">Competencies</h2>'
                  f'<fieldset class="segmented focus-control" hidden><legend>Show indicators at</legend><div class="seg-row">{radios}</div></fieldset>'
                  f'<p class="hint" data-focus-note>Showing the L3 indicator for each competency. Open a competency to see all five levels.</p></div>'
@@ -246,23 +261,22 @@ def subarea_page(site, said: str) -> Page:
     stages = site.sub_stages[said]
     if stages:
         lis = "".join(
-            f'<li>{ctx.a(site.u_stage(sid), h(str(site.stage_by_id[sid]["order"]) + ". " + site.stage_by_id[sid]["display_name"]))}'
-            f'<div class="via">via {C.count_tools(tools)}: {C.tool_names(ctx, tools, 4)}</div></li>'
+            f'<li>{ctx.a(site.u_stage(sid), h(str(site.stage_by_id[sid]["order"]) + ". " + site.stage_by_id[sid]["display_name"]))}</li>'
             for sid, tools in stages.items()
         )
         conn = f'<ul class="conn-flat">{lis}</ul>'
     else:
-        conn = '<p class="empty">No tools in the crosswalk link this sub-area to a value-chain substep yet.</p>'
-    aside += (f'<section class="aside-block">{C.aside_heading("Value-chain substeps that share tools", C.tool_based_pill())}'
-              f'<p class="aside-note">Tools used in this sub-area also appear in these substeps. That shows overlap, not a requirement.</p>{conn}</section>')
+        conn = '<p class="empty">None listed yet.</p>'
+    aside += (f'<details class="aside-block aside-fold"><summary class="aside-h">Related substeps</summary>'
+              f'<p class="aside-note">Suggestions only. You choose the targets with your CPDSE-teacher.</p>{conn}</details>')
 
     prev = (subs[idx - 1]["name"], site.u_sub(subs[idx - 1]["id"])) if idx > 0 else None
     nxt = (subs[idx + 1]["name"], site.u_sub(subs[idx + 1]["id"])) if idx < len(subs) - 1 else None
     body = C.entity(head, main, aside, C.pager(ctx, "Previous and next sub-area", prev, nxt))
     search = [_entry(sa["name"], "subarea", "what", path, f"What › {d['name']}",
-                     f'{len(sa["competencies"])} competencies. Typical stack: {strip_md(sa["stack"])}'[:180],
+                     f'{len(sa["competencies"])} competencies. Typical tools: {strip_md(sa["stack"])}'[:180],
                      "sub-area", strip_md(sa["stack"]) + " " + " ".join(e["text"] for e in sa["examples"]))]
-    return Page(path, sa["name"], "what", body, description=f"{sa['name']}: competencies, typical stack and pharma examples.", search=search)
+    return Page(path, sa["name"], "what", body, description=f"{sa['name']}: competencies, typical tools and pharma examples.", search=search)
 
 
 def competency_page(site, comp: dict) -> Page:
@@ -277,7 +291,7 @@ def competency_page(site, comp: dict) -> Page:
                        crumbs_items=[("Start", ""), ("What", "what/"), (d["name"], site.u_domain(d["id"])),
                                      (sa["name"], site.u_sub(said)), (comp["name"], None)],
                        eyebrow_text=f"What · {sa['name']}", title=comp["name"],
-                       meta_html=C.chip(f"Competency {comp['id']}", "chip-mono") + C.chip(f"{d['name']} › {sa['name']}", "chip-soft"),
+                       meta_html=C.chip(f"{d['name']} › {sa['name']}", "chip-soft"),
                        strip_html=C.subarea_strip(ctx, said))
     ladder = (f'<section aria-labelledby="lv-h"><h2 id="lv-h" class="section-title">What each level looks like</h2>'
               f'{C.ladder(ctx, comp)}</section>')
@@ -306,9 +320,9 @@ def competency_page(site, comp: dict) -> Page:
                       for sid in stages)
         conn = f'<ul class="conn-flat">{lis}</ul>'
     else:
-        conn = '<p class="empty">No tools in the crosswalk link this sub-area to a substep yet.</p>'
-    aside += (f'<section class="aside-block">{C.aside_heading("Substeps that share tools with this sub-area", C.tool_based_pill())}'
-              f'<p class="aside-note">The crosswalk links tools to sub-areas, not to single competencies.</p>{conn}</section>')
+        conn = '<p class="empty">None listed yet.</p>'
+    aside += (f'<details class="aside-block aside-fold"><summary class="aside-h">Related substeps</summary>'
+              f'<p class="aside-note">Suggestions only. You choose the targets with your CPDSE-teacher.</p>{conn}</details>')
 
     prev = (sib[idx - 1]["name"], site.u_comp(said, sib[idx - 1]["slug"])) if idx > 0 else None
     nxt = (sib[idx + 1]["name"], site.u_comp(said, sib[idx + 1]["slug"])) if idx < len(sib) - 1 else None
@@ -358,7 +372,7 @@ def levels_page(site) -> Page:
     levels = []
     for lv in r["levels"]:
         can = "".join(f"<li>{inline_md(x)}</li>" for x in lv["can"])
-        notes = "".join(f'<p class="level-note">{inline_md(n)}</p>' for n in lv["notes"])
+        notes = "".join(f'<p class="level-note">{inline_md(n)}</p>' for n in (x.replace(" and the reference line on the radar", "") for x in lv["notes"]))
         cannot = (f'<p><strong>Cannot yet{(" (" + h(lv["cannot_qualifier"]) + ")") if lv["cannot_qualifier"] else ""}:</strong> {inline_md(lv["cannot"])}</p>'
                   if lv["cannot"] else "")
         promo = f'<p><strong>Signal for moving up to L{lv["n"] + 1}:</strong> {inline_md(lv["promotion"])}</p>' if lv["promotion"] else ""
@@ -367,7 +381,7 @@ def levels_page(site) -> Page:
         if examples:
             items = "".join(f'<li>{ctx.a(site.u_comp(t["subarea"], t["slug"]) + "#l" + str(lv["n"]), h(site.comp_by_key[(t["subarea"], t["slug"])]["name"]))} '
                             f'in {ctx.a(site.u_example(ex["id"]), h(ex["short_name"]))}</li>' for ex, t in examples)
-            ex_html = f'<div class="level-ex"><p class="kicker">Illustrative targets at this level</p><ul>{items}</ul></div>'
+            ex_html = f'<div class="level-ex"><p class="kicker">Targets at this level in our examples</p><ul>{items}</ul></div>'
         levels.append(f'<section class="level-card{" is-target" if lv["n"] == 3 else ""}" id="l{lv["n"]}" aria-labelledby="l{lv["n"]}-h">'
                       f'<h2 id="l{lv["n"]}-h" class="level-title"><span class="rung-n">L{lv["n"]}</span> {h(lv["name"])} {C.level_meter(lv["n"], size="meter-lg")}</h2>'
                       f'<p class="level-quote">{inline_md(lv["quote"])}</p>{notes}<p class="kicker">A person at L{lv["n"]} can</p><ul class="can">{can}</ul>'
@@ -387,7 +401,7 @@ def how_overview(site) -> Page:
     path = "how/"
     ctx = Ctx(site, path)
     p = site.ped
-    meta = C.chip("4Cs · Six Trumps") + C.chip(p["version"], "chip-mono") + C.draft_badge(p["status"])
+    meta = C.chip("4Cs · Six Trumps") + C.draft_badge(p["status"])
     head = C.page_head(ctx, model="how", crumbs_items=[("Start", ""), ("How", None)],
                        eyebrow_text="How · the third question", title="Pedagogic Practices",
                        lede_html=copy(ctx, "how-intro.html"), meta_html=meta)
@@ -432,7 +446,7 @@ def c4_page(site, cid: str) -> Page:
         tr = ", ".join(ctx.a(site.u_trump(x), h(site.trump_by_id[x]["name"])) for x in b["trumps"])
         blocks.append(f'<li class="design-block exk-{ex["kind"]}"><p class="db-meta">{ctx.a(site.u_example(ex["id"]), h(ex["short_name"]))} · block {i} · {b["minutes"]} min</p>'
                       f'<p class="db-title">{h(b["title"])}</p><p>{h(b["activity"])}</p><p class="db-trumps">Trumps used: {tr}</p></li>')
-    ex_html = (f'<section aria-labelledby="ib-h"><h2 id="ib-h" class="section-title">In our example designs {C.illustrative_badge()}</h2>'
+    ex_html = (f'<section aria-labelledby="ib-h"><h2 id="ib-h" class="section-title">In our example designs</h2>'
                f'<ul class="design-blocks">{"".join(blocks)}</ul></section>') if blocks else ""
     main = (f'<p class="pull">{inline_md(c["body"])}</p>'
             f'<section aria-labelledby="eg-h"><h2 id="eg-h" class="kicker">Typical activities</h2><p>{inline_md(c["examples"])}</p></section>'
@@ -462,7 +476,7 @@ def trump_page(site, tid: str) -> Page:
         blocks.append(f'<li class="design-block exk-{ex["kind"]}"><p class="db-meta">{ctx.a(site.u_example(ex["id"]), h(ex["short_name"]))} · '
                       f'{ctx.a(site.u_c4(b["c4"]), h(site.c4_by_id[b["c4"]]["name"]))} · {b["minutes"]} min</p>'
                       f'<p class="db-title">{h(b["title"])}</p><p>{h(b["activity"])}</p></li>')
-    ex_html = (f'<section aria-labelledby="ib-h"><h2 id="ib-h" class="section-title">In our example designs {C.illustrative_badge()}</h2>'
+    ex_html = (f'<section aria-labelledby="ib-h"><h2 id="ib-h" class="section-title">In our example designs</h2>'
                f'<ul class="design-blocks">{"".join(blocks)}</ul></section>') if blocks else ""
     main = (f'<p class="pull">{inline_md(t["body"])}</p>'
             f'<section aria-labelledby="ap-h"><h2 id="ap-h" class="kicker">How CPDSE applies it</h2><p>{inline_md(t["apply"])}</p></section>{ex_html}')
@@ -480,12 +494,12 @@ def tools_page(site) -> Page:
     path = "tools/"
     ctx = Ctx(site, path)
     types = sorted({t["type"] for t in site.tools})
-    head = C.page_head(ctx, model="neutral", crumbs_items=[("Start", ""), ("Tools", None)],
-                       eyebrow_text="Crosswalk", title="Tools and methods",
+    head = C.page_head(ctx, model="neutral", crumbs_items=[("Start", ""), ("Commonly used methods", None)],
+                       eyebrow_text="Reference list", title="Commonly used methods",
                        lede_html=copy(ctx, "tools-intro.html"),
-                       meta_html=C.chip(f"{len(site.tools)} tools and methods · {len(site.vocab.crosswalk)} links") + C.tool_based_pill())
+                       meta_html="")
     opts = "".join(f'<option value="{h(t)}">{h(t.capitalize())}</option>' for t in types)
-    filters = (f'<form class="filters" data-tool-filter hidden role="search" aria-label="Filter tools">'
+    filters = (f'<form class="filters" data-tool-filter hidden role="search" aria-label="Filter methods">'
                f'<div class="field"><label for="tf-q">Filter by name</label><input id="tf-q" name="q" type="search" autocomplete="off"></div>'
                f'<div class="field"><label for="tf-type">Type</label><select id="tf-type" name="type"><option value="">All types</option>{opts}</select></div>'
                f'<p class="filter-count" aria-live="polite"></p></form>')
@@ -496,19 +510,19 @@ def tools_page(site) -> Page:
             st = site.stage_by_id[l["stage"]]
             target = (ctx.a(site.u_sub(l["subarea"]), h(site.sub_by_id[l["subarea"]]["name"])) if l["subarea"]
                       else ctx.a(site.u_domain(l["domain"]), h(site.domain_by_id[l["domain"]]["name"])))
-            flag = ' <span class="badge badge-flag">Beyond reference</span>' if l["flag"] else ""
+            flag = ' <span class="badge badge-flag">Not yet standard</span>' if l["flag"] else ""
             links.append(f'<li>{ctx.a(site.u_stage(l["stage"]), h(str(st["order"]) + ". " + st["display_name"]))} <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> links to </span> {target}{flag}</li>')
         aliases = f'<span class="tool-alias">Also: {h(", ".join(t["aliases"]))}</span>' if t["aliases"] else ""
         rows.append(f'<tr id="t-{t["slug"]}" data-name="{h((t["name"] + " " + " ".join(t["aliases"])).lower())}" data-type="{h(t["type"])}">'
                     f'<th scope="row"><span class="tool-name">{h(t["name"])}</span>{aliases}</th><td>{h(t["type"])}</td>'
                     f'<td><ul class="tool-links">{"".join(links)}</ul></td></tr>')
-    table = (f'<div class="table-wrap" role="region" aria-label="Tools and methods" tabindex="0"><table class="tools">'
-             f'<thead><tr><th scope="col">Tool or method</th><th scope="col">Type</th><th scope="col">Substep → competence sub-area</th></tr></thead>'
+    table = (f'<div class="table-wrap" role="region" aria-label="Commonly used methods" tabindex="0"><table class="tools">'
+             f'<thead><tr><th scope="col">Method</th><th scope="col">Type</th><th scope="col">Where it is used</th></tr></thead>'
              f'<tbody>{"".join(rows)}</tbody></table></div>'
-             f'<p class="empty" data-tool-empty hidden>No tools match. Clear the filter to see all {len(site.tools)}.</p>')
+             f'<p class="empty" data-tool-empty hidden>No methods match. Clear the filter to see all {len(site.tools)}.</p>')
     body = f'{head}<div class="wrap">{filters}{table}</div>'
-    search = [_entry("Tools and methods", "tools", "neutral", path, "Crosswalk", "Every tool linked to a substep and a competence sub-area", "crosswalk tools")]
+    search = [_entry("Commonly used methods", "tools", "neutral", path, "Reference list", "Every method linked to a substep and a competence sub-area", "crosswalk tools")]
     for t in site.tools:
         where = "; ".join(site.stage_by_id[l["stage"]]["display_name"] for l in t["links"])
-        search.append(_entry(t["name"], "tool", "neutral", site.u_tool(t["slug"]), f"Tools › {t['type']}", f"Used in {where}", " ".join(t["aliases"])))
-    return Page(path, "Tools and methods", "neutral", body, description="The tool crosswalk between value-chain substeps and competence sub-areas.", search=search)
+        search.append(_entry(t["name"], "tool", "neutral", site.u_tool(t["slug"]), f"Commonly used methods › {t['type']}", f"Used in {where}", " ".join(t["aliases"])))
+    return Page(path, "Commonly used methods", "neutral", body, description="Commonly used methods, linked to substeps and competence sub-areas.", search=search)

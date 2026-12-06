@@ -246,6 +246,18 @@ a.strip-group-name:hover { color: var(--m-ink); text-decoration: underline; }
 .scope-note { color: var(--muted); font-size: 0.95rem; padding-left: 1rem; border-left: 3px solid var(--line-strong); }
 .kq { display: grid; gap: 0.35rem; padding-left: 1.2rem; }
 .kq li::marker { color: var(--m-fill); }
+.aside-fold > summary { cursor: pointer; min-height: 1.75rem; }
+.aside-fold { align-self: start; }
+.aside-fold:not([open]) { gap: 0; }
+@media (max-width: 640px) { .strip { display: none; } }
+.map-fold { margin: 1rem 0 1.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.map-fold > summary { cursor: pointer; padding: 0.7rem 0; font-weight: 600; min-height: 1.75rem; }
+.move { white-space: normal; flex-wrap: wrap; }
+.methods-fold { margin-top: 2.25rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.methods-fold > summary { cursor: pointer; padding: 0.7rem 0; font-size: 0.95rem; font-weight: 600; color: var(--muted); min-height: 1.75rem; }
+.methods-fold > summary:hover, .methods-fold[open] > summary { color: var(--ink); }
+.methods-fold .fold-n { font-weight: 400; margin-left: 0.25rem; }
+.methods-fold[open] { padding-bottom: 1rem; }
 .method-group { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin: 1.75rem 0 0.35rem; color: var(--where-ink); }
 .group-note { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.4rem; }
 .methods { list-style: none; display: grid; border-top: 1px solid var(--line); }

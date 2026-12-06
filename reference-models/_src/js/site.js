@@ -56,8 +56,8 @@
     return String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       .replace(/&/g, " and ").replace(/[^a-z0-9.]+/g, " ").trim();
   }
-  var GROUPS = [["where", "Where · Pharma Value Chain"], ["what", "What · PDS Competence Model"], ["how", "How · Pedagogic Practices"],
-    ["ex", "Examples"], ["neutral", "Tools, glossary and pages"], ["start", "Start page"]];
+  var GROUPS = [["where", "Where · Life of a Medicine"], ["what", "What · PDS Competence Model"], ["how", "How · Pedagogic Practices"],
+    ["ex", "Examples"], ["neutral", "Methods, glossary and pages"], ["start", "Start page"]];
 
   function search(items, q) {
     var tokens = norm(q).split(" ").filter(Boolean);
@@ -234,7 +234,7 @@
       var fallback = $("[data-compare-fallback]");
       var onLevelsPage = !!fallback;
       var ladder = $(".ladder");
-      var levelNames = ["", "Awareness", "Familiarity", "Proficiency", "Mastery", "Expertise"];
+      var levelNames = ["", "Awareness", "Guided", "Independent", "Adaptive", "Expertise"];
       function value(name) { var c = panel.querySelector('input[name$="-' + name + '"]:checked'); return c ? parseInt(c.value, 10) : 0; }
       function set(name, v) { var r = panel.querySelector('input[name$="-' + name + '"][value="' + v + '"]'); if (r) r.checked = true; }
       function update(fromHash) {

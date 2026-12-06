@@ -43,8 +43,7 @@ def chip(text: str, cls: str = "") -> str:
 def draft_badge(status: str | None) -> str:
     if not status:
         return ""
-    text = status.replace("MO review", "CPDSE review")
-    return f'<span class="badge badge-draft">Draft: {h(text)}</span>'
+    return '<span class="badge badge-draft">Draft</span>'
 
 
 def illustrative_badge(text: str = "Illustrative") -> str:
@@ -52,7 +51,7 @@ def illustrative_badge(text: str = "Illustrative") -> str:
 
 
 def tool_based_pill() -> str:
-    return '<span class="badge badge-tool">Tool-based link</span>'
+    return '<span class="badge badge-tool">Method-based link</span>'
 
 
 def aside_heading(title_html: str, badge_html: str = "") -> str:
@@ -191,7 +190,7 @@ def ladder(ctx: Ctx, comp: dict) -> str:
         if n in markers:
             items = []
             for kind, ex in markers[n]:
-                word = "Illustrative start" if kind == "today" else "Illustrative target"
+                word = "Example start" if kind == "today" else "Example target"
                 items.append(f'<li class="marker marker-{kind} exk-{ex["kind"]}"><span class="marker-dot" aria-hidden="true"></span>'
                              f'{word}: {ctx.a(s.u_example(ex["id"]), h(ex["short_name"]))}</li>')
             mk = f'<ul class="markers">{"".join(items)}</ul>'
@@ -257,13 +256,14 @@ def example_callout(ctx: Ctx, rows: list) -> str:
         f'<span class="exref-role">{role}</span></li>'
         for ex, role in rows
     )
-    return (f'<section class="aside-block callout-ex">{aside_heading("Used in our examples", illustrative_badge())}'
+    return (f'<section class="aside-block callout-ex">{aside_heading("Used in our examples")}'
             f'<ul class="exrefs">{lis}</ul></section>')
 
 
 def level_move(site, today: int, target: int) -> str:
-    return (f'<span class="move"><span class="move-from">L{today}</span><span class="sr-only"> to </span>'
-            f'<span class="move-arrow" aria-hidden="true">→</span><span class="move-to">L{target}</span></span>')
+    name = lambda n: f'L{n} {h(site.comp["levels"][n - 1]["name"])}'
+    return (f'<span class="move"><span class="move-from">{name(today)}</span><span class="sr-only"> to </span>'
+            f'<span class="move-arrow" aria-hidden="true">→</span><span class="move-to">{name(target)}</span></span>')
 
 
 # ---- tools -------------------------------------------------------------------------
@@ -285,7 +285,7 @@ def tool_names(ctx: Ctx, tools: list, limit: int = 6) -> str:
 
 def count_tools(tools: list) -> str:
     n = len({t["slug"] for t in tools})
-    return f'{n} tool{"s" if n != 1 else ""} or method{"s" if n != 1 else ""}'
+    return f'{n} method{"s" if n != 1 else ""}'
 
 
 def linkify_tools(ctx: Ctx, text: str, tools: list) -> str:

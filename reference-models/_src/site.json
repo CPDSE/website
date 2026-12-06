@@ -74,6 +74,18 @@
       "A member of CPDSE staff who designs or runs courses and workshops with partners."
     ],
     [
+      "DMPK",
+      "Drug metabolism and pharmacokinetics: what the body does to a medicine."
+    ],
+    [
+      "CMC",
+      "Chemistry, manufacturing and controls: how a medicine is made to a fixed quality."
+    ],
+    [
+      "HEOR",
+      "Health economics and outcomes research: what a medicine is worth to patients and the health system."
+    ],
+    [
       "PDS",
       "Pharmaceutical Data Science, as in the PDS Competence Model."
     ],
@@ -118,12 +130,8 @@
       "The level a course or workshop aims to bring people to for a chosen competency."
     ],
     [
-      "Crosswalk",
-      "The list that links each tool or method in the Life of a Medicine Model to a substep and a competence sub-area."
-    ],
-    [
-      "Tool-based link",
-      "A connection between a substep and a competence sub-area that exists because both use the same tool or method in the crosswalk. It shows overlap, not a requirement."
+      "List of commonly used methods",
+      "The list that links each commonly used method in the Life of a Medicine Model to a substep and a competence sub-area."
     ],
     [
       "Session",
