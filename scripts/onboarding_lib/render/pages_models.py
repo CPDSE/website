@@ -8,7 +8,7 @@ from ..text import h, inline_md, strip_md
 from . import components as C
 from .core import Ctx, Page
 from .copy import copy
-from .svg import bsc_radar, four_cs_cycle, level_track, life_wheel
+from .svg import bsc_radar, four_cs_cycle, four_cs_wheel, level_track, life_wheel, six_trumps_hand
 
 
 def _entry(t, k, m, u, p="", x="", s="", b=""):
@@ -461,11 +461,16 @@ def how_overview(site) -> Page:
     trumps = "".join(f'<li class="card card-how card-trump"><h3 class="card-title">{ctx.a(site.u_trump(t["id"]), h(t["name"]), cls="card-link")}</h3>'
                      f'<p class="card-q">{inline_md(t["body"])}</p></li>' for t in p["trumps"])
     body = (f'{head}<div class="wrap">'
-            f'<section id="four-cs" class="how-section" aria-labelledby="fc-h"><div class="how-split"><div>'
+            f'<section id="four-cs" class="how-section" aria-labelledby="fc-h">'
             f'<h2 id="fc-h" class="section-title">The 4Cs: a map for any learning block</h2><p class="prose">{inline_md(p["cs_intro"])}</p>'
-            f'<ol class="cards cards-how">{cs}</ol></div><figure class="fig">{four_cs_cycle(ctx)}</figure></div></section>'
+            f'<div class="how-lead"><figure class="fig c4w-fig">{four_cs_wheel(ctx)}'
+            f'<figcaption>A session runs once round the wheel. Concrete Practice, outlined in gold, is the heart: if only one C is done well, make it that one.</figcaption></figure>'
+            f'<ol class="cards cards-how">{cs}</ol></div></section>'
             f'<section id="six-trumps" class="how-section" aria-labelledby="st-h"><h2 id="st-h" class="section-title">The Six Trumps: a check inside each block</h2>'
-            f'<p class="prose">{inline_md(p["trumps_intro"])}</p><ul class="cards cards-trumps">{trumps}</ul></section>'
+            f'<p class="prose">{inline_md(p["trumps_intro"])}</p>'
+            f'<figure class="fig sth-fig">{six_trumps_hand(ctx)}'
+            f'<figcaption>Six cards to hold while you plan a block. On each, the large picture beats the small one.</figcaption></figure>'
+            f'<ul class="cards cards-trumps">{trumps}</ul></section>'
             f'{copy(ctx, "how-this-site.html")}'
 
             f'<section class="sources" aria-labelledby="src-h"><h2 id="src-h" class="kicker">Source</h2>'

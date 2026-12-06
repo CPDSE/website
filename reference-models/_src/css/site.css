@@ -486,6 +486,36 @@ section + .compare, .compare { margin-top: 2rem; }
 
 /* ---------- HOW ----------------------------------------------------------------- */
 .how-section { margin-top: 2.5rem; }
+.how-lead { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; margin-top: 1.25rem; }
+.how-lead .cards-how { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) { .how-lead { grid-template-columns: minmax(0, 1fr); } }
+.c4w-fig figcaption, .sth-fig figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; }
+svg.c4w { width: 100%; height: auto; max-width: 38rem; display: block; margin-inline: auto; overflow: visible; }
+.c4w .c4w-seg > path { stroke: var(--bg); stroke-width: 3; transition: filter 0.15s; }
+.c4w .c4w-1 > path { fill: color-mix(in srgb, var(--how-fill) 45%, var(--surface)); }
+.c4w .c4w-2 > path, .c4w .c4w-4 > path { fill: color-mix(in srgb, var(--how-fill) 72%, var(--surface)); }
+.c4w .c4w-3 > path { fill: var(--how-fill); }
+.c4w .c4w-heart > path { stroke: var(--gold); stroke-width: 6; }
+.c4w a.c4w-seg:hover > path, .c4w a.c4w-seg:focus-visible > path { filter: brightness(1.12); }
+.c4w a.c4w-seg:focus-visible { outline: none; }
+.c4w .c4w-disc { fill: var(--surface); stroke: none; }
+.c4w .c4w-art, .sth .sth-win, .sth .sth-lose { fill: none; stroke: var(--how-ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.c4w .c4w-n { font-size: 20px; font-weight: 800; fill: var(--on-how); }
+.c4w .c4w-1 .c4w-n, .c4w .c4w-1 .c4w-name { fill: var(--ink); }
+.c4w .c4w-name { font-size: 22px; font-weight: 700; fill: var(--on-how); }
+.c4w .c4w-arrow { fill: none; stroke: var(--what-fill); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.c4w .c4w-hub { font-family: "Source Serif 4", Georgia, serif; font-size: 62px; font-weight: 600; fill: var(--how-ink); }
+.c4w .c4w-hub-s { font-size: 17px; fill: var(--muted); }
+svg.sth { width: 100%; height: auto; display: block; overflow: visible; margin-top: 1rem; }
+.sth .sth-bg { fill: var(--surface); stroke: var(--how-fill); stroke-width: 2; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.12)); transition: stroke 0.15s; }
+.sth a.sth-card:hover .sth-bg, .sth a.sth-card:focus-visible .sth-bg { stroke: var(--gold); stroke-width: 5; }
+.sth a.sth-card:focus-visible { outline: none; }
+.sth .sth-n { font-size: 20px; font-weight: 800; fill: var(--how-ink); }
+.sth .sth-disc { fill: var(--how-tint); }
+.sth .sth-lose { opacity: 0.55; stroke-width: 2; }
+.sth .sth-win-t { font-size: 23px; font-weight: 700; fill: var(--ink); }
+.sth .sth-verb { font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--what-ink); }
+.sth .sth-lose-t { font-size: 17px; fill: var(--muted); }
 .how-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: 2.5rem; align-items: center; }
 .how-split .prose { margin-bottom: 1rem; }
 .cards-how { grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); }
