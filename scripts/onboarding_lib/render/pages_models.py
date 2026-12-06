@@ -144,7 +144,7 @@ def stage_page(site, sid: str) -> Page:
                 n = len({t["slug"] for t in tools})
                 label = ctx.a(site.u_sub(said), h(site.sub_by_id[said]["name"])) if said else f'<span class="muted">{h(d["name"])}, no sub-area given</span>'
                 lis.append(f'<li>{label}</li>')
-            blocks.append(f'<li class="conn-domain"><span class="conn-domain-name">{ctx.a(site.u_domain(did), h(d["name"]))}</span><ul>{"".join(lis)}</ul></li>')
+            blocks.append(f'<li class="conn-domain"><span class="conn-domain-name">{ctx.a(site.u_domain(did), ctx.icon(C.domain_icon_id(d), "ico ico-domain") + h(d["name"]))}</span><ul>{"".join(lis)}</ul></li>')
         conn = f'<ul class="conn-list">{"".join(blocks)}</ul>'
     else:
         conn = '<p class="empty">None listed yet.</p>'
@@ -199,6 +199,7 @@ def what_overview(site) -> Page:
             raise BuildError(f"site.json: domain_blurbs has no text for domain '{d['id']}'")
         n_sub = len(d["subareas"])
         doms.append(f'<section class="domain-section domain-row" id="{d["id"]}" aria-labelledby="{d["id"]}-h">'
+                    f'<span class="domain-ico">{ctx.icon(C.domain_icon_id(d), "ico")}</span>'
                     f'<h3 id="{d["id"]}-h" class="domain-name">{h(d["name"])}</h3>'
                     f'<p class="domain-blurb">{h(blurbs[d["id"]])}</p>'
                     f'<details class="domain-fold"><summary>Browse the {n_sub} sub-areas</summary>'
@@ -225,7 +226,7 @@ def subarea_page(site, said: str) -> Page:
     head = C.page_head(ctx, model="what",
                        crumbs_items=[("Start", ""), ("What", "what/"), (d["name"], site.u_domain(d["id"])), (sa["name"], None)],
                        eyebrow_text=f"What · {d['name']}", title=sa["name"],
-                       meta_html=C.chip(f'{len(sa["competencies"])} competencies'),
+                       meta_html=C.domain_chip(ctx, d) + C.chip(f'{len(sa["competencies"])} competencies'),
                        strip_html=C.subarea_strip(ctx, said))
 
     stack_text = re.sub(r"\(\s+`", "(`", re.sub(r"`\s+([,)])", r"`\1", sa["stack"]))
@@ -300,7 +301,7 @@ def competency_page(site, comp: dict) -> Page:
                        crumbs_items=[("Start", ""), ("What", "what/"), (d["name"], site.u_domain(d["id"])),
                                      (sa["name"], site.u_sub(said)), (comp["name"], None)],
                        eyebrow_text=f"What · {sa['name']}", title=comp["name"],
-                       meta_html=C.chip(f"{d['name']} › {sa['name']}", "chip-soft"),
+                       meta_html=C.domain_chip(ctx, d, sa["name"]),
                        strip_html=C.subarea_strip(ctx, said))
     ladder = (f'<section aria-labelledby="lv-h"><h2 id="lv-h" class="section-title">What each level looks like</h2>'
               f'{C.ladder(ctx, comp)}</section>')

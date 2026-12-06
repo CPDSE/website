@@ -36,6 +36,16 @@ def eyebrow(ctx: Ctx, model: str, text: str) -> str:
     return f'<p class="eyebrow eyebrow-{model}">{ctx.icon(icon)}<span>{h(text)}</span></p>'
 
 
+def domain_icon_id(d: dict) -> str:
+    return f'i-d-{d["id"]}'
+
+
+def domain_chip(ctx: Ctx, d: dict, tail: str = "") -> str:
+    """The domain a page belongs to: its icon and name, linked to the domain on the What page."""
+    label = ctx.icon(domain_icon_id(d), "ico ico-domain") + h(d["name"]) + (f" › {h(tail)}" if tail else "")
+    return ctx.a(ctx.site.u_domain(d["id"]), label, cls="chip chip-soft chip-domain")
+
+
 def chip(text: str, cls: str = "") -> str:
     return f'<span class="chip {cls}">{h(text)}</span>'
 
@@ -118,7 +128,7 @@ def level_meter(level: int | None = None, today: int | None = None, target: int 
 def _strip(ctx: Ctx, model: str, label: str, groups: list, compact: bool, extra_cls: str = "") -> str:
     """groups: [(group_label, group_href, [(n_label, name, href, state)])]; state: "current" | "on" | "also" | ""."""
     gs = []
-    for glabel, ghref, cells in groups:
+    for glabel, ghref, cells, *gicon in groups:
         lis = []
         for n_label, name, href, state in cells:
             cur = ' aria-current="page"' if state == "current" else ""
@@ -127,7 +137,8 @@ def _strip(ctx: Ctx, model: str, label: str, groups: list, compact: bool, extra_
             lis.append(f'<li><a class="{cls}" href="{h(ctx.href(href))}"{cur}>'
                        f'<span class="cell-n" aria-hidden="true">{h(n_label)}</span>'
                        f'<span class="cell-name">{h(name)}{h(note)}</span></a></li>')
-        gname = ctx.a(ghref, h(glabel), cls="strip-group-name") if ghref else f'<span class="strip-group-name">{h(glabel)}</span>'
+        glabel_html = (ctx.icon(gicon[0], "ico ico-domain") if gicon else "") + h(glabel)
+        gname = ctx.a(ghref, glabel_html, cls="strip-group-name") if ghref else f'<span class="strip-group-name">{glabel_html}</span>'
         gs.append(f'<li class="strip-group w-{min(len(cells), 9)}">{gname}<ol class="strip-cells">{"".join(lis)}</ol></li>')
     cls = f"strip strip-{model}" + (" strip-compact" if compact else "") + (f" {extra_cls}" if extra_cls else "")
     return f'<nav class="{cls}" aria-label="{h(label)}" data-strip><ol class="strip-groups">{"".join(gs)}</ol></nav>'
@@ -152,7 +163,7 @@ def subarea_strip(ctx: Ctx, current: str | None = None) -> str:
     for d in s.comp["domains"]:
         cells = [(f'{d["order"]}.{i}', sa["name"], s.u_sub(sa["id"]), "current" if sa["id"] == current else "")
                  for i, sa in enumerate(d["subareas"], start=1)]
-        groups.append((d["name"], s.u_domain(d["id"]), cells))
+        groups.append((d["name"], s.u_domain(d["id"]), cells, domain_icon_id(d)))
     return _strip(ctx, "what", "Sub-areas of the competence model", groups, True)
 
 
