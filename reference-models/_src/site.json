@@ -50,17 +50,17 @@
     {
       "missing": "where",
       "result": "Good teaching, wrong context",
-      "why": "A general machine-learning module that pharmacy students can't connect to drug discovery."
+      "why": "A general machine-learning module that pharmacy students find hard to connect to drug discovery."
     },
     {
       "missing": "what",
       "result": "Engaging, but aimless",
-      "why": "A lively staff workshop with no starting level and no target, so nobody can say what improved."
+      "why": "A lively staff workshop with no starting level and no target, so it is hard to say what improved."
     },
     {
       "missing": "how",
       "result": "Right content, doesn't stick",
-      "why": "A well-targeted course taught as lectures and forgotten by the exam."
+      "why": "A well-targeted course taught as lectures and largely forgotten by the exam."
     },
     {
       "missing": null,

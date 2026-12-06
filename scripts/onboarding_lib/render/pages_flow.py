@@ -49,7 +49,7 @@ def _model_cards(ctx: Ctx) -> str:
          f'{c["tiers"]} phases, {c["substeps"]} substeps · draft'),
         ("what", "What should people be able to do?", "Describes Pharmaceutical Data Science (PDS) capabilities, so we can assess today's level and set a target.",
          f'{c["domains"]} domains, {c["subareas"]} sub-areas, {c["competencies"]} competencies · levels L1–L5'),
-        ("how", "How do we build it so it sticks?", "Shapes every session so participants do the work themselves, because the person doing the work does the learning.",
+        ("how", "How do we build it so it sticks?", "Helps you shape a session so participants do the work themselves, because the person doing the work does the learning.",
          f'Bowman\'s 4Cs (a four-part session plan) and Six Trumps (six rules of thumb) · draft'),
     ]
     cards = "".join(
