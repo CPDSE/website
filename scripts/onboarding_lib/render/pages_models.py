@@ -63,14 +63,13 @@ def where_overview(site) -> Page:
         cards = []
         for sid in t["stages"]:
             st = site.stage_by_id[sid]
-            n_methods = sum(len(g["items"]) for g in st["method_groups"])
             ex = site.stage_examples[sid]
-            ex_note = f'<span class="card-ex">Used in {len(ex)} example{"s" if len(ex) != 1 else ""} (illustrative)</span>' if ex else ""
+            ex_note = '<span class="card-ex">Used in an example</span>' if ex else ""
             cards.append(
                 f'<li class="card card-where"><span class="card-n">{st["order"]}</span>'
                 f'<h3 class="card-title">{ctx.a(site.u_stage(sid), h(st["display_name"]), cls="card-link")}</h3>'
                 f'<p class="card-q">{h(st["primary_question"])}</p>'
-                f'<p class="card-meta"><span>{len(st["key_questions"])} key questions · {n_methods} commonly used methods</span>{ex_note}</p></li>'
+                f'{f"<p class=card-meta>{ex_note}</p>" if ex_note else ""}</li>'
             )
         gloss = f' <span class="muted">({h(t["gloss"])})</span>' if t.get("gloss") else ""
         tiers.append(f'<section class="tier-section" id="{t["id"]}" aria-labelledby="{t["id"]}-h">'
@@ -135,13 +134,13 @@ def stage_page(site, sid: str) -> Page:
             for said, tools in by_sub.items():
                 n = len({t["slug"] for t in tools})
                 label = ctx.a(site.u_sub(said), h(site.sub_by_id[said]["name"])) if said else f'<span class="muted">{h(d["name"])}, no sub-area given</span>'
-                lis.append(f'<li>{label}<div class="via">via {C.count_tools(tools)}: {C.tool_names(ctx, tools, 4)}</div></li>')
+                lis.append(f'<li>{label}</li>')
             blocks.append(f'<li class="conn-domain"><span class="conn-domain-name">{ctx.a(site.u_domain(did), h(d["name"]))}</span><ul>{"".join(lis)}</ul></li>')
         conn = f'<ul class="conn-list">{"".join(blocks)}</ul>'
     else:
-        conn = '<p class="empty">No commonly used methods link this substep to a competence sub-area yet.</p>'
-    aside += (f'<section class="aside-block">{C.aside_heading("Competence sub-areas that share methods", C.tool_based_pill())}'
-              f'<p class="aside-note">These links come from methods used both here and in a sub-area. They are not a list of required competencies: CPDSE sets targets per course or workshop.</p>{conn}</section>')
+        conn = '<p class="empty">None listed yet.</p>'
+    aside += (f'<details class="aside-block aside-fold"><summary class="aside-h">Related competence areas</summary>'
+              f'<p class="aside-note">Suggestions only. You choose the targets with your CPDSE-teacher.</p>{conn}</details>')
 
     prev = (site.stages[idx - 1]["display_name"], site.u_stage(site.stages[idx - 1]["id"])) if idx > 0 else None
     nxt = (site.stages[idx + 1]["display_name"], site.u_stage(site.stages[idx + 1]["id"])) if idx < len(site.stages) - 1 else None
@@ -181,12 +180,10 @@ def what_overview(site) -> Page:
         cards = []
         for sa in d["subareas"]:
             comps = "".join(f'<li>{ctx.a(site.u_comp(sa["id"], cp["slug"]), h(cp["name"]) + (f"<span class=sr-only> ({h(sa[chr(110) + chr(97) + chr(109) + chr(101)])})</span>" if names_count[cp["name"].lower()] > 1 else ""))}</li>' for cp in sa["competencies"])
-            n_st = len(site.sub_stages[sa["id"]])
             ex = site.sub_examples[sa["id"]]
-            ex_note = f' · used in {len(ex)} example{"s" if len(ex) != 1 else ""} (illustrative)' if ex else ""
-            st_note = f' · methods shared with {n_st} substep{"s" if n_st != 1 else ""}' if n_st else ""
+            ex_note = '<p class="card-meta">Used in an example</p>' if ex else ""
             cards.append(f'<li class="card card-what"><span class="card-n">{d["order"]}.{d["subareas"].index(sa) + 1}</span><h3 class="card-title">{ctx.a(site.u_sub(sa["id"]), h(sa["name"]), cls="card-link")}</h3>'
-                         f'<p class="card-meta">{len(sa["competencies"])} competencies{st_note}{ex_note}</p>'
+                         f'{ex_note}'
                          f'<ul class="card-comps">{comps}</ul></li>')
         doms.append(f'<section class="domain-section" id="{d["id"]}" aria-labelledby="{d["id"]}-h">'
                     f'<h2 id="{d["id"]}-h" class="section-title"><span class="step-num">Domain {d["order"]}</span> {h(d["name"])}</h2>'
@@ -256,15 +253,14 @@ def subarea_page(site, said: str) -> Page:
     stages = site.sub_stages[said]
     if stages:
         lis = "".join(
-            f'<li>{ctx.a(site.u_stage(sid), h(str(site.stage_by_id[sid]["order"]) + ". " + site.stage_by_id[sid]["display_name"]))}'
-            f'<div class="via">via {C.count_tools(tools)}: {C.tool_names(ctx, tools, 4)}</div></li>'
+            f'<li>{ctx.a(site.u_stage(sid), h(str(site.stage_by_id[sid]["order"]) + ". " + site.stage_by_id[sid]["display_name"]))}</li>'
             for sid, tools in stages.items()
         )
         conn = f'<ul class="conn-flat">{lis}</ul>'
     else:
-        conn = '<p class="empty">No commonly used methods link this sub-area to a substep yet.</p>'
-    aside += (f'<section class="aside-block">{C.aside_heading("Substeps that share methods", C.tool_based_pill())}'
-              f'<p class="aside-note">Methods used in this sub-area also appear in these substeps. That shows overlap, not a requirement.</p>{conn}</section>')
+        conn = '<p class="empty">None listed yet.</p>'
+    aside += (f'<details class="aside-block aside-fold"><summary class="aside-h">Related substeps</summary>'
+              f'<p class="aside-note">Suggestions only. You choose the targets with your CPDSE-teacher.</p>{conn}</details>')
 
     prev = (subs[idx - 1]["name"], site.u_sub(subs[idx - 1]["id"])) if idx > 0 else None
     nxt = (subs[idx + 1]["name"], site.u_sub(subs[idx + 1]["id"])) if idx < len(subs) - 1 else None
@@ -316,9 +312,9 @@ def competency_page(site, comp: dict) -> Page:
                       for sid in stages)
         conn = f'<ul class="conn-flat">{lis}</ul>'
     else:
-        conn = '<p class="empty">No commonly used methods link this sub-area to a substep yet.</p>'
-    aside += (f'<section class="aside-block">{C.aside_heading("Substeps that share methods with this sub-area", C.tool_based_pill())}'
-              f'<p class="aside-note">The list links methods to sub-areas, not to single competencies.</p>{conn}</section>')
+        conn = '<p class="empty">None listed yet.</p>'
+    aside += (f'<details class="aside-block aside-fold"><summary class="aside-h">Related substeps</summary>'
+              f'<p class="aside-note">Suggestions only. You choose the targets with your CPDSE-teacher.</p>{conn}</details>')
 
     prev = (sib[idx - 1]["name"], site.u_comp(said, sib[idx - 1]["slug"])) if idx > 0 else None
     nxt = (sib[idx + 1]["name"], site.u_comp(said, sib[idx + 1]["slug"])) if idx < len(sib) - 1 else None
@@ -493,7 +489,7 @@ def tools_page(site) -> Page:
     head = C.page_head(ctx, model="neutral", crumbs_items=[("Start", ""), ("Commonly used methods", None)],
                        eyebrow_text="Reference list", title="Commonly used methods",
                        lede_html=copy(ctx, "tools-intro.html"),
-                       meta_html=C.chip(f"{len(site.tools)} commonly used methods · {len(site.vocab.crosswalk)} links") + C.tool_based_pill())
+                       meta_html="")
     opts = "".join(f'<option value="{h(t)}">{h(t.capitalize())}</option>' for t in types)
     filters = (f'<form class="filters" data-tool-filter hidden role="search" aria-label="Filter methods">'
                f'<div class="field"><label for="tf-q">Filter by name</label><input id="tf-q" name="q" type="search" autocomplete="off"></div>'
@@ -513,7 +509,7 @@ def tools_page(site) -> Page:
                     f'<th scope="row"><span class="tool-name">{h(t["name"])}</span>{aliases}</th><td>{h(t["type"])}</td>'
                     f'<td><ul class="tool-links">{"".join(links)}</ul></td></tr>')
     table = (f'<div class="table-wrap" role="region" aria-label="Commonly used methods" tabindex="0"><table class="tools">'
-             f'<thead><tr><th scope="col">Method</th><th scope="col">Type</th><th scope="col">Substep → competence sub-area</th></tr></thead>'
+             f'<thead><tr><th scope="col">Method</th><th scope="col">Type</th><th scope="col">Where it is used</th></tr></thead>'
              f'<tbody>{"".join(rows)}</tbody></table></div>'
              f'<p class="empty" data-tool-empty hidden>No methods match. Clear the filter to see all {len(site.tools)}.</p>')
     body = f'{head}<div class="wrap">{filters}{table}</div>'

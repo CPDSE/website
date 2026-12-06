@@ -234,7 +234,7 @@
       var fallback = $("[data-compare-fallback]");
       var onLevelsPage = !!fallback;
       var ladder = $(".ladder");
-      var levelNames = ["", "Awareness", "Familiarity", "Proficiency", "Mastery", "Expertise"];
+      var levelNames = ["", "Awareness", "Guided", "Independent", "Adaptive", "Expertise"];
       function value(name) { var c = panel.querySelector('input[name$="-' + name + '"]:checked'); return c ? parseInt(c.value, 10) : 0; }
       function set(name, v) { var r = panel.querySelector('input[name$="-' + name + '"][value="' + v + '"]'); if (r) r.checked = true; }
       function update(fromHash) {

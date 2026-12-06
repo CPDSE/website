@@ -122,10 +122,6 @@
       "The list that links each commonly used method in the Life of a Medicine Model to a substep and a competence sub-area."
     ],
     [
-      "Method-based link",
-      "A connection between a substep and a competence sub-area that exists because both use the same commonly used method. It shows overlap, not a requirement."
-    ],
-    [
       "Session",
       "One whole teaching event, such as a two-hour class or a half-day workshop, planned as a 4Cs sequence."
     ],

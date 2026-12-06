@@ -43,8 +43,7 @@ def chip(text: str, cls: str = "") -> str:
 def draft_badge(status: str | None) -> str:
     if not status:
         return ""
-    text = status.replace("MO review", "CPDSE review")
-    return f'<span class="badge badge-draft">Draft: {h(text)}</span>'
+    return '<span class="badge badge-draft">Draft</span>'
 
 
 def illustrative_badge(text: str = "Illustrative") -> str:

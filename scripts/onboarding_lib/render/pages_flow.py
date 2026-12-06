@@ -46,7 +46,7 @@ def _model_cards(ctx: Ctx) -> str:
     c = s.counts()
     rows = [
         ("where", "Where in drug development?", "Anchors a course or workshop to the substeps it prepares people for.",
-         f'{c["tiers"]} steps, {c["substeps"]} substeps · draft'),
+         f'{c["tiers"]} phases, {c["substeps"]} substeps · draft'),
         ("what", "What should people be able to do?", "Describes Pharmaceutical Data Science (PDS) capabilities, so we can assess today's level and set a target.",
          f'{c["domains"]} domains, {c["subareas"]} sub-areas, {c["competencies"]} competencies · levels L1–L5'),
         ("how", "How do we build it so it sticks?", "Shapes every session so participants do the work themselves, because the person doing the work does the learning.",
@@ -149,10 +149,9 @@ def landing(site) -> Page:
         total_words += w
         minutes = max(1, math.ceil(w / WPM))
         if sc["step"]:
-            c4 = site.c4_by_id[sc["c4"]]["name"]
-            label = f'Part {sc["step"]} of {steps_total} · {c4} · about {minutes} min'
+            label = f'Part {sc["step"]} of {steps_total}'
         elif sc["c4"]:
-            label = f'Before you start · {site.c4_by_id[sc["c4"]]["name"]}'
+            label = 'Before you start'
         else:
             label = "Your next stop"
         rendered.append((sc, label, html))

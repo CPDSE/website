@@ -246,6 +246,10 @@ a.strip-group-name:hover { color: var(--m-ink); text-decoration: underline; }
 .scope-note { color: var(--muted); font-size: 0.95rem; padding-left: 1rem; border-left: 3px solid var(--line-strong); }
 .kq { display: grid; gap: 0.35rem; padding-left: 1.2rem; }
 .kq li::marker { color: var(--m-fill); }
+.aside-fold > summary { cursor: pointer; min-height: 1.75rem; }
+.aside-fold { align-self: start; }
+.aside-fold:not([open]) { gap: 0; }
+@media (max-width: 640px) { .strip { display: none; } }
 .methods-fold { margin-top: 2.25rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .methods-fold > summary { cursor: pointer; padding: 0.7rem 0; font-size: 0.95rem; font-weight: 600; color: var(--muted); min-height: 1.75rem; }
 .methods-fold > summary:hover, .methods-fold[open] > summary { color: var(--ink); }
