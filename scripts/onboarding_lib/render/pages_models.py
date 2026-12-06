@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from .. import BuildError
 from ..text import h, inline_md, strip_md
 from . import components as C
 from .core import Ctx, Page
@@ -184,6 +185,7 @@ def what_overview(site) -> Page:
     for cp in site.comp["competencies"]:
         names_count[cp["name"].lower()] = names_count.get(cp["name"].lower(), 0) + 1
     doms = []
+    blurbs = site.config.get("domain_blurbs", {})
     for d in site.comp["domains"]:
         cards = []
         for sa in d["subareas"]:
@@ -193,10 +195,17 @@ def what_overview(site) -> Page:
             cards.append(f'<li class="card card-what"><h3 class="card-title">{ctx.a(site.u_sub(sa["id"]), h(sa["name"]), cls="card-link")}</h3>'
                          f'{ex_note}'
                          f'<ul class="card-comps">{comps}</ul></li>')
-        doms.append(f'<section class="domain-section" id="{d["id"]}" aria-labelledby="{d["id"]}-h">'
-                    f'<h2 id="{d["id"]}-h" class="section-title"><span class="step-num">Domain {d["order"]}</span> {h(d["name"])}</h2>'
-                    f'<ul class="cards cards-what">{"".join(cards)}</ul></section>')
-    body = f'{head}<div class="wrap">{scale_html}{"".join(doms)}</div>'
+        if d["id"] not in blurbs:
+            raise BuildError(f"site.json: domain_blurbs has no text for domain '{d['id']}'")
+        n_sub = len(d["subareas"])
+        doms.append(f'<section class="domain-section domain-row" id="{d["id"]}" aria-labelledby="{d["id"]}-h">'
+                    f'<h3 id="{d["id"]}-h" class="domain-name">{h(d["name"])}</h3>'
+                    f'<p class="domain-blurb">{h(blurbs[d["id"]])}</p>'
+                    f'<details class="domain-fold"><summary>Browse the {n_sub} sub-areas</summary>'
+                    f'<ul class="cards cards-what">{"".join(cards)}</ul></details></section>')
+    doms_html = (f'<section aria-labelledby="doms-h"><h2 id="doms-h" class="section-title">The {len(doms)} domains</h2>'
+                 f'<div class="domain-rows">{"".join(doms)}</div></section>')
+    body = f'{head}<div class="wrap">{scale_html}{doms_html}</div>'
     search = [_entry("PDS Competence Model", "model", "what", path, "What", "7 domains, 30 sub-areas, 123 competencies, rated L1–L5",
                      "competence competency model what pds")]
     for d in site.comp["domains"]:

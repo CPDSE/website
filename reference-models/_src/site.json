@@ -68,6 +68,16 @@
       "why": "A CPDSE course upgrade or People Development workshop."
     }
   ],
+  "domain_blurbs": {
+      "computing-programming": "Thinking in steps, writing code, and keeping work reproducible so that others can run it again.",
+      "data-acquisition-management": "Getting data, organising and cleaning it, judging its quality, and keeping it safe and reusable.",
+      "ethics-legislation-privacy": "Working with data responsibly: ethics, the rules that apply, and the privacy of patients and citizens.",
+      "exploration-mining-analysis": "Exploring data, combining sources, finding patterns, and judging critically what an analysis shows.",
+      "ml-ai": "Building and judging models that learn from data, from classical machine learning to foundation models for pharma science.",
+      "math-stats": "The mathematics and statistical thinking behind sound conclusions from data.",
+      "viz-presentation": "Reading, making and presenting charts, and using data to inform decisions.",
+      "working-with-ai": "Using AI tools in your own work: deciding what to hand over, specifying it, checking what comes back, and disclosing it."
+  },
   "glossary": [
     [
       "CPDSE-teacher",

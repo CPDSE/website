@@ -357,6 +357,18 @@
     initLevelFocus();
     initRail();
     initToolFilter();
+    openTarget();
+    window.addEventListener("hashchange", openTarget);
+  }
+  // A link to a folded part of a page opens that part.
+  function openTarget() {
+    var id = decodeURIComponent(window.location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var inner = el.querySelector("details.domain-fold");
+    if (inner) inner.open = true;
+    for (var p = el; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+    el.scrollIntoView();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
