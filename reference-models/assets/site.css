@@ -391,6 +391,20 @@ a.strip-group-name:hover { color: var(--m-ink); text-decoration: underline; }
 .methods .tool-link { color: inherit; }
 
 /* ---------- WHAT --------------------------------------------------------------- */
+.level-track { width: 9.25rem; height: auto; flex: none; overflow: visible; }
+.level-track .lt-base { stroke: var(--line-strong); stroke-width: 1.5; }
+.level-track .lt-tick { fill: var(--line-strong); }
+.level-track .lt-head { opacity: 0.45; }
+.level-track .lt-climb { stroke: var(--what-fill); stroke-width: 4; stroke-linecap: round; opacity: 0.55; }
+.level-track .lt-entry { fill: var(--where-ink); }
+.level-track .lt-target { fill: var(--what-fill); }
+.card-levels { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; margin-top: 0.35rem; }
+.card-levels-text { font-size: 0.82rem; color: var(--muted); }
+.levels-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; font-size: 0.85rem; margin-bottom: 0.9rem; }
+.lk { width: 0.7rem; height: 0.7rem; border-radius: 50%; display: inline-block; }
+.lk-entry { background: var(--where-ink); }
+.lk-target { background: var(--what-fill); margin-left: 0.6rem; }
+.levels-key-note { color: var(--muted); margin-left: 0.6rem; }
 .radar-section { margin-bottom: 2.5rem; }
 .radar-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); gap: 1rem; align-items: center; }
 svg.radar { width: 100%; height: auto; max-width: 52rem; display: block; overflow: visible; justify-self: center; }
