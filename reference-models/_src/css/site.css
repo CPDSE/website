@@ -285,6 +285,27 @@ a.strip-group-name:hover { color: var(--m-ink); text-decoration: underline; }
 .methods .tool-link { color: inherit; }
 
 /* ---------- WHAT --------------------------------------------------------------- */
+.radar-section { margin-bottom: 2.5rem; }
+.radar-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); gap: 1rem; align-items: center; }
+svg.radar { width: 100%; height: auto; max-width: 52rem; display: block; overflow: visible; justify-self: center; }
+.radar .r-grid { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
+.radar .r-head { stroke-dasharray: 4 6; opacity: 0.6; }
+.radar .r-area { stroke-width: 4; stroke-linejoin: round; fill-opacity: 0.2; }
+.radar .r-target { stroke: var(--what-fill); fill: var(--what-fill); }
+.radar .r-entry { stroke: var(--where-ink); fill: var(--where-ink); }
+.radar .r-dot { fill-opacity: 1; stroke: none; }
+.radar .r-ico-bg { fill: var(--what-tint); stroke: none; }
+.radar .r-ico { color: var(--what-ink); }
+.radar .r-ring { font-size: 14px; font-weight: 700; fill: var(--muted); stroke: none; }
+.radar .r-axis { font-size: 18px; font-weight: 600; fill: var(--ink); }
+.radar a:hover .r-axis { text-decoration: underline; }
+.radar-key { display: grid; gap: 1rem; font-size: 0.92rem; }
+.rk { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 0.6rem; }
+.rk-sw { width: 1.4rem; height: 0.3rem; border-radius: 2px; margin-top: 0.6rem; }
+.rk-target { background: var(--what-fill); }
+.rk-entry { background: var(--where-ink); }
+.radar-fig figcaption { color: var(--muted); font-size: 0.9rem; max-width: 70ch; margin-top: 1rem; }
+@media (max-width: 860px) { .radar-box { grid-template-columns: minmax(0, 1fr); } .radar .r-axis { font-size: 22px; } .radar .r-ring { font-size: 17px; } }
 .scale-section { margin-bottom: 1rem; }
 .scale { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem; }
 .scale-step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 0.85rem; display: grid; gap: 0.3rem; align-content: start; position: relative; }
