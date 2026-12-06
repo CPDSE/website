@@ -39,6 +39,13 @@ def _return_loop(site) -> str:
             f'<tbody>{rows}</tbody></table></div></section>')
 
 
+# Abbreviations in substep names, spelled out once on the substep's own page.
+_ABBR = {
+    "DMPK": "drug metabolism and pharmacokinetics",
+    "CMC": "chemistry, manufacturing and controls",
+    "HEOR": "health economics and outcomes research",
+}
+
 _CHANGELOG = re.compile(r'^(?:Added|Widened) in v\d+\.\d+\.\d+(?:; since v\d+\.\d+\.\d+[^.(]*)?(?: \([^)]*\))?(?:\.\s+| from "[^"]*":\s+)')
 
 
@@ -93,7 +100,8 @@ def stage_page(site, sid: str) -> Page:
     tools_here = [tool for tool, _ in site.stage_tools[sid]]
 
     aliases = (C.chip("Also called: " + ", ".join(st["aliases"]), "chip-soft")) if st["aliases"] else ""
-    meta = C.chip(_tiers_label(site, sid)) + aliases + C.draft_badge(site.vc["status"])
+    abbr = "".join(C.chip(f"{k}: {v}", "chip-soft") for k, v in _ABBR.items() if re.search(rf"\b{k}\b", st["display_name"]))
+    meta = C.chip(_tiers_label(site, sid)) + aliases + abbr + C.draft_badge(site.vc["status"])
     head = C.page_head(ctx, model="where",
                        crumbs_items=[("Start", ""), ("Where", "where/"), (st["tier"], site.u_tier(st["tier_id"])), (st["display_name"], None)],
                        eyebrow_text=f"Where · {st['tier']}", title=st["display_name"], meta_html=meta,
@@ -182,7 +190,7 @@ def what_overview(site) -> Page:
             comps = "".join(f'<li>{ctx.a(site.u_comp(sa["id"], cp["slug"]), h(cp["name"]) + (f"<span class=sr-only> ({h(sa[chr(110) + chr(97) + chr(109) + chr(101)])})</span>" if names_count[cp["name"].lower()] > 1 else ""))}</li>' for cp in sa["competencies"])
             ex = site.sub_examples[sa["id"]]
             ex_note = '<p class="card-meta">Used in an example</p>' if ex else ""
-            cards.append(f'<li class="card card-what"><span class="card-n">{d["order"]}.{d["subareas"].index(sa) + 1}</span><h3 class="card-title">{ctx.a(site.u_sub(sa["id"]), h(sa["name"]), cls="card-link")}</h3>'
+            cards.append(f'<li class="card card-what"><h3 class="card-title">{ctx.a(site.u_sub(sa["id"]), h(sa["name"]), cls="card-link")}</h3>'
                          f'{ex_note}'
                          f'<ul class="card-comps">{comps}</ul></li>')
         doms.append(f'<section class="domain-section" id="{d["id"]}" aria-labelledby="{d["id"]}-h">'
@@ -208,11 +216,11 @@ def subarea_page(site, said: str) -> Page:
     head = C.page_head(ctx, model="what",
                        crumbs_items=[("Start", ""), ("What", "what/"), (d["name"], site.u_domain(d["id"])), (sa["name"], None)],
                        eyebrow_text=f"What · {d['name']}", title=sa["name"],
-                       meta_html=C.chip(f'{len(sa["competencies"])} competencies') + C.chip(f'Sub-area {d["order"]}.{d["subareas"].index(sa) + 1}', "chip-soft"),
+                       meta_html=C.chip(f'{len(sa["competencies"])} competencies'),
                        strip_html=C.subarea_strip(ctx, said))
 
     stack_text = re.sub(r"\(\s+`", "(`", re.sub(r"`\s+([,)])", r"`\1", sa["stack"]))
-    stack = f'<section aria-labelledby="st-h"><h2 id="st-h" class="section-title">Typical stack</h2><p class="stack">{inline_md(stack_text)}</p></section>' if sa["stack"] else ""
+    stack = f'<section aria-labelledby="st-h"><h2 id="st-h" class="section-title">Typical tools</h2><p class="stack">{inline_md(stack_text)}</p></section>' if sa["stack"] else ""
     ex_items = []
     for ex in sa["examples"]:
         tags = []
@@ -238,7 +246,7 @@ def subarea_page(site, said: str) -> Page:
             for lv in cp["levels"]
         )
         comps.append(f'<li class="comp-item"><h3 class="comp-name">{ctx.a(site.u_comp(said, cp["slug"]), h(cp["name"]))}'
-                     f'<span class="comp-id">{h(cp["id"])}</span></h3>{sentences}</li>')
+                     f'</h3>{sentences}</li>')
     comp_html = (f'<section aria-labelledby="cp-h" data-level-focus><div class="section-bar"><h2 id="cp-h" class="section-title">Competencies</h2>'
                  f'<fieldset class="segmented focus-control" hidden><legend>Show indicators at</legend><div class="seg-row">{radios}</div></fieldset>'
                  f'<p class="hint" data-focus-note>Showing the L3 indicator for each competency. Open a competency to see all five levels.</p></div>'
@@ -266,9 +274,9 @@ def subarea_page(site, said: str) -> Page:
     nxt = (subs[idx + 1]["name"], site.u_sub(subs[idx + 1]["id"])) if idx < len(subs) - 1 else None
     body = C.entity(head, main, aside, C.pager(ctx, "Previous and next sub-area", prev, nxt))
     search = [_entry(sa["name"], "subarea", "what", path, f"What › {d['name']}",
-                     f'{len(sa["competencies"])} competencies. Typical stack: {strip_md(sa["stack"])}'[:180],
+                     f'{len(sa["competencies"])} competencies. Typical tools: {strip_md(sa["stack"])}'[:180],
                      "sub-area", strip_md(sa["stack"]) + " " + " ".join(e["text"] for e in sa["examples"]))]
-    return Page(path, sa["name"], "what", body, description=f"{sa['name']}: competencies, typical stack and pharma examples.", search=search)
+    return Page(path, sa["name"], "what", body, description=f"{sa['name']}: competencies, typical tools and pharma examples.", search=search)
 
 
 def competency_page(site, comp: dict) -> Page:
@@ -283,7 +291,7 @@ def competency_page(site, comp: dict) -> Page:
                        crumbs_items=[("Start", ""), ("What", "what/"), (d["name"], site.u_domain(d["id"])),
                                      (sa["name"], site.u_sub(said)), (comp["name"], None)],
                        eyebrow_text=f"What · {sa['name']}", title=comp["name"],
-                       meta_html=C.chip(f"Competency {comp['id']}", "chip-mono") + C.chip(f"{d['name']} › {sa['name']}", "chip-soft"),
+                       meta_html=C.chip(f"{d['name']} › {sa['name']}", "chip-soft"),
                        strip_html=C.subarea_strip(ctx, said))
     ladder = (f'<section aria-labelledby="lv-h"><h2 id="lv-h" class="section-title">What each level looks like</h2>'
               f'{C.ladder(ctx, comp)}</section>')
@@ -364,7 +372,7 @@ def levels_page(site) -> Page:
     levels = []
     for lv in r["levels"]:
         can = "".join(f"<li>{inline_md(x)}</li>" for x in lv["can"])
-        notes = "".join(f'<p class="level-note">{inline_md(n)}</p>' for n in lv["notes"])
+        notes = "".join(f'<p class="level-note">{inline_md(n)}</p>' for n in (x.replace(" and the reference line on the radar", "") for x in lv["notes"]))
         cannot = (f'<p><strong>Cannot yet{(" (" + h(lv["cannot_qualifier"]) + ")") if lv["cannot_qualifier"] else ""}:</strong> {inline_md(lv["cannot"])}</p>'
                   if lv["cannot"] else "")
         promo = f'<p><strong>Signal for moving up to L{lv["n"] + 1}:</strong> {inline_md(lv["promotion"])}</p>' if lv["promotion"] else ""
@@ -373,7 +381,7 @@ def levels_page(site) -> Page:
         if examples:
             items = "".join(f'<li>{ctx.a(site.u_comp(t["subarea"], t["slug"]) + "#l" + str(lv["n"]), h(site.comp_by_key[(t["subarea"], t["slug"])]["name"]))} '
                             f'in {ctx.a(site.u_example(ex["id"]), h(ex["short_name"]))}</li>' for ex, t in examples)
-            ex_html = f'<div class="level-ex"><p class="kicker">Illustrative targets at this level</p><ul>{items}</ul></div>'
+            ex_html = f'<div class="level-ex"><p class="kicker">Targets at this level in our examples</p><ul>{items}</ul></div>'
         levels.append(f'<section class="level-card{" is-target" if lv["n"] == 3 else ""}" id="l{lv["n"]}" aria-labelledby="l{lv["n"]}-h">'
                       f'<h2 id="l{lv["n"]}-h" class="level-title"><span class="rung-n">L{lv["n"]}</span> {h(lv["name"])} {C.level_meter(lv["n"], size="meter-lg")}</h2>'
                       f'<p class="level-quote">{inline_md(lv["quote"])}</p>{notes}<p class="kicker">A person at L{lv["n"]} can</p><ul class="can">{can}</ul>'
@@ -438,7 +446,7 @@ def c4_page(site, cid: str) -> Page:
         tr = ", ".join(ctx.a(site.u_trump(x), h(site.trump_by_id[x]["name"])) for x in b["trumps"])
         blocks.append(f'<li class="design-block exk-{ex["kind"]}"><p class="db-meta">{ctx.a(site.u_example(ex["id"]), h(ex["short_name"]))} · block {i} · {b["minutes"]} min</p>'
                       f'<p class="db-title">{h(b["title"])}</p><p>{h(b["activity"])}</p><p class="db-trumps">Trumps used: {tr}</p></li>')
-    ex_html = (f'<section aria-labelledby="ib-h"><h2 id="ib-h" class="section-title">In our example designs {C.illustrative_badge()}</h2>'
+    ex_html = (f'<section aria-labelledby="ib-h"><h2 id="ib-h" class="section-title">In our example designs</h2>'
                f'<ul class="design-blocks">{"".join(blocks)}</ul></section>') if blocks else ""
     main = (f'<p class="pull">{inline_md(c["body"])}</p>'
             f'<section aria-labelledby="eg-h"><h2 id="eg-h" class="kicker">Typical activities</h2><p>{inline_md(c["examples"])}</p></section>'
@@ -468,7 +476,7 @@ def trump_page(site, tid: str) -> Page:
         blocks.append(f'<li class="design-block exk-{ex["kind"]}"><p class="db-meta">{ctx.a(site.u_example(ex["id"]), h(ex["short_name"]))} · '
                       f'{ctx.a(site.u_c4(b["c4"]), h(site.c4_by_id[b["c4"]]["name"]))} · {b["minutes"]} min</p>'
                       f'<p class="db-title">{h(b["title"])}</p><p>{h(b["activity"])}</p></li>')
-    ex_html = (f'<section aria-labelledby="ib-h"><h2 id="ib-h" class="section-title">In our example designs {C.illustrative_badge()}</h2>'
+    ex_html = (f'<section aria-labelledby="ib-h"><h2 id="ib-h" class="section-title">In our example designs</h2>'
                f'<ul class="design-blocks">{"".join(blocks)}</ul></section>') if blocks else ""
     main = (f'<p class="pull">{inline_md(t["body"])}</p>'
             f'<section aria-labelledby="ap-h"><h2 id="ap-h" class="kicker">How CPDSE applies it</h2><p>{inline_md(t["apply"])}</p></section>{ex_html}')

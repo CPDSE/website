@@ -356,6 +356,9 @@ a.strip-group-name:hover { color: var(--m-ink); text-decoration: underline; }
 .aside-fold { align-self: start; }
 .aside-fold:not([open]) { gap: 0; }
 @media (max-width: 640px) { .strip { display: none; } }
+.map-fold { margin: 1rem 0 1.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.map-fold > summary { cursor: pointer; padding: 0.7rem 0; font-weight: 600; min-height: 1.75rem; }
+.move { white-space: normal; flex-wrap: wrap; }
 .methods-fold { margin-top: 2.25rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .methods-fold > summary { cursor: pointer; padding: 0.7rem 0; font-size: 0.95rem; font-weight: 600; color: var(--muted); min-height: 1.75rem; }
 .methods-fold > summary:hover, .methods-fold[open] > summary { color: var(--ink); }

@@ -36,7 +36,7 @@ def _hero_title(title: str) -> str:
 
 
 def _ex_name(ex) -> str:
-    return f'{ex["institution"]} {ex["code"]}'
+    return ex["short_name"]
 
 
 # ==== landing components ==========================================================
@@ -109,7 +109,7 @@ def _journey(ctx: Ctx) -> str:
 def _map(ctx: Ctx) -> str:
     return (f'<figure class="fig fig-map-wrap"><div class="map-scroll">{value_competence_map(ctx)}</div>'
             f'<figcaption><p class="map-key"><span class="jkey-item exk-curriculum-course">Curriculum course</span>'
-            f'<span class="jkey-item exk-people-development">People Development</span><span class="map-key-n">1→3 = illustrative level today → target</span></p>'
+            f'<span class="jkey-item exk-people-development">People Development</span><span class="map-key-n">1→3 = level today → target, in the example</span></p>'
             f'<details class="map-list"><summary>The map as a list</summary>{map_legend(ctx)}</details></figcaption></figure>')
 
 
@@ -197,8 +197,8 @@ def examples_overview(site) -> Page:
         cards.append(
             f'<li class="ex-card exk-{ex["kind"]}"><p class="ex-kind">{h(ex["kind_label"])} · {h(ex["short_name"])}</p>'
             f'<h2 class="ex-title">{ctx.a(site.u_example(ex["id"]), h(ex["title"]), cls="card-link")}</h2><p>{h(ex["summary"])}</p>'
-            f'<dl class="ex-steps"><div><dt>Anchor</dt><dd>{h(st["display_name"])}</dd></div><div><dt>Targets {C.illustrative_badge()}</dt><dd>{h(targets)}</dd></div>'
-            f'<div><dt>Deliver {C.illustrative_badge()}</dt><dd>{h(ex["design"]["format"])}</dd></div></dl></li>'
+            f'<dl class="ex-steps"><div><dt>Anchor</dt><dd>{h(st["display_name"])}</dd></div><div><dt>Targets</dt><dd>{h(targets)}</dd></div>'
+            f'<div><dt>Deliver</dt><dd>{h(ex["design"]["format"])}</dd></div></dl></li>'
         )
     body = f'{head}<div class="wrap"><ul class="ex-cards">{"".join(cards)}</ul>{copy(ctx, "worksheet.html")}</div>'
     search = [_entry("Worked examples", "page", "ex", path, "Examples", "A curriculum course and a People Development workshop, step by step",
@@ -215,9 +215,9 @@ def example_page(site, ex: dict) -> Page:
     ctx = Ctx(site, path)
     exs = site.examples
     idx = exs.index(ex)
-    meta = C.chip(ex["kind_label"]) + C.chip(_ex_name(ex), "chip-mono") + C.illustrative_badge("Illustrative levels and design")
+    meta = C.chip(ex["kind_label"]) + C.chip(f'{ex["institution"]} · {ex["code"]}', "chip-mono") + C.illustrative_badge("Illustrative levels and design")
     head = C.page_head(ctx, model="ex", crumbs_items=[("Start", ""), ("Examples", "examples/"), (_ex_name(ex), None)],
-                       eyebrow_text=f"Example · {ex['kind_label']}", title=f'{ex["code"]} · {ex["title"]}', lede_html=f"<p>{h(ex['summary'])}</p>", meta_html=meta)
+                       eyebrow_text=f"Example · {ex['kind_label']}", title=ex["title"], lede_html=f"<p>{h(ex['summary'])}</p>", meta_html=meta)
     facts = "".join(f"<div><dt>{h(k)}</dt><dd>{h(v)}</dd></div>" for k, v in ex["facts"])
     facts_html = (f'<dl class="facts">{facts}</dl><p class="source">{C.ext_link(ctx, ex["source_url"], ex["source_label"])}</p>')
 
@@ -241,14 +241,14 @@ def example_page(site, ex: dict) -> Page:
         lv_today, lv_target = comp["levels"][t["today"] - 1], comp["levels"][t["target"] - 1]
         tcards.append(
             f'<li class="target-card"><h3 class="tc-name">{ctx.a(site.u_comp(t["subarea"], t["slug"]), h(comp["name"]))}</h3>'
-            f'<p class="tc-sub">{ctx.a(site.u_sub(sa["id"]), h(sa["name"]))} · competency {h(comp["id"])}</p>'
+            f'<p class="tc-sub">{ctx.a(site.u_sub(sa["id"]), h(sa["name"]))}</p>'
             f'<p class="tc-move">{meter}<span class="tc-move-t">Start L{t["today"]} · target L{t["target"]}</span></p>'
             f'<dl class="tc-levels"><div><dt>Today, L{t["today"]} {h(site.comp["levels"][t["today"] - 1]["name"])}</dt><dd>{inline_md(lv_today["text"])}</dd></div>'
             f'<div><dt>Target, L{t["target"]} {h(site.comp["levels"][t["target"] - 1]["name"])}</dt><dd>{inline_md(lv_target["text"])}</dd></div></dl>'
             f'<p class="tc-why"><strong>Why this target:</strong> {h(t["why"])}</p></li>'
         )
     assess = (f'<section class="ex-step ex-step-what" aria-labelledby="s2-h"><p class="eyebrow eyebrow-what">{ctx.icon("i-what")}<span>Uses the PDS Competence Model</span></p>'
-              f'<h2 id="s2-h" class="section-title">Assess and target {C.illustrative_badge()}</h2>'
+              f'<h2 id="s2-h" class="section-title">Assess and target</h2>'
               f'<ul class="target-cards">{"".join(tcards)}</ul></section>')
 
     # 3 deliver
@@ -266,7 +266,7 @@ def example_page(site, ex: dict) -> Page:
                       f'{ctx.a(site.u_c4(b["c4"]), h(site.c4_by_id[b["c4"]]["name"]), cls="c4-chip c4-" + b["c4"])}<span class="block-min">{b["minutes"]} min</span></div>'
                       f'<h3 class="block-title">{h(b["title"])}</h3><p>{h(b["activity"])}</p><ul class="block-trumps" aria-label="Six Trumps used">{tr}</ul></li>')
     deliver = (f'<section class="ex-step ex-step-how" aria-labelledby="s3-h"><p class="eyebrow eyebrow-how">{ctx.icon("i-how")}<span>Uses the Pedagogic Practices</span></p>'
-               f'<h2 id="s3-h" class="section-title">Deliver {C.illustrative_badge()}</h2><p class="ex-format">{h(ex["design"]["format"])}</p>'
+               f'<h2 id="s3-h" class="section-title">Deliver</h2><p class="ex-format">{h(ex["design"]["format"])}</p>'
                f'{timebar}<ol class="blocks">{"".join(blocks)}</ol></section>')
 
     main = facts_html + anchor + assess + deliver
@@ -285,9 +285,9 @@ def example_page(site, ex: dict) -> Page:
     prev = (exs[idx - 1]["title"], site.u_example(exs[idx - 1]["id"])) if idx > 0 else None
     nxt = (exs[idx + 1]["title"], site.u_example(exs[idx + 1]["id"])) if idx < len(exs) - 1 else None
     body = C.entity(head, main, aside, C.pager(ctx, "Previous and next example", prev, nxt))
-    search = [_entry(f'{ex["code"]} · {ex["title"]}', "example", "ex", path, f'Examples › {ex["kind_label"]}', ex["summary"], f'{_ex_name(ex)} {ex["short_name"]} {ex["kind_label"]}',
+    search = [_entry(ex["title"], "example", "ex", path, f'Examples › {ex["kind_label"]}', ex["summary"], f'{ex["code"]} {ex["institution"]} {ex["short_name"]} {ex["kind_label"]}',
                      " ".join(b["title"] + " " + b["activity"] for b in ex["design"]["blocks"]))]
-    return Page(path, f'{ex["code"]} · {ex["title"]}', "ex", body, description=ex["summary"], search=search)
+    return Page(path, ex["title"], "ex", body, description=ex["summary"], search=search)
 
 
 def search_page(site, all_entries: list) -> Page:
