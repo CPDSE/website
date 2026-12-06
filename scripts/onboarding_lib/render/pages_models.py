@@ -8,7 +8,7 @@ from ..text import h, inline_md, strip_md
 from . import components as C
 from .core import Ctx, Page
 from .copy import copy
-from .svg import four_cs_cycle
+from .svg import bsc_radar, four_cs_cycle
 
 
 def _entry(t, k, m, u, p="", x="", s="", b=""):
@@ -181,6 +181,20 @@ def what_overview(site) -> Page:
     scale_html = (f'<section class="scale-section" aria-labelledby="scale-h"><h2 id="scale-h" class="section-title">One scale for every competency</h2>'
                   f'<ol class="scale">{scale}</ol><p class="hint">{ctx.a("what/levels/", "Read the full level rubric and compare levels")}. '
                   f'L3 is the target working level, but nobody is expected to reach L3 in every competency.</p></section>')
+    radar = site.config.get("bsc_radar", {}).get("domains", {})
+    missing = [d["id"] for d in site.comp["domains"] if d["id"] not in radar]
+    if missing:
+        raise BuildError(f"site.json: bsc_radar has no levels for {', '.join(missing)}")
+    radar_html = (
+        '<section class="radar-section" aria-labelledby="radar-h"><h2 id="radar-h" class="section-title">From entry to the bachelor target</h2>'
+        f'<figure class="radar-fig"><div class="radar-box">{bsc_radar(ctx, radar)}'
+        '<div class="radar-key">'
+        '<p class="rk"><span class="rk-sw rk-target" aria-hidden="true"></span><span><strong>Pharmacy BSc target</strong><br>What every graduate should be able to show. A proposal, not yet decided.</span></p>'
+        '<p class="rk"><span class="rk-sw rk-entry" aria-hidden="true"></span><span><strong>Entry level</strong><br>What a new student brings from upper secondary school: Mathematics A, Chemistry B, no programming.</span></p>'
+        '</div></div>'
+        '<figcaption>Each point is the average level of the sub-areas in that domain. The scale runs from L0, not taught, to L5, expertise. '
+        'The dashed outer rings, L4 and L5, are empty on purpose: they belong to the master&#39;s degree and later specialisation. '
+        'An average hides spread: open a domain below to see its sub-areas.</figcaption></figure></section>')
     names_count: dict = {}
     for cp in site.comp["competencies"]:
         names_count[cp["name"].lower()] = names_count.get(cp["name"].lower(), 0) + 1
@@ -206,7 +220,7 @@ def what_overview(site) -> Page:
                     f'<ul class="cards cards-what">{"".join(cards)}</ul></details></section>')
     doms_html = (f'<section aria-labelledby="doms-h"><h2 id="doms-h" class="section-title">The {len(doms)} domains</h2>'
                  f'<div class="domain-rows">{"".join(doms)}</div></section>')
-    body = f'{head}<div class="wrap">{scale_html}{doms_html}</div>'
+    body = f'{head}<div class="wrap">{radar_html}{scale_html}{doms_html}</div>'
     search = [_entry("PDS Competence Model", "model", "what", path, "What", "7 domains, 30 sub-areas, 123 competencies, rated L1–L5",
                      "competence competency model what pds")]
     for d in site.comp["domains"]:

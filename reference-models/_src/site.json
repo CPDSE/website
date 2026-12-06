@@ -68,6 +68,43 @@
       "why": "A CPDSE course upgrade or People Development workshop."
     }
   ],
+  "bsc_radar": {
+      "source": "CPDSE/curriculum-design, competency-model.md part 4, via decks/pharmaexco-pack/data.json (commit 5e9ab59, 2026-12-04). Mean level of the sub-areas in each domain. The target is a proposal.",
+      "domains": {
+          "computing-programming": {
+              "entry": 0.5,
+              "target": 2.5
+          },
+          "data-acquisition-management": {
+              "entry": 0.86,
+              "target": 2.71
+          },
+          "ethics-legislation-privacy": {
+              "entry": 0.67,
+              "target": 2.33
+          },
+          "exploration-mining-analysis": {
+              "entry": 0.6,
+              "target": 2.2
+          },
+          "ml-ai": {
+              "entry": 0.0,
+              "target": 1.33
+          },
+          "math-stats": {
+              "entry": 1.67,
+              "target": 3.0
+          },
+          "viz-presentation": {
+              "entry": 1.2,
+              "target": 2.8
+          },
+          "working-with-ai": {
+              "entry": 0.5,
+              "target": 2.0
+          }
+      }
+  },
   "domain_blurbs": {
       "computing-programming": "Thinking in steps, writing code, and keeping work reproducible so that others can run it again.",
       "data-acquisition-management": "Getting data, organising and cleaning it, judging its quality, and keeping it safe and reusable.",

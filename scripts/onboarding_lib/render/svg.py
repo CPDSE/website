@@ -99,3 +99,67 @@ def four_cs_cycle(ctx: Ctx, current: str | None = None, uid: str = "cyc") -> str
                    f'<text class="cyc-label{" is-current" if is_cur else ""}" x="{cx}" y="{cy + 5}" text-anchor="middle">{h(label)}</text></a>')
     out.append("</svg>")
     return "".join(out)
+
+
+def bsc_radar(ctx: Ctx, levels: dict, title_id: str = "radar-title") -> str:
+    """Radar of the mean level per domain: entry and the pharmacy BSc target.
+
+    Same geometry as the radar in the PharmaExCo pack (CPDSE/curriculum-design): the axis carries
+    the full L0-L5 scale, and the rings above L3 are dashed because the BSc does not reach them.
+    """
+    import math
+    doms = ctx.site.comp["domains"]
+    n = len(doms)
+    cx = cy = 300.0
+    radius, max_l, ceiling = 270.0, 5.0, 3
+
+    def pt(i: int, value: float, r_extra: float = 0.0) -> tuple[float, float]:
+        ang = -math.pi / 2 + 2 * math.pi * i / n
+        r = radius * (value / max_l) + r_extra
+        return cx + r * math.cos(ang), cy + r * math.sin(ang)
+
+    def poly(values) -> str:
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in (pt(i, v) for i, v in enumerate(values)))
+
+    out = [f'<svg class="radar" viewBox="-190 -105 980 810" role="img" aria-labelledby="{title_id}">',
+           f'<title id="{title_id}">Radar of the mean level in each of the {n} domains: at entry, and the proposed pharmacy BSc target</title>']
+    for ring in range(1, int(max_l) + 1):
+        cls = "r-grid r-head" if ring > ceiling else "r-grid"
+        out.append(f'<polygon class="{cls}" points="{poly([ring] * n)}"/>')
+    for i in range(n):
+        xb, yb = pt(i, ceiling)
+        xo, yo = pt(i, max_l)
+        out.append(f'<line class="r-grid" x1="{cx}" y1="{cy}" x2="{xb:.1f}" y2="{yb:.1f}"/>')
+        out.append(f'<line class="r-grid r-head" x1="{xb:.1f}" y1="{yb:.1f}" x2="{xo:.1f}" y2="{yo:.1f}"/>')
+    for key in ("target", "entry"):
+        vals = [levels[d["id"]][key] for d in doms]
+        out.append(f'<polygon class="r-area r-{key}" points="{poly(vals)}"/>')
+        for i, v in enumerate(vals):
+            x, y = pt(i, v)
+            out.append(f'<circle class="r-dot r-{key}" cx="{x:.1f}" cy="{y:.1f}" r="6"/>')
+    for ring in range(1, int(max_l) + 1):
+        _x, y = pt(0, ring)
+        out.append(f'<text class="r-ring{" r-head" if ring > ceiling else ""}" x="{cx + 8:.0f}" y="{y + 4:.0f}">L{ring}</text>')
+    for i, d in enumerate(doms):
+        ang = -math.pi / 2 + 2 * math.pi * i / n
+        ix, iy = pt(i, max_l, 36)
+        out.append(f'<circle class="r-ico-bg" cx="{ix:.1f}" cy="{iy:.1f}" r="24"/>'
+                   f'<use class="r-ico" href="#i-d-{h(d["id"])}" x="{ix - 14:.1f}" y="{iy - 14:.1f}" width="28" height="28"/>')
+        x, y = pt(i, max_l, 72)
+        anchor = "middle"
+        if abs(math.cos(ang)) > 0.3:
+            anchor = "start" if math.cos(ang) > 0 else "end"
+        words = d["name"].split()
+        lines, cur = [], ""
+        for w in words:
+            if cur and len(cur) + len(w) + 1 > 16:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = f"{cur} {w}".strip()
+        lines.append(cur)
+        y0 = y - (len(lines) - 1) * 10.5 + 6 + (0 if anchor != "middle" else (-16 if math.sin(ang) < 0 else 16))
+        spans = "".join(f'<tspan x="{x:.1f}" dy="{0 if j == 0 else 21}">{h(t)}</tspan>' for j, t in enumerate(lines))
+        out.append(f'<a href="{h(ctx.href(ctx.site.u_domain(d["id"])))}"><text class="r-axis" x="{x:.1f}" y="{y0:.1f}" text-anchor="{anchor}">{spans}</text></a>')
+    out.append("</svg>")
+    return "".join(out)
