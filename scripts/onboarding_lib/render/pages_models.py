@@ -8,7 +8,7 @@ from ..text import h, inline_md, strip_md
 from . import components as C
 from .core import Ctx, Page
 from .copy import copy
-from .svg import bsc_radar, four_cs_cycle
+from .svg import bsc_radar, four_cs_cycle, level_track
 
 
 def _entry(t, k, m, u, p="", x="", s="", b=""):
@@ -200,14 +200,22 @@ def what_overview(site) -> Page:
         names_count[cp["name"].lower()] = names_count.get(cp["name"].lower(), 0) + 1
     doms = []
     blurbs = site.config.get("domain_blurbs", {})
+    sub_levels = site.config.get("bsc_radar", {}).get("subareas", {})
+    level_names = [lv["name"] for lv in site.comp["levels"]]
     for d in site.comp["domains"]:
         cards = []
         for sa in d["subareas"]:
             comps = "".join(f'<li>{ctx.a(site.u_comp(sa["id"], cp["slug"]), h(cp["name"]) + (f"<span class=sr-only> ({h(sa[chr(110) + chr(97) + chr(109) + chr(101)])})</span>" if names_count[cp["name"].lower()] > 1 else ""))}</li>' for cp in sa["competencies"])
             ex = site.sub_examples[sa["id"]]
             ex_note = '<p class="card-meta">Used in an example</p>' if ex else ""
+            if sa["id"] not in sub_levels:
+                raise BuildError(f"site.json: bsc_radar.subareas has no levels for sub-area '{sa['id']}'")
+            e_lv, t_lv = sub_levels[sa["id"]]
+            lv_word = lambda n: f'L{n} {level_names[n - 1]}' if n else "L0 Not taught"
+            track = (f'<p class="card-levels">{level_track(level_names, e_lv, t_lv)}'
+                     f'<span class="card-levels-text">{h(lv_word(e_lv))} → {h(lv_word(t_lv))}</span></p>')
             cards.append(f'<li class="card card-what"><h3 class="card-title">{ctx.a(site.u_sub(sa["id"]), h(sa["name"]), cls="card-link")}</h3>'
-                         f'{ex_note}'
+                         f'{track}{ex_note}'
                          f'<ul class="card-comps">{comps}</ul></li>')
         if d["id"] not in blurbs:
             raise BuildError(f"site.json: domain_blurbs has no text for domain '{d['id']}'")
@@ -217,6 +225,8 @@ def what_overview(site) -> Page:
                     f'<h3 id="{d["id"]}-h" class="domain-name">{h(d["name"])}</h3>'
                     f'<p class="domain-blurb">{h(blurbs[d["id"]])}</p>'
                     f'<details class="domain-fold"><summary>Browse the {n_sub} sub-areas</summary>'
+                    f'<p class="levels-key"><span class="lk lk-entry"></span>Entry level <span class="lk lk-target"></span>Bachelor target (a proposal) '
+                    f'<span class="levels-key-note">Levels are set for each sub-area, not for single competencies.</span></p>'
                     f'<ul class="cards cards-what">{"".join(cards)}</ul></details></section>')
     doms_html = (f'<section aria-labelledby="doms-h"><h2 id="doms-h" class="section-title">The {len(doms)} domains</h2>'
                  f'<div class="domain-rows">{"".join(doms)}</div></section>')

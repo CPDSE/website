@@ -163,3 +163,17 @@ def bsc_radar(ctx: Ctx, levels: dict, title_id: str = "radar-title") -> str:
         out.append(f'<a href="{h(ctx.href(ctx.site.u_domain(d["id"])))}"><text class="r-axis" x="{x:.1f}" y="{y0:.1f}" text-anchor="{anchor}">{spans}</text></a>')
     out.append("</svg>")
     return "".join(out)
+
+
+def level_track(names: list[str], entry: int, target: int) -> str:
+    """A small L0-L5 track with the entry level and the BSc target of one sub-area."""
+    x0, step, y = 9.0, 26.0, 11.0
+    xs = [x0 + step * i for i in range(6)]
+    label = (f"Entry level L{entry}{' ' + names[entry - 1] if entry else ' Not taught'}, "
+             f"bachelor target L{target}{' ' + names[target - 1] if target else ' Not taught'}")
+    ticks = "".join(f'<circle class="lt-tick{" lt-head" if i > 3 else ""}" cx="{x:.0f}" cy="{y:.0f}" r="2.5"/>' for i, x in enumerate(xs))
+    climb = f'<line class="lt-climb" x1="{xs[entry]:.0f}" y1="{y:.0f}" x2="{xs[target]:.0f}" y2="{y:.0f}"/>' if target != entry else ""
+    return (f'<svg class="level-track" viewBox="0 0 148 22" role="img" aria-label="{h(label)}">'
+            f'<line class="lt-base" x1="{xs[0]:.0f}" y1="{y:.0f}" x2="{xs[5]:.0f}" y2="{y:.0f}"/>{ticks}{climb}'
+            f'<circle class="lt-entry" cx="{xs[entry]:.0f}" cy="{y:.0f}" r="5.5"/>'
+            f'<circle class="lt-target" cx="{xs[target]:.0f}" cy="{y:.0f}" r="5.5"/></svg>')
