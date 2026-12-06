@@ -132,7 +132,7 @@ sections:
 
       - initials: AM
         headshot: basecamp/anders-o-madsen.jpg
-        name: Anders Østergård Madsen
+        name: Anders Østergaard Madsen
         department: Crystallography & Structural Chemistry
         uni: UCPH
         url: https://researchprofiles.ku.dk/en/persons/anders-%C3%B8stergaard-madsen/
@@ -160,7 +160,7 @@ sections:
         name: Casper Steinmann Svendsen
         department: Computational Drug Discovery and Formulation
         uni: SDU
-        url: https://www.steinmanngroup.github.io
+        url: https://steinmanngroup.github.io
         url_label: Group Website
         quote: >-
           His group works where quantum chemistry, molecular simulation, and
@@ -182,7 +182,7 @@ sections:
           and develops the field's main online database, GPCRdb.
 
       - initials: HA
-        name: Hendra Augustian
+        name: Hendra Agustian
         department: Science Education
         uni: UCPH
         url: https://www.ind.ku.dk/english/staff-auto-list/?pure=en%2Fpersons%2F673512
@@ -272,7 +272,7 @@ sections:
 
       - initials: TL
         headshot: basecamp/trine-m-lund.jpg
-        name: Trine Meldgård Lund
+        name: Trine Meldgaard Lund
         department: Pharmacometrics
         uni: UCPH
         url: https://drug.ku.dk/research-sections/translational-and-clinical-pharmacology/pharmacometrics/
