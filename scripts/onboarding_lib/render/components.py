@@ -52,7 +52,7 @@ def illustrative_badge(text: str = "Illustrative") -> str:
 
 
 def tool_based_pill() -> str:
-    return '<span class="badge badge-tool">Tool-based link</span>'
+    return '<span class="badge badge-tool">Method-based link</span>'
 
 
 def aside_heading(title_html: str, badge_html: str = "") -> str:
@@ -285,7 +285,7 @@ def tool_names(ctx: Ctx, tools: list, limit: int = 6) -> str:
 
 def count_tools(tools: list) -> str:
     n = len({t["slug"] for t in tools})
-    return f'{n} tool{"s" if n != 1 else ""} or method{"s" if n != 1 else ""}'
+    return f'{n} method{"s" if n != 1 else ""}'
 
 
 def linkify_tools(ctx: Ctx, text: str, tools: list) -> str:

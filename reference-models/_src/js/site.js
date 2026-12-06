@@ -56,8 +56,8 @@
     return String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       .replace(/&/g, " and ").replace(/[^a-z0-9.]+/g, " ").trim();
   }
-  var GROUPS = [["where", "Where · Pharma Value Chain"], ["what", "What · PDS Competence Model"], ["how", "How · Pedagogic Practices"],
-    ["ex", "Examples"], ["neutral", "Tools, glossary and pages"], ["start", "Start page"]];
+  var GROUPS = [["where", "Where · Life of a Medicine"], ["what", "What · PDS Competence Model"], ["how", "How · Pedagogic Practices"],
+    ["ex", "Examples"], ["neutral", "Methods, glossary and pages"], ["start", "Start page"]];
 
   function search(items, q) {
     var tokens = norm(q).split(" ").filter(Boolean);

@@ -118,12 +118,12 @@
       "The level a course or workshop aims to bring people to for a chosen competency."
     ],
     [
-      "Crosswalk",
-      "The list that links each tool or method in the Life of a Medicine Model to a substep and a competence sub-area."
+      "List of commonly used methods",
+      "The list that links each commonly used method in the Life of a Medicine Model to a substep and a competence sub-area."
     ],
     [
-      "Tool-based link",
-      "A connection between a substep and a competence sub-area that exists because both use the same tool or method in the crosswalk. It shows overlap, not a requirement."
+      "Method-based link",
+      "A connection between a substep and a competence sub-area that exists because both use the same commonly used method. It shows overlap, not a requirement."
     ],
     [
       "Session",

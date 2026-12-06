@@ -46,11 +46,11 @@ def _model_cards(ctx: Ctx) -> str:
     c = s.counts()
     rows = [
         ("where", "Where in drug development?", "Anchors a course or workshop to the substeps it prepares people for.",
-         f'{c["tiers"]} steps, {c["substeps"]} substeps · {s.vc["version"]}, draft'),
+         f'{c["tiers"]} steps, {c["substeps"]} substeps · draft'),
         ("what", "What should people be able to do?", "Describes Pharmaceutical Data Science (PDS) capabilities, so we can assess today's level and set a target.",
          f'{c["domains"]} domains, {c["subareas"]} sub-areas, {c["competencies"]} competencies · levels L1–L5'),
         ("how", "How do we build it so it sticks?", "Shapes every session so participants do the work themselves, because the person doing the work does the learning.",
-         f'Bowman\'s 4Cs (a four-part session plan) and Six Trumps (six rules of thumb) · {s.ped["version"]}, draft'),
+         f'Bowman\'s 4Cs (a four-part session plan) and Six Trumps (six rules of thumb) · draft'),
     ]
     cards = "".join(
         f'<li class="model-card mc-{m}"><p class="mc-q">{ctx.icon(MODELS[m]["icon"])}<span>{h(MODELS[m]["q"])}</span></p>'
@@ -117,7 +117,7 @@ def _explore(ctx: Ctx) -> str:
     s = ctx.site
     c = s.counts()
     rows = [
-        ("where", f'{c["substeps"]} substeps with their questions, methods and tools', "Start with", s.u_stage("lead-identification"), "Lead Identification"),
+        ("where", f'{c["substeps"]} substeps with their questions', "Start with", s.u_stage("lead-identification"), "Lead Identification"),
         ("what", f'{c["competencies"]} competencies at five levels, plus the level rubric', "Start with", "what/levels/", "the level rubric"),
         ("how", f'The 4Cs and the Six Trumps, with example session designs', "Start with", s.u_c4("concrete-practice"), "Concrete Practice"),
         ("ex", f'{c["examples"]} worked examples and a worksheet for your own course', "Start with", "examples/#your-course", "the worksheet"),
@@ -129,7 +129,7 @@ def _explore(ctx: Ctx) -> str:
         for m, desc, lead, to, label in rows
     )
     return (f'<ul class="explore-cards">{cards}</ul>'
-            f'<p class="explore-more">Or {ctx.a("search/", "search everything")}, browse {ctx.a("tools/", "all tools and methods")}, '
+            f'<p class="explore-more">Or {ctx.a("search/", "search everything")}, browse {ctx.a("tools/", "commonly used methods")}, '
             f'or read {ctx.a("about/", "about this site, its sources and the glossary")}.</p>')
 
 
@@ -296,17 +296,17 @@ def search_page(site, all_entries: list) -> Page:
     ctx = Ctx(site, path)
     head = C.page_head(ctx, model="neutral", crumbs_items=[("Start", ""), ("Search", None)], eyebrow_text="Find anything",
                        title="Search and index",
-                       lede_html="<p>Search substeps, competencies, levels, practices, tools and examples. Every page is also listed in the index below.</p>")
+                       lede_html="<p>Search substeps, competencies, levels, practices, methods and examples. Every page is also listed in the index below.</p>")
     form = ('<form class="search-page" data-search-page hidden role="search" action="./" method="get">'
             '<label for="sp-q" class="field-label">Search the reference models</label>'
             '<div class="search-row"><input id="sp-q" name="q" type="search" autocomplete="off" spellcheck="false" '
             'aria-describedby="sp-hint" aria-controls="sp-results"><button type="submit" class="btn">Search</button></div>'
-            '<p id="sp-hint" class="hint">Try a tool (SHAP), a topic (survival analysis) or a level (L3).</p>'
+            '<p id="sp-hint" class="hint">Try a method (SHAP), a topic (survival analysis) or a level (L3).</p>'
             '<p class="search-status" aria-live="polite"></p><div id="sp-results" class="search-results"></div></form>')
     groups = []
     group_defs = [("where", "Where: Life of a Medicine", None), ("what", "What: PDS Competence Model", None), ("how", "How: Pedagogic Practices", None),
                   ("ex", "Examples", None), ("start", "Start page", None), ("neutral", "Other pages", ("tool", "glossary")),
-                  ("tool", "Tools and methods", "tool"), ("glossary", "Glossary", "glossary")]
+                  ("tool", "Commonly used methods", "tool"), ("glossary", "Glossary", "glossary")]
     for m, title, kind in group_defs:
         if kind in ("tool", "glossary"):
             items = [e for e in all_entries if e["k"] == kind]
@@ -333,7 +333,7 @@ def about_page(site) -> Page:
         ("PDS Competence Model", "no version number", "", p.files["competence"]),
         ("Level rubric", "no version number", "", p.files["rubric"]),
         ("Pedagogic Practices", site.ped["version"], site.ped["status"] or "", p.files["pedagogy"]),
-        ("Vocabulary and crosswalk", "", "", p.files["vocab"]),
+        ("Method list and vocabulary", "", "", p.files["vocab"]),
     ]
     trs = "".join(f'<tr><th scope="row">{h(n)}</th><td>{h(v)}</td><td>{h(st)}</td><td><code>{h(f["path"])}</code></td>'
                   f'<td><code>{h(f["commit"])}</code> {h(f["date"])}</td></tr>' for n, v, st, f in rows)
