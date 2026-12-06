@@ -406,6 +406,43 @@ a.strip-group-name:hover { color: var(--m-ink); text-decoration: underline; }
 .lk-entry { background: var(--where-ink); }
 .lk-target { background: var(--what-fill); margin-left: 0.6rem; }
 .levels-key-note { color: var(--muted); margin-left: 0.6rem; }
+.wheel-section { margin-bottom: 2.5rem; }
+.wheel-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); gap: 2rem; align-items: center; }
+svg.wheel { width: 100%; height: auto; max-width: 40rem; display: block; overflow: visible; justify-self: center; }
+.wheel .w-seg path { stroke: var(--bg); stroke-width: 2; transition: filter 0.15s; }
+.wheel .w-seg .w-num { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; pointer-events: none; }
+.wheel .w-tip { opacity: 0; pointer-events: none; transition: opacity 0.12s; }
+.wheel a.w-seg:hover .w-tip, .wheel a.w-seg:focus-visible .w-tip { opacity: 1; }
+.wheel .w-hub { transition: opacity 0.12s; }
+.wheel:has(a.w-seg:hover) .w-hub, .wheel:has(a.w-seg:focus-visible) .w-hub { opacity: 0; }
+.wheel:has(a.w-seg:hover) a.w-seg:focus-visible:not(:hover) .w-tip { opacity: 0; }
+.wheel .w-seg .w-tip-k { font-size: 14px; font-weight: 700; letter-spacing: 0.16em; fill: var(--what-ink); }
+.wheel .w-seg .w-tip-n { font-family: "Source Serif 4", Georgia, serif; font-size: 27px; font-weight: 600; fill: var(--where-ink); }
+.wheel .w-p1 path { fill: var(--where-fill); }
+.wheel .w-p2 path { fill: color-mix(in srgb, var(--where-fill) 66%, var(--surface)); }
+.wheel .w-p3 path { fill: color-mix(in srgb, var(--where-fill) 30%, var(--surface)); }
+.wheel .w-p1 .w-num, .wheel .w-p2 .w-num { fill: var(--on-where); }
+.wheel .w-p3 .w-num { fill: var(--ink); }
+.wheel a.w-seg:hover path, .wheel a.w-seg:focus-visible path { filter: brightness(1.15); stroke: var(--gold); stroke-width: 4; }
+.wheel a.w-seg:focus-visible { outline: none; }
+.wheel .w-arc { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.wheel .w-phase { font-size: 17px; font-weight: 700; letter-spacing: 0.22em; fill: var(--where-ink); }
+.wheel .w-thread { fill: none; stroke: var(--gold); stroke-width: 5; }
+.wheel .w-node { fill: var(--surface); stroke: var(--gold); stroke-width: 3; }
+.wheel .w-loop, .wheel .w-loop-head { fill: none; stroke: var(--what-fill); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.wheel .w-hub-t { font-family: "Source Serif 4", Georgia, serif; font-size: 34px; font-weight: 600; fill: var(--where-ink); }
+.wheel .w-hub-s { font-size: 17px; fill: var(--muted); }
+.wheel .w-hub-d { font-size: 12.5px; font-weight: 700; letter-spacing: 0.16em; fill: var(--what-ink); }
+.wheel-key { list-style: none; display: grid; gap: 0.9rem; font-size: 0.92rem; }
+.wheel-key li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0.65rem; }
+.wk-sw { width: 1.1rem; height: 1.1rem; border-radius: 3px; margin-top: 0.2rem; }
+.wk-p1 { background: var(--where-fill); }
+.wk-p2 { background: color-mix(in srgb, var(--where-fill) 66%, var(--surface)); }
+.wk-p3 { background: color-mix(in srgb, var(--where-fill) 30%, var(--surface)); }
+.wk-loop { border-radius: 50%; border: 3px solid var(--what-fill); border-left-color: transparent; background: none; }
+.wk-thread { border-radius: 50%; border: 3px solid var(--gold); background: none; }
+.wheel-fig figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 1rem; }
+@media (max-width: 860px) { .wheel-box { grid-template-columns: minmax(0, 1fr); } }
 .radar-section { margin-bottom: 2.5rem; }
 .radar-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); gap: 1rem; align-items: center; }
 svg.radar { width: 100%; height: auto; max-width: 52rem; display: block; overflow: visible; justify-self: center; }

@@ -12,7 +12,8 @@ import re
 from html.parser import HTMLParser
 
 # The tools index lists every tool in the model on one page; it grew past 90 kB with v0.10.0.
-BUDGETS = {".html": 120_000, "site.css": 72_000, "site.js": 30_000, "search-index.json": 260_000}
+# The stylesheet grew past 72 kB with the radar, the level tracks and the wheel (December 2026).
+BUDGETS = {".html": 120_000, "site.css": 80_000, "site.js": 30_000, "search-index.json": 260_000}
 
 
 class _Page(HTMLParser):
