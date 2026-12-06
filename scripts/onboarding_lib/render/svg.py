@@ -177,3 +177,70 @@ def level_track(names: list[str], entry: int, target: int) -> str:
             f'<line class="lt-base" x1="{xs[0]:.0f}" y1="{y:.0f}" x2="{xs[5]:.0f}" y2="{y:.0f}"/>{ticks}{climb}'
             f'<circle class="lt-entry" cx="{xs[entry]:.0f}" cy="{y:.0f}" r="5.5"/>'
             f'<circle class="lt-target" cx="{xs[target]:.0f}" cy="{y:.0f}" r="5.5"/></svg>')
+
+
+def life_wheel(ctx: Ctx, title_id: str = "wheel-title") -> str:
+    """The life of a medicine as a wheel: one segment per substep, three phase tones, the loop back to the start.
+
+    The motif is the stage wheel designed for the PharmaSchool concept site, redrawn here for the
+    model's own substeps and in CPDSE colours. The gold inner ring is the data-science thread.
+    """
+    import math
+    s = ctx.site
+    c, r1, r2, r_thread = 360.0, 196.0, 306.0, 168.0
+    n = len(s.stages)
+    step, gap = 360.0 / n, 1.3
+
+    def pt(r: float, a: float) -> tuple[float, float]:
+        rad = math.radians(a)
+        return c + r * math.sin(rad), c - r * math.cos(rad)
+
+    def arc(r: float, a0: float, a1: float) -> str:
+        (x0, y0), (x1, y1) = pt(r, a0), pt(r, a1)
+        sweep = 1 if a1 > a0 else 0
+        large = 1 if abs(a1 - a0) > 180 else 0
+        return f"M{x0:.1f} {y0:.1f}A{r:.0f} {r:.0f} 0 {large} {sweep} {x1:.1f} {y1:.1f}"
+
+    def sector(a0: float, a1: float) -> str:
+        (xa, ya), (xb, yb), (xc, yc), (xd, yd) = pt(r2, a0), pt(r2, a1), pt(r1, a1), pt(r1, a0)
+        return (f"M{xa:.1f} {ya:.1f}A{r2:.0f} {r2:.0f} 0 0 1 {xb:.1f} {yb:.1f}L{xc:.1f} {yc:.1f}"
+                f"A{r1:.0f} {r1:.0f} 0 0 0 {xd:.1f} {yd:.1f}Z")
+
+    out = [f'<svg class="wheel" viewBox="0 0 720 720" role="img" aria-labelledby="{title_id}">',
+           f'<title id="{title_id}">The life of a medicine as a wheel of {n} substeps in {len(s.tiers)} phases, with a loop from the last substep back to the first</title>',
+           "<defs>"]
+    spans = []
+    i = 0
+    for k, t in enumerate(s.tiers, start=1):
+        a0, a1 = i * step, (i + len(t["stages"])) * step
+        spans.append((k, t, a0, a1))
+        i += len(t["stages"])
+        mid = (a0 + a1) / 2
+        flip = 90 < mid < 270   # along the bottom the label runs the other way, so it stays upright
+        d = arc(346, a1 - 3, a0 + 3) if flip else arc(330, a0 + 3, a1 - 3)
+        out.append(f'<path id="wheel-ph{k}" d="{d}"/>')
+    out.append("</defs>")
+    out.append(f'<circle class="w-thread" cx="{c:.0f}" cy="{c:.0f}" r="{r_thread:.0f}"/>')
+    idx = 0
+    for k, t, a0, a1 in spans:
+        out.append(f'<path class="w-arc" d="{arc(320, a0 + 2.5, a1 - 2.5)}"/>')
+        out.append(f'<text class="w-phase"><textPath href="#wheel-ph{k}" startOffset="50%" text-anchor="middle">{h(t["name"].upper())}</textPath></text>')
+        for sid in t["stages"]:
+            st = s.stage_by_id[sid]
+            b0, b1 = idx * step + gap / 2, (idx + 1) * step - gap / 2
+            mx, my = pt((r1 + r2) / 2, (b0 + b1) / 2)
+            nx, ny = pt(r_thread, (b0 + b1) / 2)
+            out.append(f'<a class="w-seg w-p{k}" href="{h(ctx.href(s.u_stage(sid)))}"><title>{st["order"]}. {h(st["display_name"])}</title>'
+                       f'<path d="{sector(b0, b1)}"/><text x="{mx:.1f}" y="{my + 8:.1f}" text-anchor="middle">{st["order"]}</text></a>')
+            out.append(f'<circle class="w-node" cx="{nx:.1f}" cy="{ny:.1f}" r="5"/>')
+            idx += 1
+    # the loop: from the last substep back to the first, across the top
+    (tx, ty), (ux, uy), (vx, vy) = pt(338, 9.5), pt(347, 5.5), pt(329, 5.5)
+    out.append(f'<path class="w-loop" d="{arc(338, 351, 368)}"/>')
+    out.append(f'<path class="w-loop-head" d="M{ux:.1f} {uy:.1f}L{tx:.1f} {ty:.1f}L{vx:.1f} {vy:.1f}"/>')
+    out.append(f'<text class="w-hub-t" x="{c:.0f}" y="{c - 26:.0f}" text-anchor="middle">The life</text>'
+               f'<text class="w-hub-t" x="{c:.0f}" y="{c + 12:.0f}" text-anchor="middle">of a medicine</text>'
+               f'<text class="w-hub-s" x="{c:.0f}" y="{c + 48:.0f}" text-anchor="middle">{n} substeps · {len(s.tiers)} phases</text>'
+               f'<text class="w-hub-d" x="{c:.0f}" y="{c + 78:.0f}" text-anchor="middle">DATA SCIENCE IN EVERY STEP</text>')
+    out.append("</svg>")
+    return "".join(out)

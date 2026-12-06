@@ -8,7 +8,7 @@ from ..text import h, inline_md, strip_md
 from . import components as C
 from .core import Ctx, Page
 from .copy import copy
-from .svg import bsc_radar, four_cs_cycle, level_track
+from .svg import bsc_radar, four_cs_cycle, level_track, life_wheel
 
 
 def _entry(t, k, m, u, p="", x="", s="", b=""):
@@ -83,7 +83,24 @@ def where_overview(site) -> Page:
         tiers.append(f'<section class="tier-section" id="{t["id"]}" aria-labelledby="{t["id"]}-h">'
                      f'<h2 id="{t["id"]}-h" class="section-title"><span class="step-num">Phase {t["step"]}</span> {h(t["name"])}{gloss}</h2>'
                      f'<ol class="cards cards-where">{"".join(cards)}</ol></section>')
-    body = f'{head}<div class="wrap">{copy(ctx, "where-read.html")}{"".join(tiers)}{_return_loop(site)}</div>'
+    first = 1
+    keys = []
+    for k, t in enumerate(site.tiers, start=1):
+        last = first + len(t["stages"]) - 1
+        gloss = f' <span class="muted">({h(t["gloss"])})</span>' if t.get("gloss") else ""
+        keys.append(f'<li><span class="wk-sw wk-p{k}" aria-hidden="true"></span><span>{ctx.a(site.u_tier(t["id"]), "<strong>" + h(t["name"]) + "</strong>")}{gloss}'
+                    f'<br>Substeps {first} to {last}</span></li>')
+        first = last + 1
+    loop_line = ('<li><span class="wk-sw wk-loop" aria-hidden="true"></span><span><strong>The loop</strong><br>'
+                 f'What we learn when a medicine is used becomes new knowledge about disease. {ctx.a("where/#return-loop", "See the return loop")}.</span></li>'
+                 if site.vc.get("return_loop") else "")
+    wheel_html = (
+        '<section class="wheel-section" aria-labelledby="wheel-h"><h2 id="wheel-h" class="section-title">One wheel, three phases</h2>'
+        f'<figure class="wheel-fig"><div class="wheel-box">{life_wheel(ctx)}'
+        f'<ul class="wheel-key">{"".join(keys)}{loop_line}'
+        '<li><span class="wk-sw wk-thread" aria-hidden="true"></span><span><strong>Data science</strong><br>The gold ring: it runs through every substep.</span></li></ul></div>'
+        '<figcaption>Each segment is a substep. Choose one to open it; the numbers match the cards below.</figcaption></figure></section>')
+    body = f'{head}<div class="wrap">{wheel_html}{copy(ctx, "where-read.html")}{"".join(tiers)}{_return_loop(site)}</div>'
     search = [_entry("Life of a Medicine", "model", "where", path, "Where",
                      f"The life of a medicine in {len(site.tiers)} phases and {len(site.stages)} substeps", "life of a medicine value chain pipeline where")]
     for t in site.tiers:
