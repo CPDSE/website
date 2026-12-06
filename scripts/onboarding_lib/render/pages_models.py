@@ -206,7 +206,7 @@ def what_overview(site) -> Page:
         '<section class="radar-section" aria-labelledby="radar-h"><h2 id="radar-h" class="section-title">From entry to the bachelor target</h2>'
         f'<figure class="radar-fig"><div class="radar-box">{bsc_radar(ctx, radar)}'
         '<div class="radar-key">'
-        '<p class="rk"><span class="rk-sw rk-target" aria-hidden="true"></span><span><strong>Pharmacy BSc target</strong><br>What every graduate should be able to show. A proposal, not yet decided.</span></p>'
+        '<p class="rk"><span class="rk-sw rk-target" aria-hidden="true"></span><span><strong>Pharmacy BSc target</strong><br>What we hope every graduate can show. A proposal, not yet decided.</span></p>'
         '<p class="rk"><span class="rk-sw rk-entry" aria-hidden="true"></span><span><strong>Entry level</strong><br>What a new student brings from upper secondary school: Mathematics A, Chemistry B, no programming.</span></p>'
         '</div></div>'
         '<figcaption>Each point is the average level of the sub-areas in that domain. The scale runs from L0, not taught, to L5, expertise. '
@@ -507,8 +507,8 @@ def c4_page(site, cid: str) -> Page:
     main = (f'<p class="pull">{inline_md(c["body"])}</p>'
             f'<section aria-labelledby="eg-h"><h2 id="eg-h" class="kicker">Typical activities</h2><p>{inline_md(c["examples"])}</p></section>'
             f'{ex_html}'
-            f'<section aria-labelledby="tc-h"><h2 id="tc-h" class="section-title">Check the block with the Six Trumps</h2>'
-            f'<p>The Six Trumps apply inside every block, whichever C it is.</p><ul class="inline-list">{trumps}</ul></section>')
+            f'<section aria-labelledby="tc-h"><h2 id="tc-h" class="section-title">The Six Trumps as a check on the block</h2>'
+            f'<p>We find the Six Trumps helpful inside any block, whichever C it is.</p><ul class="inline-list">{trumps}</ul></section>')
     aside = _how_used(ctx, site.c4_examples[cid])
     aside += f'<section class="aside-block"><h3 class="aside-h">The cycle</h3><figure class="fig fig-small">{four_cs_cycle(ctx, cid, "cyc-a")}</figure></section>'
     prev = (cs[idx - 1]["name"], site.u_c4(cs[idx - 1]["id"])) if idx > 0 else None
