@@ -259,3 +259,112 @@ def life_wheel(ctx: Ctx, title_id: str = "wheel-title") -> str:
                f'<text class="w-hub-d" x="{c:.0f}" y="{c + 78:.0f}" text-anchor="middle">DATA SCIENCE IN EVERY STEP</text></g>')
     out.append("</svg>")
     return "".join(out)
+
+
+# ---- How: the 4Cs wheel and the Six Trumps hand of cards ---------------------------------------
+# Pictograms on a 24 x 24 grid, drawn as lines like the domain icons.
+_C4_ART = {
+    "connections": '<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>',
+    "concepts": '<path d="M9.5 17.5h5M10.5 20.5h3M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    "concrete-practice": '<path d="M4 20h7v-6H4zM13 20h7v-6h-7zM8.5 14h7V8h-7z"/>',
+    "conclusions": '<path d="M6 21V4M6 5h11l-2.5 3.5L17 12H6"/>',
+}
+# (the thing that wins, the thing it beats)
+_TRUMP_ART = {
+    "movement-trumps-sitting": ('<circle cx="13" cy="4.5" r="2"/><path d="M13 7.5l-2 5 3 3 1 5M11 12.5l-3 2M13.5 9.5l3.5 2.5M11.5 15l-2.5 5.5"/>',
+                                '<path d="M7 3v18M7 13h9v8"/>'),
+    "talking-trumps-listening": ('<path d="M4 5h16v10H11l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+                                 '<path d="M7.5 14.5a6 6 0 1 1 10.5-4c0 3-3 3.6-3 6.2a2.6 2.6 0 0 1-4.6 1.6"/><path d="M10 11a3 3 0 0 1 5-1.5"/>'),
+    "images-trump-words": ('<rect x="3.5" y="5" width="17" height="14" rx="1.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/>',
+                           '<path d="M5 7h14M5 12h14M5 17h9"/>'),
+    "writing-trumps-reading": ('<path d="M4 20l1-4.2L16 4.8l3.2 3.2L8.2 19zM14 6.8l3.2 3.2"/>',
+                               '<path d="M12 6.5c-2-1.5-5-1.5-8-1v13c3-.5 6-.5 8 1 2-1.5 5-1.5 8-1v-13c-3-.5-6-.5-8 1zM12 6.5v13"/>'),
+    "shorter-trumps-longer": ('<path d="M4 9h4M10 9h4M16 9h4M4 15h4M10 15h4M16 15h4"/>',
+                              '<path d="M3 12h18"/>'),
+    "different-trumps-same": ('<circle cx="6.5" cy="15.5" r="3"/><path d="M12.5 5l3.5 6h-7z"/><rect x="15" y="13" width="5.5" height="5.5"/>',
+                              '<circle cx="5.5" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="18.5" cy="12" r="2.6"/>'),
+}
+
+
+def _art(inner: str, x: float, y: float, size: float, cls: str) -> str:
+    k = size / 24.0
+    return f'<g class="{cls}" transform="translate({x - size / 2:.1f} {y - size / 2:.1f}) scale({k:.3f})">{inner}</g>'
+
+
+def four_cs_wheel(ctx: Ctx, title_id: str = "c4w-title") -> str:
+    """The 4Cs as a wheel of four parts, in the order of a session. Concrete Practice is marked as the heart."""
+    import math
+    s = ctx.site
+    c, r1, r2 = 360.0, 138.0, 312.0
+
+    def pt(r: float, a: float) -> tuple[float, float]:
+        rad = math.radians(a)
+        return c + r * math.sin(rad), c - r * math.cos(rad)
+
+    def arc(r: float, a0: float, a1: float) -> str:
+        (x0, y0), (x1, y1) = pt(r, a0), pt(r, a1)
+        return f"M{x0:.1f} {y0:.1f}A{r:.0f} {r:.0f} 0 0 1 {x1:.1f} {y1:.1f}"
+
+    def sector(a0: float, a1: float) -> str:
+        (xa, ya), (xb, yb), (xc, yc), (xd, yd) = pt(r2, a0), pt(r2, a1), pt(r1, a1), pt(r1, a0)
+        return (f"M{xa:.1f} {ya:.1f}A{r2:.0f} {r2:.0f} 0 0 1 {xb:.1f} {yb:.1f}L{xc:.1f} {yc:.1f}"
+                f"A{r1:.0f} {r1:.0f} 0 0 0 {xd:.1f} {yd:.1f}Z")
+
+    cs = s.ped["cs"]
+    names = ", ".join(x["name"] for x in cs)
+    out = [f'<svg class="c4w" viewBox="0 0 720 720" role="img" aria-labelledby="{title_id}">',
+           f'<title id="{title_id}">The 4Cs as a wheel, in the order of a session: {h(names)}</title>']
+    step = 360.0 / len(cs)
+    for i, x in enumerate(cs):
+        mid = i * step
+        a0, a1 = mid - step / 2 + 1.6, mid + step / 2 - 1.6
+        ix, iy = pt(226, mid)
+        heart = x["id"] == "concrete-practice"
+        words = x["name"].split()
+        label = "".join(f'<tspan x="{ix:.0f}" dy="{0 if j == 0 else 24}">{h(w)}</tspan>' for j, w in enumerate(words))
+        out.append(f'<a class="c4w-seg c4w-{i + 1}{" c4w-heart" if heart else ""}" href="{h(ctx.href(s.u_c4(x["id"])))}">'
+                   f'<path d="{sector(a0, a1)}"/>'
+                   f'<circle class="c4w-disc" cx="{ix:.0f}" cy="{iy - 26:.0f}" r="38"/>'
+                   f'{_art(_C4_ART.get(x["id"], ""), ix, iy - 26, 48, "c4w-art")}'
+                   f'<text class="c4w-n" x="{ix - 52:.0f}" y="{iy - 46:.0f}" text-anchor="middle">{x["n"]}</text>'
+                   f'<text class="c4w-name" x="{ix:.0f}" y="{iy + (40 if len(words) == 1 else 34):.0f}" text-anchor="middle">{label}</text></a>')
+        # the arrow to the next C, on the rim
+        b = mid + step / 2
+        (tx, ty), (ux, uy), (vx, vy) = pt(334, b + 7.5), pt(343, b + 3.5), pt(325, b + 3.5)
+        out.append(f'<path class="c4w-arrow" d="{arc(334, b - 6, b + 6.5)}"/>'
+                   f'<path class="c4w-arrow" d="M{ux:.1f} {uy:.1f}L{tx:.1f} {ty:.1f}L{vx:.1f} {vy:.1f}"/>')
+    out.append(f'<text class="c4w-hub" x="{c:.0f}" y="{c + 6:.0f}" text-anchor="middle">4Cs</text>'
+               f'<text class="c4w-hub-s" x="{c:.0f}" y="{c + 38:.0f}" text-anchor="middle">one learning block</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def six_trumps_hand(ctx: Ctx, title_id: str = "sth-title") -> str:
+    """The Six Trumps as a hand of six cards: on each card, what wins is large and what it beats is small."""
+    import math
+    import re
+    s = ctx.site
+    trumps = s.ped["trumps"]
+    n = len(trumps)
+    w, hgt = 168.0, 250.0
+    out = [f'<svg class="sth" viewBox="0 52 1100 380" role="img" aria-labelledby="{title_id}">',
+           f'<title id="{title_id}">The Six Trumps as a hand of cards: {h("; ".join(t["name"] for t in trumps))}</title>']
+    for i, t in enumerate(trumps):
+        u = (i - (n - 1) / 2) / ((n - 1) / 2) if n > 1 else 0.0     # -1 .. 1 across the hand
+        cx = 550 + u * 420
+        cy = 205 + (u * u) * 46
+        rot = u * 13
+        m = re.match(r"(.+?)\s+(trumps?)\s+(.+)", t["name"])
+        win, verb, lose = m.groups() if m else (t["name"], "", "")
+        art_w, art_l = _TRUMP_ART.get(t["id"], ('<circle cx="12" cy="12" r="6"/>', '<circle cx="12" cy="12" r="6"/>'))
+        out.append(
+            f'<a class="sth-card" href="{h(ctx.href(s.u_trump(t["id"])))}" transform="translate({cx:.1f} {cy:.1f}) rotate({rot:.1f})" aria-label="{h(t["name"])}">'
+            f'<rect class="sth-bg" x="{-w / 2:.0f}" y="{-hgt / 2:.0f}" width="{w:.0f}" height="{hgt:.0f}" rx="14"/>'
+            f'<text class="sth-n" x="{-w / 2 + 16:.0f}" y="{-hgt / 2 + 30:.0f}">{h(str(t["n"]))}</text>'
+            f'<circle class="sth-disc" cx="0" cy="-48" r="44"/>{_art(art_w, 0, -48, 56, "sth-win")}'
+            f'<text class="sth-win-t" x="0" y="26" text-anchor="middle">{h(win)}</text>'
+            f'<text class="sth-verb" x="0" y="48" text-anchor="middle">{h(verb)}</text>'
+            f'{_art(art_l, -34, 86, 28, "sth-lose")}'
+            f'<text class="sth-lose-t" x="-12" y="92">{h(lose)}</text></a>')
+    out.append("</svg>")
+    return "".join(out)
