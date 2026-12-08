@@ -39,6 +39,28 @@ When in doubt about scope, ask before editing rather than guessing. A minimal, s
 
 ---
 
+## Working method for agents
+
+### Before you write anything
+
+1. Look at 2-3 existing pages and the shared styles. Match them.
+2. State in one sentence each: the page's **purpose** and its **one primary action**. If the request doesn't make these clear, ask before building.
+3. Check whether an existing section type, include, layout or page already does this. Extend it instead of making a new one.
+
+### Before you report done
+
+- [ ] Does it look like it belongs next to the existing pages?
+- [ ] Could anything be removed without losing meaning? Remove it.
+- [ ] Mobile (375px) and desktop checked — say in your reply how you checked them, or that you could not. Add screenshots for the user to check.
+- [ ] Only existing tokens, section types and includes used?
+- [ ] Copy is plain, specific, and free of filler?
+
+### In your final message
+
+Include a short **Design decisions** note: the purpose, the one primary action, which existing components or section types you reused, and anything that deviates from these guidelines or from `DESIGN_PRINCIPLES.md` — and why.
+
+---
+
 ## Colour system — four approved pairings only
 
 | `color:` value | Background | Headlines & eyebrows | Body text |

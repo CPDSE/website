@@ -38,8 +38,8 @@ The site must look like one product, not a patchwork.
 
 ## 3. Navigation is a conversation
 
-- Labels are literal and say what the visitor gets: "Pricing", "How it works",
-  "Book a demo". Avoid vague words like "Solutions", "Discover", "Explore", "Resources".
+- Labels are literal and say what the visitor gets: "News & Events", "Code Clubs",
+  "Curriculum Development". Avoid vague words like "Solutions", "Discover", "Explore", "Resources".
 - Every page is reachable from the navigation. No orphan pages.
 - The visitor can always tell where they are (active state, page title, breadcrumbs when deep).
 - The link text says where it goes. Never "click here" or "read more" alone.
@@ -66,11 +66,15 @@ The site must look like one product, not a patchwork.
 - Real HTML semantics: `button` for actions, `a` for links, landmarks (`header`, `nav`, `main`, `footer`).
 - All images have meaningful `alt` (or empty `alt` if decorative).
 - Everything works with keyboard only, with a visible focus state.
-- Design the empty, loading and error states, not just the happy path.
+- The pages that fetch data in the browser — People, Publications and the events
+  calendar — need an empty state and a failed-to-load state, not just the happy path.
 
 ## 7. Lightweight
 
-- No new dependencies, frameworks, or CDN scripts without discussion.
+- No new dependencies or frameworks without discussion.
+- Never load fonts, scripts or other assets from a CDN. Self-host them under
+  `assets/fonts/` or `assets/js/vendor/`. This one is a GDPR requirement, not a
+  preference — see `CLAUDE.md`.
 - No huge inline `<style>` or `<script>` blobs. Styles go in the shared stylesheet, behavior in small modules.
 - Optimize images (right size, modern format, lazy-load below the fold).
 - A page that needs a lot of JavaScript to show text is a bug.
