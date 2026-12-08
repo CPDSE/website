@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPDSE Website — Maintenance Procedures</title>
+<style>
+  :root{
+    --forest:#3C5E3E;
+    --sage:#5F7D61;
+    --gold:#D6C17C;
+    --soft:#F9F9F9;
+    --mint:#A9BBAA;
+    --charcoal:#333333;
+    --rule:#D8DCD6;
+  }
+  *{box-sizing:border-box;}
+  html{background:#E9EBE8;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Tahoma,Geneva,Verdana,"DejaVu Sans",sans-serif;
+    font-size:9.4pt;
+    line-height:1.33;
+    color:var(--charcoal);
+  }
+  .page{
+    position:relative;
+    width:210mm;
+    height:297mm;
+    padding:12mm 14mm 10mm;
+    margin:6mm auto;
+    background:#fff;
+    /* EDITING MODE: content that no longer fits spills visibly past the white
+       page box instead of being silently cut off. Keep it on while editing.
+       Set back to "hidden" for a clean page box once the text fits. */
+    overflow:visible;
+    box-shadow:0 1px 6px rgba(0,0,0,.18);
+  }
+  h1{font-size:16.5pt;line-height:1.1;margin:0 0 1.4mm;color:var(--forest);letter-spacing:-.2px;}
+  .eyebrow{
+    font-size:7.4pt;letter-spacing:1.3px;text-transform:uppercase;
+    color:var(--sage);margin:0 0 1.6mm;font-weight:700;
+  }
+  .meta{font-size:8pt;color:#5d6b5e;border-top:2pt solid var(--gold);padding-top:1.5mm;margin:0 0 3.5mm;}
+  h2{
+    font-size:10.5pt;margin:0 0 2.4mm;color:var(--forest);
+    text-transform:uppercase;letter-spacing:1.1px;
+    border-bottom:.8pt solid var(--mint);padding-bottom:1.2mm;
+  }
+  section{margin-bottom:3.6mm;}
+  section:last-of-type{margin-bottom:0;}
+  p{margin:0 0 1.5mm;}
+  ul{margin:0 0 1.5mm;padding-left:5mm;}
+  li{margin-bottom:.85mm;}
+  table{width:100%;border-collapse:collapse;margin:0 0 2mm;}
+  th,td{text-align:left;vertical-align:top;padding:1mm 2.4mm 1mm 0;border-bottom:.5pt solid var(--rule);}
+  th{color:var(--forest);font-size:8pt;text-transform:uppercase;letter-spacing:.5px;border-bottom:.8pt solid var(--mint);}
+  td{font-size:9.4pt;}
+  code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:8.8pt;background:var(--soft);padding:0 .6mm;}
+  .lead{font-weight:700;color:#2b2b2b;}
+  .dim{color:#6d776e;}
+  .note{font-size:9pt;color:#4a544b;}
+  .foot{
+    position:absolute;left:14mm;right:14mm;bottom:6mm;
+    border-top:.6pt solid var(--rule);padding-top:1.4mm;
+    font-size:7.4pt;color:#6d776e;
+  }
+  strong{color:#2b2b2b;}
+  @media print{
+    html{background:#fff;}
+    @page{size:A4;margin:0;}
+    .page{margin:0;box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>CPDSE Website</h1>
+  <p class="meta">cpdse.dk &middot; Jekyll site, GitHub Pages from <code>main</code> &middot; page content lives in <code>markdown/</code> as <code>.md</code> files</p>
+
+  <section>
+    <h2>Updates</h2>
+    <ul>
+      <li><span class="lead">Website meeting, twice a season.</span> We sit together, discuss the bigger changes and implement them in the meeting. New or retired pages, navigation, structure and design belong here.</li>
+      <li><span class="lead">Urgent things.</span> Send the content to the website responsible, or make a pull request yourself.</li>
+      <li><span class="lead">Updated anytime: dynamic content.</span> News and blog posts go up whenever they are ready. The events calendar is pulled automatically from the shared Proton calendar twice a day by a GitHub Action, at <strong>00:00 and 12:00 UTC</strong> (01:00 and 13:00 Danish time in winter, 02:00 and 14:00 in summer). Change an event in the calendar and the website follows within 12 hours.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Editing the website</h2>
+    <p>Some safeguards are in place. Four files in the repository state the rules, and every change arrives as a pull request that a person reviews.</p>
+    <table>
+      <tr><th style="width:30%">File</th><th>What it covers</th></tr>
+      <tr>
+        <td><code>CLAUDE.md</code> <span class="dim">authoritative</span></td>
+        <td>The site's own rules: four approved colour pairings and design tokens, capsule buttons, hero and card rules, the seven section types, CSS boundaries, no assets from a CDN, and the <code>reference-models/</code> exemption. Also two rules for AI tools: stop and ask before breaking a rule, and change only what was asked about.</td>
+      </tr>
+      <tr>
+        <td><code>DESIGN_PRINCIPLES.md</code></td>
+        <td>One purpose per page, restraint, the complexity budget per page, and a list of AI-slop tells for reviewers to flag.</td>
+      </tr>
+      <tr>
+        <td><code>AGENTS.md</code></td>
+        <td>A pointer file. Sends Copilot, Cursor and Codex to the two files above.</td>
+      </tr>
+      <tr>
+        <td><code>pull_request_template.md</code></td>
+        <td>What every pull request answers: what changed, why, what was altered, deleted or added, and what the website team should check.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Design philosophy</h2>
+    <ul>
+      <li><span class="lead">Top-level pages stay simple and clear.</span> Purpose and next step visible at a glance, without study.</li>
+      <li><span class="lead">Complex content goes deeper.</span> Dashboards, interactive visualisations and long data tables do not belong on a top-level subpage. Put them one level down, linked from the page that gives them context.</li>
+      <li><span class="lead">Test necessity first.</span> Does a visitor need it? Would a sentence, a figure or a link to the real tool do the same job? Complex features need permanent upkeep. Often the answer is to leave it out.</li>
+      <li><span class="lead">Per page:</span> one primary action, few sections, one accent colour, no new components or dependencies. Exceptions need a reason in the pull request.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Users</h2>
+    <p class="note">Intended routes, read off the navigation. Not measured behaviour.</p>
+    <table>
+      <tr><th style="width:20%">Group</th><th style="width:28%">Looking for</th><th>Path</th></tr>
+      <tr><td><strong>Students</strong> <span class="dim">UCPH, SDU</span></td><td>Courses, materials, code club, how to join</td><td>Resources &gt; Learning Resources / AI Drug Design Course &middot; Services &gt; Student Code Club &middot; About &gt; Join Us</td></tr>
+      <tr><td><strong>Teachers, course owners</strong></td><td>Help modernising a course or curriculum</td><td>Services &gt; Curriculum Development / People Development &gt; Contact</td></tr>
+      <tr><td><strong>Researchers, members</strong></td><td>Who is involved, which units, publications, positions</td><td>About &gt; People / Researchers &amp; Units &middot; Perspectives &middot; News &amp; Events</td></tr>
+      <tr><td><strong>Partners, funders, press</strong></td><td>What CPDSE is, credibility, who to contact</td><td>Home &gt; About CPDSE &gt; Services &gt; Contact</td></tr>
+      <tr><td><strong>Members</strong> <span class="dim">internal</span></td><td>Events, logos and templates, teacher onboarding</td><td>News &amp; Events (calendar, <code>.ics</code> download) &middot; About &gt; Visual Identity</td></tr>
+    </table>
+  </section>
+</div>
+
+</body>
+</html>
