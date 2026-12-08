@@ -77,37 +77,36 @@
 
 <div class="page">
   <h1>CPDSE Website</h1>
-  <p class="meta">cpdse.dk &middot; Jekyll site, GitHub Pages from <code>main</code> &middot; page content lives in <code>markdown/</code> as <code>.md</code> files</p>
 
   <section>
     <h2>Updates</h2>
     <ul>
-      <li><span class="lead">Website meeting, twice a season.</span> We sit together, discuss the bigger changes and implement them in the meeting. New or retired pages, navigation, structure and design belong here.</li>
-      <li><span class="lead">Urgent things.</span> Send the content to the website responsible, or make a pull request yourself.</li>
-      <li><span class="lead">Updated anytime: dynamic content.</span> News and blog posts go up whenever they are ready. The events calendar is pulled automatically from the shared Proton calendar twice a day by a GitHub Action, at <strong>00:00 and 12:00 UTC</strong> (01:00 and 13:00 Danish time in winter, 02:00 and 14:00 in summer). Change an event in the calendar and the website follows within 12 hours.</li>
+      <li><span class="lead">Website meeting, twice a season.</span> We sit together, discuss the bigger changes and implement them in the meeting. Navigation, structure and design belong here.</li>
+      <li><span class="lead">Urgent things.</span> Send the content to the website responsible, or make a pull request yourself & inform the website responsible.</li>
+      <li><span class="lead">Updated anytime/dynamic content.</span> News and blog posts go up whenever they are ready. The events calendar is pulled automatically from the shared Proton calendar twice a day by a GitHub Action, at <strong>00:00 and 12:00 UTC</strong> (01:00 and 13:00 Danish time in winter, 02:00 and 14:00 in summer).</li>
     </ul>
   </section>
 
   <section>
     <h2>Editing the website</h2>
-    <p>Some safeguards are in place. Four files in the repository state the rules, and every change arrives as a pull request that a person reviews.</p>
+    <p>Some safeguards are in place.</p>
     <table>
       <tr><th style="width:30%">File</th><th>What it covers</th></tr>
       <tr>
         <td><code>CLAUDE.md</code> <span class="dim">authoritative</span></td>
-        <td>The site's own rules: four approved colour pairings and design tokens, capsule buttons, hero and card rules, the seven section types, CSS boundaries, no assets from a CDN, and the <code>reference-models/</code> exemption. Also two rules for AI tools: stop and ask before breaking a rule, and change only what was asked about.</td>
+        <td>Design rules & rules for AI tools: stop and ask before breaking a rule, and change only what was asked about.</td>
       </tr>
       <tr>
         <td><code>DESIGN_PRINCIPLES.md</code></td>
-        <td>One purpose per page, restraint, the complexity budget per page, and a list of AI-slop tells for reviewers to flag.</td>
+        <td>To keep the design clean and as slop-free as possible.</td>
       </tr>
       <tr>
         <td><code>AGENTS.md</code></td>
-        <td>A pointer file. Sends Copilot, Cursor and Codex to the two files above.</td>
+        <td>Pointer file that sends Copilot, Cursor and Codex to the two files above.</td>
       </tr>
       <tr>
         <td><code>pull_request_template.md</code></td>
-        <td>What every pull request answers: what changed, why, what was altered, deleted or added, and what the website team should check.</td>
+        <td>Little guideline for what to write in the pull request.</td>
       </tr>
     </table>
   </section>
@@ -115,16 +114,14 @@
   <section>
     <h2>Design philosophy</h2>
     <ul>
-      <li><span class="lead">Top-level pages stay simple and clear.</span> Purpose and next step visible at a glance, without study.</li>
-      <li><span class="lead">Complex content goes deeper.</span> Dashboards, interactive visualisations and long data tables do not belong on a top-level subpage. Put them one level down, linked from the page that gives them context.</li>
-      <li><span class="lead">Test necessity first.</span> Does a visitor need it? Would a sentence, a figure or a link to the real tool do the same job? Complex features need permanent upkeep. Often the answer is to leave it out.</li>
-      <li><span class="lead">Per page:</span> one primary action, few sections, one accent colour, no new components or dependencies. Exceptions need a reason in the pull request.</li>
+      <li><span class="lead">Top-level pages stay simple and clear.</span> Purpose and next step visible at a glance.</li>
+      <li><span class="lead">Complex content goes deeper.</span> Dashboards and long data tables do not belong on a top-level subpage. Put them one level down, linked from the page that gives them context.</li>
+      <li><span class="lead">Test necessity first.</span> Does a visitor need it? Would a sentence, a figure or a link to the real tool do the same job?</li>
     </ul>
   </section>
 
   <section>
     <h2>Users</h2>
-    <p class="note">Intended routes, read off the navigation. Not measured behaviour.</p>
     <table>
       <tr><th style="width:20%">Group</th><th style="width:28%">Looking for</th><th>Path</th></tr>
       <tr><td><strong>Students</strong> <span class="dim">UCPH, SDU</span></td><td>Courses, materials, code club, how to join</td><td>Resources &gt; Learning Resources / AI Drug Design Course &middot; Services &gt; Student Code Club &middot; About &gt; Join Us</td></tr>
