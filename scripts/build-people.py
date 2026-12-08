@@ -139,7 +139,7 @@ PPTX = {
                                  "skills": "Computational simulations, FEP, Python, teaching, supervision, scientific writing",
                                  "hobbies": "Strength training, cycling, music, (Latin) dance, travelling, beer, cooking",
                                  "email": "icaro.simon@sund.ku.dk"},
-    "Jacob Kongsted":           {"orcid": "0000-0002-7725-2164", "title": "Professor & Deputy Head of Department",
+    "Jacob Kongsted":           {"orcid": "0000-0002-7725-2164", "title": "Professor & Head of Department",
                                  "research": "Computational and quantum chemistry",
                                  "skills": "Leadership and management, theory and method development, general programming",
                                  "hobbies": "Biking, running, cooking — all the good stuff!",
