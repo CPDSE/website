@@ -146,6 +146,32 @@ spotlight:
     link_text: Read more
     link_url: /join-us/
 
+# ── Services (three work-stream tiles below "Engage with us") ─────────────────
+# Rendered with the standard sections system (_includes/page-section.html).
+# A tile with link_text/link_url becomes clickable as a whole.
+services_section:
+  color: mint-gray
+  class: services-tiles
+  id: services
+  eyebrow: Services
+  title: "Our three work streams"
+  card_columns: 3
+  card_color: soft-white
+  cards:
+    - title: Curriculum Upgrade
+      icon: curriculum
+      content: We work with teachers at UCPH and SDU to bring data science into existing pharmacy courses.
+      link_text: Read more →
+      link_url: /curriculum-upgrade/
+    - title: People Development
+      icon: teaching
+      content: Hands-on data and AI learning for the educators and staff behind pharmaceutical education and research.
+      link_text: Read more →
+      link_url: /people-development/
+    - title: Research Project Consulting
+      icon: networks
+      content: Data strategy, workshops and scientific sparring for research groups who want to use data science in their projects.
+
 # ── Funders ───────────────────────────────────────────────────────────────────
 funders_note: "This work was supported by the Novo Nordisk Foundation (NNF24SA0092613), the LEO Foundation (LF-ST-24-500013), and the Lundbeck Foundation (R469-2024-629) through funding to the Center for Pharmaceutical Data Science Education."
 ---
